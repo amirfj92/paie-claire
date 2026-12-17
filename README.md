@@ -48,3 +48,6 @@ Dépendances : PDF.js, Tesseract.js, Vite et données OCR françaises. Leurs lic
 
 ### Reconnaissance de bulletins à colonnes
 Certains bulletins comportent un calendrier latéral, une ligne de prélèvement à quatre colonnes et un récapitulatif « du mois / cumulé ». Lorsque l’ensemble des en-têtes attendus est présent, le lecteur sépare le montant du mois du cumul, les parts employeur/salarié et les remboursements. Les montants des lignes reconnues sont détaillés. Un test de régression utilise exclusivement des chiffres fictifs. Sans signature de mise en page suffisante, la lecture reste prudente et les champs ambigus restent à confirmer.
+
+### Formats supplémentaires
+Le lecteur reconnaît aussi trois familles de mises en page si leurs en-têtes concordent : bulletins d'intérim avec récapitulatif de période et indemnités de fin de mission, bulletins sur plusieurs pages avec montants séparés de leurs libellés, et bulletins à séparateur décimal point avec charges patronales et récapitulatif mensuel. Les compteurs et cumuls ne sont pas assimilés à du salaire. L'ancienneté des bulletins peut expliquer l'absence de certains champs ; le moteur ne les invente pas. Tous les exemples de tests sont synthétiques.

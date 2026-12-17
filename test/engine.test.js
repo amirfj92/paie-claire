@@ -40,3 +40,81 @@ COTISATIONS PATRONALES 600,00 1200,00`;
  const unknown=extract(fake.replace('RAP 202601 PANIER 10,00 5,000 50,00','Autre élément 50,00'));
  assert.equal(unknown.values.adjustments,undefined);
 });
+
+test('intérim synthétique : footer de période et net séparé, indemnité kilométrique',()=>{
+ const fake=`Eléments du revenu Base Taux Gains Retenues
+001 HEURES NORMALES 80,00 15,00 1200,00
+390 INDEMN. FIN MISSION 1200,00 10,00 120,00
+Total Brut 1320,00
+502 INDEMNITE KMS 4,00 10,00 40,00
+Cotisations et contributions sociales Base Taux salarial Part salarié Part employeur
+Total des cotisations et contributions 250,00 300,00
+NET A PAYER AVANT IMPOT SUR LE REVENU 1110,00
+Impôt sur le revenu Taux Période Cumul
+Impôt sur le revenu prélevé à la source 2,000 22,00 44,00
+BRUT Cotisations Val. hrs. sup. IMPOSABLE Non soumis A déduire GAINS RETENUES Total Employeur
+Pér 1320,00 220,00 1100,00 40,00 1360,00 250,00 1620,00
+Cum 2640,00 440,00 2200,00 80,00
+Heures N E T A P A Y E R Allègements Employeur
+80,00 25,00
+80,00 1088,00`;
+ const r=extract(fake);
+ assert.deepEqual(r.values,{gross:1320,before:1110,employee:250,employer:300,tax:22,taxRate:2,taxable:1100,cost:1620,hours:80,hourly:15,after:1088,adjustments:40});
+ assert.ok(calculate(r.values).checks.every(c=>c.ok));
+ assert.ok(r.recognized.some(x=>x.title==='Indemnité de fin de mission'&&x.detail));
+});
+test('deux pages synthétiques : net et coût séparés, allègements et compteurs',()=>{
+ const fake=`Éléments de revenu brut Quantité Valeur unitaire Montant Part employeur
+Salaire mensuel 2100,00
+EV Prime d’habillage 100,00 0,200 20,00
+Salaire brut 2120,00
+Cotisations et contributions sociales Base Taux salarial Part salarié Part employeur
+TOTAL DES COTISATIONS ET CONTRIBUTIONS -420,00 -1000,00
+NET SOCIAL 1700,00
+Autres éléments de paie Quantité Valeur unitaire Montant Part employeur
+Heures travaillées 150,00
+EV Ind. de nettoyage 1,00 10,000 10,00
+EV Indemnité panier 10,00 5,000 50,00
+EV Cpt théo modul 200,00 1,000 200,00
+Totaux Brut Net Impos. Av. Nat.
+Mensuel
+Net à payer avant impôt sur le revenu 1760,00
+Impôt sur le revenu Base Taux Montant
+Impôt sur le revenu prélevé à la source - Taux personnalisé 1750,00 4,00 -70,00
+Net payé en euros
+1690,00
+Allègement de
+cotisations employeur 400,00
+Total versé par
+l'employeur 2720,00
+Totaux Brut Net Impos. Av. Nat.
+Mensuel 2120,00 1750,00
+Cumul Annuel 4240,00 3500,00`;
+ const r=extract(fake);
+ assert.deepEqual(r.values,{gross:2120,before:1760,social:1700,employee:420,employer:600,tax:70,taxRate:4,taxable:1750,hours:150,after:1690,cost:2720,adjustments:60});
+ assert.ok(calculate(r.values).checks.every(c=>c.ok));
+});
+test('format synthétique à décimales au point : taux, heures, coût et net',()=>{
+ const fake=`Eléments de paie Base Taux A déduire A payer Charges patronales
+Salaire de base 100.00 15.0000 1 500.00
+Absence pour entrée/sortie - 20.00 15.0000 300.00
+Salaire brut 1200.00
+Santé
+CSG déduct. de l'impôt sur le revenu 1200.00 6.8000 81.60
+Total des cotisations et contributions 240.00 300.00
+Indemnité de panier de jour 5.00 4.0000 20.00
+Indemnité d'entretien des tenues 10.00
+Réintégration fiscale 12.00
+Montant net social 960.00
+Net à payer avant impôt sur le revenu 990.00
+Impôt sur le revenu prélevé à la source - PAS 1000.00 2.0000 20.00
+Net payé 970.00
+Heures Heures suppl. Brut Plafond S.S. Net imposable Ch. patronales Coût Global Total versé Allègements
+Mensuel 80.00 1200.00 1500.00 1000.00 300.00 1530.00 1500.00 100.00
+Annuel 80.00 1200.00 1500.00 1000.00 300.00 1530.00 1500.00 100.00
+Net payé : 970.00 euros`;
+ const r=extract(fake);
+ assert.deepEqual(r.values,{gross:1200,before:990,social:960,employee:240,employer:300,tax:20,taxRate:2,taxable:1000,hours:80,hourly:15,cost:1500,after:970,adjustments:30});
+ assert.ok(calculate(r.values).checks.every(c=>c.ok));
+ assert.ok(r.recognized.some(x=>x.detail?.some(d=>d.startsWith('Effet sur le brut : -')||d.startsWith('Effet sur le brut : −'))));
+});

@@ -11,11 +11,13 @@ export const fields = [
  ['employee','Cotisations salariales','Total à la charge du salarié',/^(?:total (?:des )?)?(?:cotisations|retenues) salariales\b/],
  ['employer','Cotisations patronales','Total à la charge de l’employeur',/^(?:total (?:des )?)?(?:cotisations|charges) patronales\b/],
  ['cost','Coût total employeur','Total versé par l’employeur',/^(?:total verse par l.employeur|cout total employeur|cout employeur)\b/],
- ['hours','Heures rémunérées','Nombre d’heures indiqué sur le bulletin',/^(?:heures remunerees|nombre d.heures|heures payees)\b/],
+ ['hours','Heures indiquées','Nombre d’heures travaillées ou rémunérées indiqué sur le bulletin',/^(?:heures remunerees|nombre d.heures|heures payees)\b/],
  ['hourly','Taux horaire brut','Montant brut d’une heure normale',/^taux horaire brut\b/],
  ['taxRate','Taux de prélèvement (%)','Taux affiché sur la ligne impôt',/^taux (?:(?:du|de) )?(?:prelevement|pas)\b/],
 ];
 export const glossary = [
+ [/indemn\. fin mission|indemnite de fin de mission/,'Indemnité de fin de mission','Indemnité versée en fin de mission, selon les conditions applicables.'],
+ [/heures normales/,'Heures normales','Heures rémunérées au taux de base.'],
  [/salaire de base|salaire mensuel/,'Salaire de base','La rémunération prévue au contrat, avant primes, heures en plus ou absences.'],
  [/heures supp|h\.s\.|heures complement/,'Heures en plus','Heures payées en plus de la durée habituelle. Le taux et les règles dépendent du contrat et des accords applicables.'],
  [/majoration nuit|majoration dimanche|majoration jour ferie/,'Majoration horaire','Montant supplémentaire lié aux heures de nuit, du dimanche ou d’un jour férié. Vérifiez le nombre d’heures et le taux prévu.'],
@@ -135,10 +137,114 @@ function recognizeColumnLayout(lines) {
   if(adjustmentRows&&!adjustmentUnknown)set('adjustments',{line:adjustmentLines.join(' / '),amounts:[Math.round(adjustmentSum*100)/100]});
   return {values,matches,structured,clean};
 }
+// Alternate templates: require several independent headers before assigning columns.
+function recognizeOtherLayouts(lines) {
+  const clean=lines.map(l=>l.trim());
+  const keys=clean.map(norm);
+  const has=re=>keys.some(k=>re.test(k));
+  const interim=has(/^elements du revenu base taux gains retenues$/)&&has(/^impot sur le revenu taux periode cumul$/)&&has(/^brut cotisations val\. hrs\. sup\. imposable non soumis a deduire gains retenues total employeur$/)&&has(/^heures n e t a p a y e r allegements employeur$/);
+  const twoPage=has(/^elements de revenu brut quantite valeur unitaire montant part employeur$/)&&has(/^autres elements de paie quantite valeur unitaire montant part employeur$/)&&has(/^totaux brut net impos\. av\. nat\.$/)&&has(/^impot sur le revenu base taux montant$/);
+  const dot=has(/^elements de paie base taux a deduire a payer charges patronales$/)&&has(/^heures heures suppl\. brut plafond s\.s\. net imposable ch\. patronales cout global total verse allegements$/)&&has(/^impot sur le revenu preleve a la source - pas/);
+  if(!interim&&!twoPage&&!dot)return null;
+  const values={},matches={},structured=[];
+  // Handle separated minus signs, percentage labels and printed contract references.
+  const nums=l=>amountsOf(l.replace(/\s+contrat\s*:.*$/i,'').replace(/[-−]\s+(?=\d)/g,'-').replace(/\d+(?:[.,]\d+)?\s*%/g,''));
+  const unique=(re,counts)=>{
+    const rows=clean.filter(l=>re.test(norm(l))&&counts.includes(nums(l).length));
+    return rows.length===1?{line:rows[0],amounts:nums(rows[0])}:null;
+  };
+  const set=(id,r,index=0,absolute=false)=>{
+    if(!r||!Number.isFinite(r.amounts[index]))return;
+    values[id]=absolute?Math.abs(r.amounts[index]):r.amounts[index];
+    matches[id]=[{line:r.line,amounts:r.amounts.map(String)}];
+  };
+  const put=(id,value,line)=>set(id,{line,amounts:[value]});
+  const near=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=.02;
+  set('gross',unique(/^(?:total brut|salaire brut)\b/,[1]));
+  set('before',unique(/^net a payer avant impot sur le revenu\b/,[1]));
+  set('social',unique(/^(?:montant )?net social\b/,[1]));
+  const total=unique(/^total des cotisations et contributions\b/,[2]);
+  set('employee',total,0,true);set('employer',total,1,true);
+  const tax=unique(/^impot sur le revenu preleve a la source\b/,[3]);
+  set('tax',tax,interim?1:2,true);set('taxRate',tax,interim?0:1,true);
+  if(interim){
+    const row=unique(/^per\b/,[7,8]);
+    if(row&&near(row.amounts[0],values.gross)&&near(row.amounts.at(-2),values.employee)&&near(row.amounts.at(-3)-row.amounts.at(-2),values.before)){
+      set('taxable',row,row.amounts.length-5);
+      set('cost',row,row.amounts.length-1);
+      const normal=unique(/^\d+ heures normales\b/,[3]);
+      if(normal){set('hours',normal,0);set('hourly',normal,1);}
+      const footer=keys.indexOf('heures n e t a p a y e r allegements employeur');
+      const end=clean.slice(footer+1,footer+3);
+      if(end.length===2&&end.every(l=>nums(l).length===2)&&near(nums(end[0])[0],nums(end[1])[0])&&near(nums(end[1])[1],values.before-values.tax)){
+        set('after',{line:end[1],amounts:nums(end[1])},1);
+      }
+    }
+  }else if(twoPage){
+    const monthly=unique(/^mensuel\b/,[2]);
+    if(monthly&&near(monthly.amounts[0],values.gross))set('taxable',monthly,1);
+    set('hours',unique(/^heures travaillees\b/,[1]));
+    const i=keys.indexOf('net paye en euros');
+    if(i>=0&&/^[-\d\s,.]+$/.test(clean[i+1]??'')&&nums(clean[i+1]).length===1)set('after',{line:clean[i]+' '+clean[i+1],amounts:nums(clean[i+1])});
+    const cost=unique(/^l.employeur\b/,[1]);
+    if(cost&&has(/^total verse par$/))set('cost',cost);
+    const relief=unique(/^cotisations employeur\b/,[1]);
+    if(total&&relief&&near(values.gross+Math.abs(total.amounts[1])-Math.abs(relief.amounts[0]),values.cost)){
+      put('employer',Math.round((Math.abs(total.amounts[1])-Math.abs(relief.amounts[0]))*100)/100,total.line+' / '+relief.line+' (part après allègement, calculée)');
+    }
+  }else{
+    const monthly=unique(/^mensuel\b/,[8,9]);
+    if(monthly&&near(monthly.amounts.at(-7),values.gross)&&near(monthly.amounts.at(-4),values.employer)){
+      set('hours',monthly,0);set('taxable',monthly,monthly.amounts.length-5);set('cost',monthly,monthly.amounts.length-2);
+    }
+    const base=unique(/^salaire de base\b/,[3]);set('hourly',base,1);
+    const afterRows=clean.filter(l=>/^net paye(?:\s*:)?\b/.test(norm(l))&&nums(l).length===1);
+    if(afterRows.length&&afterRows.every(l=>near(nums(l)[0],nums(afterRows[0])[0])))put('after',nums(afterRows[0])[0],afterRows[0]);
+  }
+  // Detailed reading of clearly labelled earnings and expense reimbursements; never include hour counters as pay.
+  let section='',adjustments=0,expenseLines=[];
+  for(const line of clean){
+    const key=norm(line),a=nums(line);
+    if(/^elements (?:du revenu|de revenu brut|de paie)\b/.test(key)){section='earnings';continue;}
+    if(/^(?:cotisations et contributions sociales|sante)$/.test(key)||key.startsWith('cotisations et contributions sociales base')){section='contribution';continue;}
+    if(/^(?:salaire brut|total brut)\b/.test(key)){section=interim?'expenses':'contribution';continue;}
+    if(/^total des cotisations et contributions\b/.test(key)){section=dot?'expenses':'';continue;}
+    if(/^autres elements de paie\b/.test(key)){section='expenses';continue;}
+    if(/^(?:net a payer avant|totaux brut|montant net social|net social)\b/.test(key)){section='';continue;}
+    if(!section||!a.length)continue;
+    const label=key.replace(/^(?:ev|\d{3})\s+/,'');
+    const g=glossary.find(x=>x[0].test(label));
+    const notes=[];
+    let title=g?.[1],explanation=g?.[2];
+    if(section==='earnings'&&/^(?:salaire (?:de base|mensuel)|heures normales|majoration|majo\.?\s|prime|absence|indemn\. fin mission|conges payes)/.test(label)&&[1,2,3].includes(a.length)){
+      const absence=/^absence/.test(label);
+      if(a.length>=2)notes.push('Quantité : '+a[0].toLocaleString('fr-FR'));
+      if(a.length===3)notes.push('Taux / valeur unitaire imprimée : '+a[1].toLocaleString('fr-FR',{maximumFractionDigits:4}));
+      notes.push('Effet sur le brut : '+money(absence?-Math.abs(a.at(-1)):a.at(-1)));
+      if(/fin mission/.test(label)){title='Indemnité de fin de mission';explanation='Indemnité liée à la fin de la mission, intégrée ici au brut.';}
+      if(/majo/.test(label)){title='Majoration';explanation='Supplément de rémunération associé aux heures ou périodes indiquées.';}
+      if(/heures normales/.test(label)){title='Heures normales';explanation='Heures de base rémunérées au taux indiqué.';}
+    }else if(section==='expenses'&&/^(?:indemnite kms|ind\. repas|ind\. de nettoyage|indemnite panier|indemnite de panier|indemnite d.entretien)/.test(label)&&[1,3].includes(a.length)){
+      const val=a.at(-1);notes.push('Effet sur le net : '+money(val));adjustments+=val;expenseLines.push(line);
+      if(a.length===3)notes.push('Quantité : '+a[0].toLocaleString('fr-FR'),'Valeur unitaire imprimée : '+money(a[1]));
+      title=title??'Indemnité';explanation=explanation??'Indemnité ajoutée au montant reçu, selon les conditions de la fiche.';
+    }else if(section==='contribution'&&g&&!/^exoneration/.test(label)){
+      // For the 6-column layout, each side has its own base and rate. For ambiguous 3-number rows leave untranslated.
+      if(dot&&a.length===6)notes.push('Base salarié : '+money(a[0]),'Taux salarié : '+a[1].toLocaleString('fr-FR')+' %','Part salarié : '+money(a[2]),'Base employeur : '+money(a[3]),'Taux employeur : '+a[4].toLocaleString('fr-FR')+' %','Part employeur : '+money(a[5]));
+      else if(!dot&&a.length===4)notes.push('Base : '+money(a[0]),'Taux salarié : '+a[1].toLocaleString('fr-FR')+' %','Part salarié : '+money(a[2]),'Part employeur : '+money(a[3]));
+      else if(a.length===3&&/^csg/.test(label))notes.push('Base : '+money(a[0]),'Taux salarié : '+a[1].toLocaleString('fr-FR')+' %','Part salarié : '+money(a[2]));
+      else continue;
+    }else continue;
+    structured.push({line,title:title??'Ligne de paie',explanation:explanation??'Montant lu sur le bulletin.',detail:notes});
+  }
+  if(expenseLines.length&&near(values.gross-values.employee+adjustments,values.before))put('adjustments',Math.round(adjustments*100)/100,expenseLines.join(' / '));
+  return {values,matches,structured,clean};
+}
+
 export function extract(text) {
  const values={}, matches={}, recognized=[];
  const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
- const layout=recognizeColumnLayout(lines);
+ const layout=recognizeColumnLayout(lines)??recognizeOtherLayouts(lines);
  for(const raw of layout?.clean??lines){
    const line=raw.trim(); if(!line)continue;
    const key=norm(line); const amounts=[...line.matchAll(decimal)].map(m=>m[0]);
@@ -183,8 +289,9 @@ export function calculate(v){
  if(has('gross','before')&&v.gross>0)out.metrics.push(['Écart brut → net avant impôt',money(v.gross-v.before), 'Ce n’est pas nécessairement le total des cotisations.']);
  if(has('gross','employee')&&v.gross>0)out.metrics.push(['Part des cotisations salariales', (v.employee/v.gross*100).toLocaleString('fr-FR',{maximumFractionDigits:2})+' %','Calculée sur les montants saisis, pas un taux légal.']);
  if(has('gross','after')&&v.gross>0)out.metrics.push(['Part du brut reçue',(v.after/v.gross*100).toLocaleString('fr-FR',{maximumFractionDigits:1})+' %','Après prélèvement et autres ajustements éventuels.']);
- if(has('before','hours')&&v.hours>0)out.metrics.push(['Net moyen par heure rémunérée',money(v.before/v.hours),'Moyenne avant impôt, primes incluses ; pas votre taux contractuel.']);
+ if(has('before','hours')&&v.hours>0)out.metrics.push(['Net moyen par heure indiquée',money(v.before/v.hours),'Moyenne avant impôt, primes et indemnités éventuelles incluses ; pas votre taux contractuel.']);
  if(has('after','hours')&&v.hours>0)out.metrics.push(['Net moyen après impôt par heure',money(v.after/v.hours),'Moyenne sur les heures saisies.']);
+ if(has('before','adjustments','hours')&&v.hours>0)out.metrics.push(['Net moyen hors ajustements par heure',money((v.before-v.adjustments)/v.hours),'Avant impôt, hors ajustements identifiés ; primes brutes incluses.']);
  if(has('hourly'))out.metrics.push(['Taux horaire brut déclaré',money(v.hourly),'Valeur du bulletin, pas une conversion estimée.']);
  return out;
 }
