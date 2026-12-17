@@ -118,3 +118,39 @@ Net payé : 970.00 euros`;
  assert.ok(calculate(r.values).checks.every(c=>c.ok));
  assert.ok(r.recognized.some(x=>x.detail?.some(d=>d.startsWith('Effet sur le brut : -')||d.startsWith('Effet sur le brut : −'))));
 });
+
+test('bulletin public synthétique : deuxième OCR du récapitulatif, pas de cumul',async()=>{
+ const {needsPublicTableOCR,mergePublicTableOCR}=await import('../src/engine.js');
+ const fake=`Codes Rubriques Activités Date Nombre ou Taux Montants Part patronale
+TR0 TRAITEMENT BRUT 2000,00
+IRF INDEM. RESIDENCE 60,00
+UM6 VIEILLESSE 2060,00 0,400 8,24 2,020 41,61
+UIA IRCANTEC TR A 2060,00 2,800 57,68 4,200 86,52
+— Congés acquis : Net à payer avant PAS : 1660,00
+== Congés pris : Assiette PAS : 1700,00
+= Solde congés : Taux PAS : 2,00
+— Montant PAS : 34,00
+= Net à payer : 1626,00
+— Montant net social : 1660,00
+Brut Cot. sociales Brut fiscal Net imposable Charges employeur Nb. heures`;
+ assert.equal(needsPublicTableOCR(fake),true);
+ assert.equal(extract(fake).values.gross,undefined);
+ const table='| | Mois 2060,00 400,00 2060,00 1700,00 700,00 | 150,00\nAn 4120,00 800,00 4120,00 3400,00 1400,00 300,00';
+ const result=extract(mergePublicTableOCR(fake,table));
+ assert.deepEqual(result.values,{gross:2060,employee:400,taxable:1700,employer:700,hours:150,before:1660,after:1626,social:1660,tax:34,taxRate:2});
+ assert.ok(result.recognized.some(r=>r.title.startsWith('Ircantec')&&r.detail));
+ assert.ok(calculate(result.values).checks.every(c=>c.ok));
+ const bad=extract(mergePublicTableOCR(fake,table.replace('400,00','900,00')));
+ assert.equal(bad.values.gross,undefined);
+ assert.equal(needsPublicTableOCR(mergePublicTableOCR(fake,table)),false);
+});
+test('effacement des traits longs du tableau OCR, sans supprimer les petits caractères',async()=>{
+ const {eraseGridPixels}=await import('../src/ocr-grid.js');
+ const w=200,h=120,a=new Uint8ClampedArray(w*h*4).fill(255);
+ const black=(x,y)=>{const i=(y*w+x)*4;a[i]=a[i+1]=a[i+2]=0;};
+ for(let x=10;x<190;x++)black(x,30);
+ for(let y=10;y<100;y++)black(15,y);
+ for(let y=60;y<64;y++)for(let x=100;x<104;x++)black(x,y);
+ eraseGridPixels(a,w,h);
+ assert.equal(a[(30*w+50)*4],255);assert.equal(a[(50*w+15)*4],255);assert.equal(a[(61*w+101)*4],0);
+});

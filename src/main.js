@@ -1,6 +1,7 @@
 import './style.css';
-import {fields,extract,calculate,money,parseNumber,norm} from './engine.js';
+import {fields,extract,calculate,money,parseNumber,norm,needsPublicTableOCR,mergePublicTableOCR} from './engine.js';
 import {faq} from './faq.js';
+import {eraseGridPixels} from './ocr-grid.js';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const demo='Salaire brut 2 500,00\nCotisations salariales 500,00\nNet à payer avant impôt 2 000,00\nNet imposable 2 200,00\nMontant net social 2 000,00\nPrélèvement à la source 110,00\nTaux de prélèvement 5,00\nNet à payer 1 890,00\nCotisations patronales 850,00\nCoût total employeur 3 350,00\nHeures rémunérées 151,67\nTaux horaire brut 16,48';
@@ -34,7 +35,26 @@ async function load(file){
     const {createWorker}=await import('tesseract.js');
     worker=await createWorker('fra',1,{workerPath:new URL('./ocr/worker.min.js',location.href).href,corePath:new URL('./ocr/core',location.href).href,langPath:new URL('./ocr/lang',location.href).href,cacheMethod:'none',logger:m=>{if(token===version&&m.status==='recognizing text')status('Reconnaissance du texte : '+Math.round(m.progress*100)+' %');}});
    }
-   const result=await worker.recognize(img); active(); return result.data.text;
+   const result=await worker.recognize(img); active();
+   let text=result.data.text;
+   if(needsPublicTableOCR(text)){try{
+    status('Deuxième lecture du tableau récapitulatif…');
+    let source=img,release=()=>{};
+    if(img instanceof Blob){
+     if(typeof createImageBitmap==='function'){source=await createImageBitmap(img);release=()=>source.close();}
+     else {const url=URL.createObjectURL(img);source=new Image();source.src=url;try{await source.decode();}catch(e){URL.revokeObjectURL(url);throw e;}release=()=>URL.revokeObjectURL(url);}
+    }
+    const crop=document.createElement('canvas');
+    try{
+     const sw=source.width,sh=source.height,top=Math.floor(sh*.55),ch=Math.floor(sh*.93)-top,scale=Math.min(1,3200/sw);
+     crop.width=Math.round(sw*scale);crop.height=Math.round(ch*scale);
+     const ctx=crop.getContext('2d',{willReadFrequently:true});ctx.drawImage(source,0,top,sw,ch,0,0,crop.width,crop.height);
+     const pixels=ctx.getImageData(0,0,crop.width,crop.height);
+     eraseGridPixels(pixels.data,crop.width,crop.height);ctx.putImageData(pixels,0,0);
+     const table=await worker.recognize(crop);active();text=mergePublicTableOCR(text,table.data.text);
+    }finally{crop.width=0;crop.height=0;release();}
+   }catch(e){active(); /* Keep the first OCR result if a second pass is unavailable. */}}
+   return text;
   };
   let content='';
   if(/\.pdf$/i.test(file.name)){
@@ -50,7 +70,7 @@ async function load(file){
      const rows=[];
      for(const item of tc.items){if(!item.str?.trim())continue; const y=item.transform[5];let row=rows.find(r=>Math.abs(r.y-y)<3);if(!row){row={y,items:[]};rows.push(row);}row.items.push(item);}
      const txt=rows.sort((a,b)=>b.y-a.y).map(r=>r.items.sort((a,b)=>a.transform[4]-b.transform[4]).map(x=>x.str).join(' ')).join('\n');
-     if(txt.trim().length<80){const viewport=page.getViewport({scale:1.75});const canvas=document.createElement('canvas');canvas.width=viewport.width;canvas.height=viewport.height;await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;content+=await ocr(canvas)+'\n';canvas.width=0;canvas.height=0;}
+     if(txt.trim().length<80){const originalViewport=page.getViewport({scale:1});const viewport=page.getViewport({scale:Math.min(1.75,4000/Math.max(originalViewport.width,originalViewport.height))});const canvas=document.createElement('canvas');canvas.width=viewport.width;canvas.height=viewport.height;await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;content+=await ocr(canvas)+'\n';canvas.width=0;canvas.height=0;}
      else content+=txt+'\n';
     }
    }finally{await doc.destroy();}

@@ -51,3 +51,8 @@ Certains bulletins comportent un calendrier latéral, une ligne de prélèvement
 
 ### Formats supplémentaires
 Le lecteur reconnaît aussi trois familles de mises en page si leurs en-têtes concordent : bulletins d'intérim avec récapitulatif de période et indemnités de fin de mission, bulletins sur plusieurs pages avec montants séparés de leurs libellés, et bulletins à séparateur décimal point avec charges patronales et récapitulatif mensuel. Les compteurs et cumuls ne sont pas assimilés à du salaire. L'ancienneté des bulletins peut expliquer l'absence de certains champs ; le moteur ne les invente pas. Tous les exemples de tests sont synthétiques.
+
+### Bulletins du secteur public et scans
+Un format de tableau mensuel « Brut / Cot. sociales / Brut fiscal / Net imposable / Charges employeur / Nb. heures » est reconnu avec d'autres en-têtes concordants. Pour certains scans dont le tableau n'est pas reconnu au premier passage, une seconde OCR locale retire les longs traits du tableau du bas de page. La ligne mensuelle (jamais le cumul annuel) est retenue après vérification de la cohérence avec le net avant PAS. L'outil explique aussi le traitement brut, l'indemnité de résidence et l'Ircantec. Aucun taux légal historique n'est reconstitué automatiquement.
+
+Références : [cotisations d’un agent contractuel](https://www.service-public.gouv.fr/particuliers/vosdroits/F469), [indemnité de résidence](https://www.service-public.gouv.fr/particuliers/vosdroits/F32511), [traitement indiciaire](https://www.service-public.gouv.fr/particuliers/vosdroits/F461). Ces pages actuelles servent au glossaire, pas à l'audit rétroactif des taux d'un bulletin ancien.

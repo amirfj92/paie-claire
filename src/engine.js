@@ -26,6 +26,9 @@ export const glossary = [
  [/absence|retenue absence|maladie|ijss/,'Absence ou indemnités','Peut modifier le salaire. Comparez les dates, les heures et les indemnités éventuelles avec votre situation.'],
  [/conges payes|indemnite de conges|cp acquis|cp pris/,'Congés payés','Repos rémunéré ; les lignes peuvent montrer le retrait du salaire et son remplacement par une indemnité.'],
  [/csg|crds/,'CSG / CRDS','Contributions finançant la protection sociale. Une partie peut être non déductible pour les impôts.'],
+ [/ircantec/,"Ircantec — retraite complémentaire","Régime de retraite complémentaire des agents contractuels de droit public concernés."],
+ [/traitement brut|traitement indiciaire/,"Traitement brut","Rémunération de base de l’agent public, distincte du brut total avec indemnités."],
+ [/indem\.? residence|indemnite de residence/,"Indemnité de résidence","Complément de rémunération associé à la zone géographique d’affectation."],
  [/vieillesse|retraite|agirc|arrco|ceg|cet/,'Retraite','Contribue à financer la retraite de base ou complémentaire. Les bases peuvent différer selon les tranches.'],
  [/mutuelle|complementaire sante|frais de sante/,'Mutuelle santé','Participation à la couverture santé complémentaire ; une part peut être payée par l’employeur.'],
  [/prevoyance|incapacite|invalidite|deces/,'Prévoyance','Protection complémentaire en cas d’incapacité, invalidité ou décès.'],
@@ -241,10 +244,66 @@ function recognizeOtherLayouts(lines) {
   return {values,matches,structured,clean};
 }
 
+const publicSummaryHeader=/brut\s+cot\.?\s*sociales\s+brut fiscal\s+net imposable\s+charges employeur\s+nb\.?\s*heures/;
+export function isPublicPayroll(text){
+ const k=norm(text);
+ return /rubriques\s+activites/.test(k)&&/part patronale/.test(k)&&publicSummaryHeader.test(k)&&/net a payer avant pas/.test(k);
+}
+function publicMonthlyRows(text){
+ return text.split(/\r?\n/).map(x=>x.trim()).filter(x=>/^[^a-z\d]*mois\b/.test(norm(x))&&amountsOf(x).length===6);
+}
+export function needsPublicTableOCR(text){return isPublicPayroll(text)&&!publicMonthlyRows(text).length;}
+export function mergePublicTableOCR(original,tableText){
+ if(!needsPublicTableOCR(original))return original;
+ const rows=publicMonthlyRows(tableText);
+ // Do not insert conflicting OCR readings or duplicate the original totals.
+ if(rows.length!==1)return original;
+ return original+'\n'+rows[0];
+}
+function recognizePublicLayout(lines){
+ const text=lines.join('\n');
+ if(!isPublicPayroll(text))return null;
+ const values={},matches={},structured=[];
+ const set=(id,line,idx=0)=>{
+  if(!line)return;
+  const a=amountsOf(line);
+  if(!Number.isFinite(a[idx]))return;
+  values[id]=a[idx];matches[id]=[{line,amounts:a.map(String)}];
+ };
+ const unique=re=>{const r=lines.filter(x=>re.test(norm(x))&&amountsOf(x).length===1);return r.length===1?r[0]:null;};
+ set('before',unique(/net a payer avant pas\b/));
+ set('after',unique(/net a payer\s*:/));
+ set('social',unique(/montant net social\b/));
+ set('tax',unique(/montant pas\b/));
+ set('taxRate',unique(/taux pas\b/));
+ const rows=publicMonthlyRows(text);
+ if(rows.length===1){
+  const r=rows[0],a=amountsOf(r);
+  // Brute salary, employee contributions and net before PAS must agree before reading the other columns.
+  if(a[0]>=0&&a[1]>=0&&Number.isFinite(values.before)&&Math.abs(a[0]-a[1]-values.before)<=.02){
+   for(const [id,index] of [['gross',0],['employee',1],['taxable',3],['employer',4],['hours',5]])set(id,r,index);
+  }
+ }
+ for(const line of lines){
+  const key=norm(line).replace(/^[^a-z\d]*/,'').replace(/^(?:[a-z][a-z\d]{1,4})\s+[—_|-]*\s*/,'');
+  const a=amountsOf(line);
+  const notes=[];let title,explanation;
+  if(/^traitement brut\b/.test(key)&&a.length===1){title='Traitement brut';explanation='Rémunération de base de l’agent public, distincte du brut total avec indemnités.';notes.push('Effet sur le brut : '+money(a[0]));}
+  else if(/^indem\.? residence\b/.test(key)&&a.length===1){title='Indemnité de résidence';explanation='Complément de rémunération associé à la zone géographique d’affectation.';notes.push('Effet sur le brut : '+money(a[0]));}
+  else if(/^indem\.? diff\b/.test(key)&&a.length===1){title='Indemnité différentielle';explanation='Complément de rémunération affiché sur le bulletin.';notes.push('Effet sur le brut : '+money(a[0]));}
+  else if(/^(?:ircantec|vieillesse)\b/.test(key)&&a.length===5){title=key.startsWith('ircantec')?'Ircantec — retraite complémentaire':'Assurance vieillesse — retraite de base';explanation=key.startsWith('ircantec')?'Régime de retraite complémentaire des agents contractuels de droit public concernés.':'Cotisation de retraite de base.';notes.push('Base : '+money(a[0]),'Taux salarié : '+a[1].toLocaleString('fr-FR')+' %','Part salarié : '+money(a[2]),'Taux employeur : '+a[3].toLocaleString('fr-FR')+' %','Part employeur : '+money(a[4]));}
+  else if(/^(?:csg|rds|crds)\b/.test(key)&&a.length===3){title='CSG / CRDS';explanation='Contributions sociales ; le libellé indique si une partie est déductible ou non.';notes.push('Base : '+money(a[0]),'Taux salarié : '+a[1].toLocaleString('fr-FR')+' %','Part salarié : '+money(a[2]));}
+  else if(/^(?:maladie|alloc fam|sol\. autonomie|chomage|fnal|taxe transport|taxe salaire)/.test(key)&&a.length===3){title='Contribution employeur';explanation='Une cotisation payée par l’employeur, distincte de vos retenues salariales.';notes.push('Base : '+money(a[0]),'Taux employeur : '+a[1].toLocaleString('fr-FR')+' %','Part employeur : '+money(a[2]));}
+  else continue;
+  structured.push({line,title,explanation,detail:notes});
+ }
+ return {values,matches,structured,clean:lines};
+}
+
 export function extract(text) {
  const values={}, matches={}, recognized=[];
  const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
- const layout=recognizeColumnLayout(lines)??recognizeOtherLayouts(lines);
+ const layout=recognizeColumnLayout(lines)??recognizeOtherLayouts(lines)??recognizePublicLayout(lines);
  for(const raw of layout?.clean??lines){
    const line=raw.trim(); if(!line)continue;
    const key=norm(line); const amounts=[...line.matchAll(decimal)].map(m=>m[0]);
