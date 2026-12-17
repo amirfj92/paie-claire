@@ -1,0 +1,21 @@
+{
+  "name": "paie-claire",
+  "version": "1.0.0",
+  "description": "Décryptez votre fiche de paie française, localement.",
+  "scripts": {
+    "dev": "node scripts/assets.mjs && vite --host 0.0.0.0",
+    "build": "node scripts/assets.mjs && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@tesseract.js-data/fra": "1.0.0",
+    "pdfjs-dist": "5.4.449",
+    "tesseract.js": "6.0.1",
+    "vite": "7.2.2"
+  }
+}

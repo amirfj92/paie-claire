@@ -1,1 +1,47 @@
-# paie-claire
+# Paie Claire
+
+Outil pédagogique de décryptage de bulletins de salaire français, principalement du secteur privé. Accessible sur téléphone et ordinateur, sans compte ni API.
+
+## Démarrer
+
+Node.js 22+ (ou 24) :
+
+```sh
+npm ci
+npm test
+npm run dev
+```
+
+Ouvrir l'adresse locale affichée. Pour un hébergement statique : `npm run build`, puis servir le répertoire `dist/`. Les fichiers OCR (moteur et langue française) sont copiés localement lors du build, sans CDN.
+
+## Fonctionnement
+
+- PDF texte (jusqu'à 8 pages), PDF numérisé, image JPG/PNG/WebP/BMP (15 Mo max.), texte copié, saisie manuelle.
+- Extraction heuristique : seules les lignes ayant un libellé identifié et un montant unique sont proposées automatiquement ; les autres restent à confirmer. Les tableaux PDF, scans et mises en page particulières peuvent entraîner des erreurs de lecture.
+- Montants distincts : brut, net avant/après impôt, net fiscal, net social, cotisations salarié/employeur, coût total, taux horaire et heures.
+- Calculs et explications simples, glossaire des lignes reconnues, FAQ recherchable, exemple fictif, impression PDF.
+- Les contrôles sont arithmétiques, pas un audit légal. Aucun taux de cotisations universel ni prétention de certifier la paie.
+- Confidentialité : données uniquement en mémoire du navigateur, pas de serveur de traitement, pas d'analytics, de cookie applicatif ou de stockage de bulletin. L'hébergeur peut journaliser les requêtes de chargement des ressources, mais le document n'est pas transmis. Effacer les données ou fermer l'onglet. L'impression génère une copie locale qui peut contenir des données sensibles.
+
+## Recherche des besoins
+
+Échantillon qualitatif de discussions publiques et guides consultés le 17/12/2026, sans classement statistique ni données privées.
+
+- [Reddit r/vosfinances — guide de lecture](https://www.reddit.com/r/vosfinances/comments/15ivkz9/guide_pour_bien_comprendre_sa_fiche_de_paie/) : brut, cotisations, net fiscal et déclaration.
+- [Reddit r/vosfinances — comprendre ma fiche](https://www.reddit.com/r/vosfinances/comments/17jr3yt/) : net imposable, heures supplémentaires, mutuelle et part patronale.
+- [Reddit r/emploi — question sur ma fiche](https://www.reddit.com/r/emploi/comments/1xjnztr/question_sur_ma_fiche_de_paie/) : heures, proratisation, retenue et différence entre attendu et reçu.
+- [Reddit r/VosSous — fiche de paie](https://www.reddit.com/r/VosSous/comments/1u8za1a/fiche_de_paie/) : net imposable, net versé et acompte.
+- [PayFit — erreurs courantes](https://payfit.com/fr/fiches-pratiques/erreur-fiche-de-paie/) : rémunération, congés, heures et saisie.
+
+Sources de référence pour les explications (consultées le 17/12/2026) :
+- [Service Public — fiche de paie](https://www.service-public.gouv.fr/particuliers/vosdroits/F559)
+- [Service Public — cotisations salariales](https://www.service-public.gouv.fr/particuliers/vosdroits/F2302)
+- [Service Public — heures supplémentaires](https://www.service-public.gouv.fr/particuliers/vosdroits/F2391)
+- [Service Public — indemnité de congés payés](https://www.service-public.gouv.fr/particuliers/vosdroits/F33359)
+- [Urssaf — simulateur officiel brut/net](https://mon-entreprise.urssaf.fr/simulateurs/salaire-brut-net)
+
+## Limites / pistes
+
+L'application ne prend pas en charge l'intégralité des conventions collectives, salariés publics, particularités d'intérim, cotisations, cumuls annuels ou régularisations. Vérifiez toutes les extractions. Une future version pourra comparer deux bulletins, reconnaître davantage de colonnes et intégrer des règles versionnées. Aucun document réel n'est inclus.
+
+Dépendances : PDF.js, Tesseract.js, Vite et données OCR françaises. Leurs licences propres s'appliquent. Aucune licence générale de redistribution du code original n'a été choisie à ce stade.
