@@ -45,3 +45,6 @@ Sources de référence pour les explications (consultées le 17/12/2026) :
 L'application ne prend pas en charge l'intégralité des conventions collectives, salariés publics, particularités d'intérim, cotisations, cumuls annuels ou régularisations. Vérifiez toutes les extractions. Une future version pourra comparer deux bulletins, reconnaître davantage de colonnes et intégrer des règles versionnées. Aucun document réel n'est inclus.
 
 Dépendances : PDF.js, Tesseract.js, Vite et données OCR françaises. Leurs licences propres s'appliquent. Aucune licence générale de redistribution du code original n'a été choisie à ce stade.
+
+### Reconnaissance de bulletins à colonnes
+Certains bulletins comportent un calendrier latéral, une ligne de prélèvement à quatre colonnes et un récapitulatif « du mois / cumulé ». Lorsque l’ensemble des en-têtes attendus est présent, le lecteur sépare le montant du mois du cumul, les parts employeur/salarié et les remboursements. Les montants des lignes reconnues sont détaillés. Un test de régression utilise exclusivement des chiffres fictifs. Sans signature de mise en page suffisante, la lecture reste prudente et les champs ambigus restent à confirmer.
