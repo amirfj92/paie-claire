@@ -12,7 +12,7 @@ export const fields = [
  ['cost','Coût total employeur','Total versé par l’employeur',/^(?:total verse par l.employeur|cout total employeur|cout employeur)\b/],
  ['hours','Heures rémunérées','Nombre d’heures indiqué sur le bulletin',/^(?:heures remunerees|nombre d.heures|heures payees)\b/],
  ['hourly','Taux horaire brut','Montant brut d’une heure normale',/^taux horaire brut\b/],
- ['taxRate','Taux de prélèvement (%)','Taux affiché sur la ligne impôt',/^taux (?:du )?(?:prelevement|pas)\b/],
+ ['taxRate','Taux de prélèvement (%)','Taux affiché sur la ligne impôt',/^taux (?:(?:du|de) )?(?:prelevement|pas)\b/],
 ];
 export const glossary = [
  [/salaire de base|salaire mensuel/,'Salaire de base','La rémunération prévue au contrat, avant primes, heures en plus ou absences.'],
@@ -32,6 +32,8 @@ export const glossary = [
  [/avantage en nature/,'Avantage en nature','Un avantage non versé en espèces, comme un véhicule ou un repas, pouvant entrer dans les bases de calcul.'],
  [/allegement|exoneration|reduction/,'Allègement','Réduction de certaines cotisations ou contributions, souvent à la charge de l’employeur.'],
  [/formation|apprentissage|famille/,'Financement social','Contribution liée à la formation ou aux prestations familiales ; vérifiez la colonne employeur.'],
+ [/taux horaire brut/,'Taux horaire brut','Le salaire brut payé pour une heure au taux normal, hors primes ou majorations.'],
+ [/taux (?:(?:du|de) )?(?:prelevement|pas)/,'Taux de prélèvement','Le pourcentage appliqué à la base fiscale pour calculer la retenue.'],
  [/brut/,'Salaire brut','Somme avant déduction des cotisations salariales et de l’impôt.'],
  [/net social/,'Net social','Montant de référence pour certaines déclarations de prestations sociales, différent du net bancaire.'],
  [/net imposable|net fiscal/,'Net imposable','Montant fiscal utilisé pour calculer l’impôt, pas forcément égal au net versé.'],
