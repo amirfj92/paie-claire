@@ -1,3 +1,4 @@
+import {renderTrend} from './navigation.js';
 import {fields,money,parseNumber} from './engine.js';
 import {comparisonKeys,compareMonths,annualSummary,smicCheck,raiseEstimate,leaveEstimate,publicLeave,premium} from './advanced.js';
 const $=id=>document.getElementById(id);
@@ -10,7 +11,7 @@ const input=(id,title,placeholder='',value='',unit='€')=>`<div class="field"><
 const output=id=>`<div id="${id}" class="tool-output" aria-live="polite"></div>`;
 const cards=items=>`<div class="extra-results">${items.map(([a,b])=>`<div><span>${a}</span><strong>${b}</strong></div>`).join('')}</div>`;
 const source=(url,title)=>`<a class="source-link" href="${url}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`;
-let entries=[], current=null;
+let entries=[], current=null, sample=false;
 export function initAdvanced(){
  $('advanced').innerHTML=`<div class="section-title"><div><p class="eyebrow">ALLER PLUS LOIN</p><h2>Mes outils de paie</h2><p>Comparer, vérifier et anticiper ses revenus.</p></div></div>
  <div class="panel tool-panel"><h3>Comparer mes bulletins et faire mon bilan annuel</h3><p>Analysez un bulletin à la fois, confirmez ses chiffres, choisissez son mois puis ajoutez-le ici. Un total par mois ; pour le bilan annuel, utilisez des bulletins du même emploi. Tout reste dans cette page et disparaît à sa fermeture.</p>
@@ -27,13 +28,14 @@ export function initAdvanced(){
  $('save-month-btn').onclick=()=>{
   const month=$('save-month').value;
   if(!current||!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)){ $('month-status').textContent='Confirmez un bulletin et choisissez son mois.';return;}
+  if(entries.some(e=>!!e.sample!==sample)){$('month-status').textContent='Les exemples fictifs et les bulletins personnels doivent rester séparés. Retirez les mois précédents pour changer de mode.';return;}
   if(entries.some(e=>e.month===month)){$('month-status').textContent='Ce mois est déjà présent. Retirez-le avant de le remplacer.';return;}
   if(entries.length>=60){$('month-status').textContent='Limite : 60 mois.';return;}
-  entries.push({month,values:{...current}});$('month-status').textContent='Bulletin ajouté pour '+month+'.';renderMonths();
+  entries.push({month,sample,values:{...current}});$('month-status').textContent='Bulletin ajouté pour '+month+'.';renderMonths();
  };
  $('demo-months').onclick=()=>{
   if(entries.length){$('month-status').textContent='Retirez les bulletins présents avant de charger un exemple fictif.';return;}
-  entries=[{month:'2026-10',values:{gross:2500,employee:500,adjustments:0,before:2000,tax:100,after:1900,hours:151.67}},{month:'2026-11',values:{gross:2700,employee:540,adjustments:30,before:2190,tax:110,after:2080,hours:151.67}}];$('month-status').textContent='Deux mois fictifs ajoutés (aucune donnée personnelle).';renderMonths();
+  entries=[{sample:true,month:'2026-10',values:{gross:2500,employee:500,adjustments:0,before:2000,tax:100,after:1900,hours:151.67}},{sample:true,month:'2026-11',values:{gross:2700,employee:540,adjustments:30,before:2190,tax:110,after:2080,hours:151.67}}];$('month-status').textContent='Deux mois fictifs ajoutés (aucune donnée personnelle).';renderMonths();
  };
  for(const id of ['compare-a','compare-b','annual-year'])$(id).onchange=renderHistory;
  for(const id of ['smic-month','smic-hour','raise-gross','raise-percent','raise-rate','raise-hours','premium-kind','premium-hour','premium-hours','premium-percent','premium-rate','leave-sector','leave-ref','leave-acquired','leave-taken','leave-maintained','leave-days','sector-kind'])$(id).addEventListener('input',renderTools);
@@ -41,7 +43,8 @@ export function initAdvanced(){
  $('raise-use').onclick=()=>{if(!current)return;$('raise-gross').value=current.gross;$('raise-hours').value=current.hours;$('raise-rate').value=(current.employee/current.gross*100).toFixed(4);renderTools();};
  renderMonths();renderTools();
 }
-export function setAdvancedCurrent(v){
+export function setAdvancedCurrent(v,demo=false){
+ sample=demo;
  current=v;if(!v)$('save-month').value='';$('save-month-btn').disabled=!v;$('smic-use').disabled=!(v&&Number.isFinite(v.hourly));$('raise-use').disabled=!(v&&v.gross>0&&v.hours>0&&Number.isFinite(v.employee)&&v.employee>=0&&v.employee<v.gross);
 }
 export function resetAdvanced(){
@@ -49,10 +52,11 @@ export function resetAdvanced(){
 }
 function renderMonths(){
  entries.sort((a,b)=>a.month.localeCompare(b.month));
- $('month-list').innerHTML=entries.map(e=>`<div class="month-row"><strong>${e.month}</strong><span>Net versé : ${money(e.values.after)}</span><button class="secondary" data-remove="${e.month}" aria-label="Retirer ${e.month}">Retirer</button></div>`).join('');
+ $('month-list').innerHTML=entries.map(e=>`<div class="month-row"><strong>${e.month}${e.sample?" · Exemple":""}</strong><span>Net versé : ${money(e.values.after)}</span><button class="secondary" data-remove="${e.month}" aria-label="Retirer ${e.month}">Retirer</button></div>`).join('');
  $('month-list').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{entries=entries.filter(e=>e.month!==b.dataset.remove);$('month-status').textContent='Mois retiré.';renderMonths();});
+ $('compare-a').closest('.tool-actions').hidden=entries.length<2;$('annual-year').closest('.tool-actions').hidden=!entries.length;
  const choices=entries.map(e=>`<option value="${e.month}">${e.month}</option>`).join('');
- $('compare-a').innerHTML=choices;$('compare-b').innerHTML=choices;$('compare-b').selectedIndex=entries.length-1;
+ $('compare-a').innerHTML=choices;$('compare-a').selectedIndex=Math.max(0,entries.length-2);$('compare-b').innerHTML=choices;$('compare-b').selectedIndex=entries.length-1;
  $('annual-year').innerHTML=[...new Set(entries.map(e=>e.month.slice(0,4)))].reverse().map(y=>`<option>${y}</option>`).join('');
  renderHistory();
 }
@@ -66,6 +70,7 @@ function renderHistory(){
  if(!year){$('annual-output').innerHTML='<p>Ajoutez des bulletins pour obtenir le bilan annuel.</p>';return;}
  const s=annualSummary(entries,year);
  $('annual-output').innerHTML=`<h4>Bilan ${year} · ${s.months}/12 mois</h4><div class="table-wrap"><table class="conversion-table"><thead><tr><th>Élément</th><th>Somme des valeurs connues</th><th>Mois renseignés</th></tr></thead><tbody>${Object.entries(s.totals).map(([k,t])=>`<tr><th scope="row">${label(k)}</th><td>${fmt(k,t.value)}</td><td>${t.count}/12</td></tr>`).join('')}</tbody></table></div><p class="tiny">${s.missing.length?'Mois absents : '+s.missing.join(', ')+'. ':'Les 12 mois sont présents. '}Un champ absent n’est jamais considéré comme zéro. Pas d’extrapolation ni de cumul annuel du bulletin.</p>`;
+ renderTrend(entries,year);
 }
 function renderTools(){
  const s=smicCheck({month:$('smic-month').value,hourly:read('smic-hour')});

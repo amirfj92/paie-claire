@@ -1,4 +1,7 @@
+
+import {initNavigation,showReport,showEntry,invalidate} from './navigation.js';
 import './style.css';
+import './refresh.css';
 import {fields,extract,calculate,money,parseNumber,norm,needsPublicTableOCR,mergePublicTableOCR} from './engine.js';
 import {hourlyBreakdown,convertSalary,overtime} from './hourly.js';
 import {initAdvanced,setAdvancedCurrent,resetAdvanced} from './advanced-ui.js';
@@ -32,7 +35,8 @@ Taux horaire brut 16,48`;
 let version=0, busy=false, verifiedValues=null, recognizedRows=[];
 $('fields').innerHTML=fields.map(([id,label,desc])=>`<div class="field"><label for="${id}">${label}</label><div class="unit"><input id="${id}" type="text" inputmode="decimal" placeholder="—" autocomplete="off" aria-describedby="hint-${id}"><span>${id==='hours'?'h':id==='taxRate'?'%':'€'}</span></div><small id="hint-${id}">${desc}</small><div class="hint" id="found-${id}"></div></div>`).join('');
 const status=s=>$('status').textContent=s;
-function clearFields(){recognizedRows=[];verifiedValues=null;setAdvancedCurrent(null);$('use-payslip').disabled=true;for(const [id] of fields){$(id).value='';$('found-'+id).textContent='';$(id).removeAttribute('aria-invalid');}}
+let isExample=false;
+function clearFields(){invalidate();isExample=false;$('demo-note').dataset.active='false';$('line-search').value='';$('line-count').textContent='';$('input-error').textContent='';recognizedRows=[];verifiedValues=null;setAdvancedCurrent(null);$('use-payslip').disabled=true;for(const [id] of fields){$(id).value='';$('found-'+id).textContent='';$(id).removeAttribute('aria-invalid');}}
 function readText(t){
  clearFields(); $('results').hidden=true;
  const {values,matches,recognized}=extract(t);recognizedRows=recognized;
@@ -45,10 +49,11 @@ function readText(t){
  status(Object.keys(values).length+' montant(s) proposé(s). Vérifiez chaque chiffre avec votre bulletin. Les autres sont à saisir manuellement.');
 }
 async function load(file){
+ if(file)location.hash='analyse';
  if(!file||busy)return;
  if(file.size>15*1024*1024){status('Fichier trop volumineux (15 Mo maximum).');return;}
  if(!/\.(pdf|jpg|jpeg|png|webp|bmp)$/i.test(file.name)){status('Format non accepté. Choisissez un PDF ou une image compatible.');return;}
- const token=++version; busy=true; clearFields(); $('raw').value=''; $('results').hidden=true;$('lines').hidden=true;$('line-list').textContent='';$('file').disabled=true;
+ const token=++version; busy=true; location.hash='analyse';clearFields(); $('raw').value=''; $('results').hidden=true;$('lines').hidden=true;$('line-list').textContent='';$('file').disabled=true;
  let worker;
  const active=()=>{if(token!==version)throw Error('annulé');};
  try{
@@ -99,7 +104,7 @@ async function load(file){
     }
    }finally{await doc.destroy();}
   }else content=await ocr(file);
-  active();$('raw').value=content;document.querySelector('.text-details').open=true;readText(content);
+  active();$('raw').value=content;document.querySelector('.text-details').open=true;readText(content);showEntry();
  }catch(e){if(token===version)status('Lecture impossible : '+(e.message||'erreur inconnue')+'. Vous pouvez saisir les montants manuellement.');}
  finally{if(worker)await worker.terminate().catch(()=>{});busy=false;$('file').disabled=false;$('file').value='';}
 }
@@ -107,7 +112,7 @@ $('file').onchange=e=>load(e.target.files[0]);
 $('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag');};
 $('drop').ondragleave=()=>$('drop').classList.remove('drag');
 $('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');load(e.dataTransfer.files[0]);};
-$('parse').onclick=()=>{if(busy)return;readText($('raw').value);};
+$('parse').onclick=()=>{if(busy)return;readText($('raw').value);showEntry();};
 $('reset').onclick=()=>{version++;clearFields();resetAdvanced();$('raw').value='';$('results').hidden=true;$('results').textContent='';$('lines').hidden=true;$('line-list').textContent='';$('convert-amount').value='2500';$('convert-direction').value='gross';$('convert-period').value='month';$('convert-hours').value='151,67';$('convert-rate').value='20';$('extra-hourly').value='';$('extra-hours').value='1';$('extra-bonus').value='';$('convert-rate-note').textContent='20 % est un exemple fictif modifiable, pas un taux légal.';updateConverter();status('Données effacées.');};
 function hourCards(v){
  const h=hourlyBreakdown(v);
@@ -115,22 +120,23 @@ function hourCards(v){
  return `<section class="hour-section"><div class="section-title"><div><h3>Votre rémunération par heure</h3><p>${h.hours?h.hours.toLocaleString('fr-FR')+' h indiquées sur la fiche.':'Renseignez le nombre d’heures du bulletin pour calculer les moyennes.'}</p></div></div><div class="hour-grid">${card('Taux brut normal déclaré',h.contract,'Taux inscrit sur le bulletin, hors majorations.')}${card('Taux net normal estimé',h.estimatedContractNet,h.rate!==null?'Estimation avant impôt, avec le taux effectif de cotisations de la fiche.':'Taux brut normal et cotisations nécessaires.')}${card('Brut moyen',h.gross,'Total brut ÷ heures indiquées ; primes éventuelles incluses.')}${card('Net moyen avant impôt',h.netBefore,'Net avant impôt ÷ heures, ajustements éventuels inclus.')}${card('Net moyen après impôt',h.netAfter,'Montant versé ÷ heures indiquées.',true)}${card('Net moyen hors ajustements',h.netWithoutAdjustments,'Avant impôt, sans les remboursements et retenues identifiés ; primes brutes incluses.')}</div></section>`;
 }
 function render(){
+ $('input-error').textContent='';
  const v={};let valid=true;
  for(const [id,label] of fields){const input=$(id);v[id]=parseNumber(input.value);const invalid=input.value.trim()&&(v[id]===null||(['hours','hourly','taxRate'].includes(id)&&v[id]<0)||(id==='taxRate'&&v[id]>100));if(invalid){input.setAttribute('aria-invalid','true'); $('found-'+id).textContent='Valeur invalide — vérifiez '+label;valid=false;}else input.removeAttribute('aria-invalid');}
- if(!valid){status('Corrigez les valeurs signalées.');return;}
- if(!Object.values(v).some(Number.isFinite)){status('Saisissez au moins un montant pour commencer.');return;}
+ if(!valid){$('input-error').textContent='Corrigez les valeurs signalées.';document.querySelector('[aria-invalid=true]')?.focus();return;}
+ if(!Object.values(v).some(Number.isFinite)){$('input-error').textContent='Saisissez au moins un montant pour commencer.';$('gross').focus();return;}
  const computed=calculate(v);const metrics=computed.metrics.filter(([a])=>!/^Net moyen|^Taux horaire/.test(a)),checks=computed.checks;
- verifiedValues={...v};setAdvancedCurrent(verifiedValues);$('use-payslip').disabled=!(Number.isFinite(v.gross)&&v.gross>0&&Number.isFinite(v.hours)&&v.hours>0&&hourlyBreakdown(v).rate!==null&&hourlyBreakdown(v).rate<1);
+ verifiedValues={...v};setAdvancedCurrent(verifiedValues,isExample);$('use-payslip').disabled=!(Number.isFinite(v.gross)&&v.gross>0&&Number.isFinite(v.hours)&&v.hours>0&&hourlyBreakdown(v).rate!==null&&hourlyBreakdown(v).rate<1);
  const card=(id,desc)=>`<article class="result-card ${id==='after'?'highlight':''}"><span>${fields.find(x=>x[0]===id)[1]}</span><strong>${money(v[id])}</strong><p>${desc}</p></article>`;
  $('results').innerHTML=`<div class="section-title"><div><p class="eyebrow">VOTRE ANALYSE</p><h2>Où va votre argent ?</h2><p>Calculs basés sur les valeurs que vous avez saisies ou confirmées.</p></div><div class="actions"><a class="secondary" href="#advanced">Comparer / bilan annuel</a><button class="secondary" id="print">Imprimer / PDF</button></div></div>${renderVisuals(v,recognizedRows)}${hourCards(v)}<div class="result-grid">${card('after','Ce que vous devez recevoir sur votre compte.')}${card('gross','Votre rémunération avant les retenues.')}${card('before','Ce que vous percevriez avant l’impôt.')}${card('tax','L’impôt retenu à la source.')}${card('taxable','Le montant fiscal, pas le montant reçu.')}${card('social','Le montant utilisé pour certaines prestations.')}${card('employee','Votre part des cotisations, si renseignée.')}${card('adjustments','Remboursements et autres ajustements, si renseignés.')}${card('employer','La part financée par votre employeur.')}${card('cost','Le coût total affiché sur votre fiche.')}</div>${renderCalculations(v)}<section class="panel calculation-panel"><h3>Vérifier une cotisation manuellement</h3><p>Si les colonnes n’ont pas été reconnues, recopiez la base, le pourcentage et le montant de la ligne.</p><div class="convert-form"><div class="field"><label for="check-base">Base retenue (€)</label><div class="unit"><input id="check-base" inputmode="decimal" placeholder="ex. 2500"></div></div><div class="field"><label for="check-rate">Taux (%)</label><div class="unit"><input id="check-rate" inputmode="decimal" placeholder="ex. 6,9"></div></div><div class="field"><label for="check-amount">Montant de la ligne (€)</label><div class="unit"><input id="check-amount" inputmode="decimal" placeholder="ex. 172,50"></div></div></div><p id="check-manual" aria-live="polite">Renseignez les trois valeurs.</p></section><div class="result-lower"><div class="panel"><h3>Vos chiffres en détail</h3>${metrics.length?metrics.map(([a,b,c])=>`<div class="metric"><span>${esc(a)}</span><strong>${esc(b)}</strong><small>${esc(c)}</small></div>`).join(''):'<p>Renseignez plus de montants pour afficher les calculs.</p>'}</div><div class="panel"><h3>Points à contrôler</h3>${checks.length?checks.map(c=>`<div class="check ${c.ok?'ok':'warn'}"><strong>${c.ok?'✓ Cohérent':'! À vérifier'} · ${esc(c.title)}</strong><p>${esc(c.message)}</p></div>`).join(''):'<p>Renseignez les montants nécessaires pour comparer les calculs.</p>'}<p class="tiny">Ces contrôles sont arithmétiques, pas un audit de conformité. Les écarts ne prouvent pas une erreur et un résultat cohérent ne garantit pas une paie correcte.</p></div></div>`;
  for(const id of ['check-base','check-rate','check-amount'])$(id).oninput=()=>{
  const f=checkFormula({base:parseNumber($('check-base').value),rate:parseNumber($('check-rate').value),actual:parseNumber($('check-amount').value)});
  $('check-manual').textContent=f?'Montant calculé : '+money(f.expected)+' · Montant imprimé : '+money(f.actual)+' · Écart (montants absolus) : '+money(f.difference)+(f.ok?' · Cohérent à 2 centimes près.':' · Vérifiez les arrondis, la base et la période.'):'Renseignez les trois valeurs.';
  };
- $('results').hidden=false;$('print').onclick=()=>window.print();$('results').scrollIntoView({behavior:'smooth',block:'start'});
+ $('results').hidden=false;$('print').onclick=()=>window.print();showReport(v,checks,isExample);
 }
 $('analyze').onclick=render;
-function example(){if(busy)return;$('raw').value=demo;readText(demo);render();}
+function example(){if(busy)return;$('raw').value=demo;readText(demo);isExample=true;render();}
 $('demo').onclick=example;$('demo-top').onclick=example;
 function renderFaq(q=''){$('qa').innerHTML=faq.filter(a=>norm(a.join(' ')).includes(norm(q))).map(([q,a])=>`<details class="question"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')||'<p>Aucune question trouvée. Essayez un autre mot.</p>';}
 $('search').oninput=e=>renderFaq(e.target.value);renderFaq();
@@ -155,5 +161,9 @@ $('use-payslip').onclick=()=>{
 };
 updateConverter();
 
-initAdvanced();
-for(const [id] of fields)$(id).addEventListener('input',()=>{verifiedValues=null;setAdvancedCurrent(null);$('use-payslip').disabled=true;$('results').hidden=true;});
+initAdvanced();initNavigation();
+$('start').onclick=()=>$('file').click();
+$('new-slip').onclick=()=>{clearFields();$('raw').value='';$('line-list').replaceChildren();status('Choisissez votre prochain bulletin.');location.hash='analyse';};
+$('reset').addEventListener('click',()=>{$('search').value='';renderFaq();});
+
+for(const [id] of fields)$(id).addEventListener('input',()=>{invalidate();$('input-error').textContent='';verifiedValues=null;setAdvancedCurrent(null);$('use-payslip').disabled=true;$('results').hidden=true;});
