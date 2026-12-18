@@ -2,23 +2,45 @@ import './style.css';
 import {fields,extract,calculate,money,parseNumber,norm,needsPublicTableOCR,mergePublicTableOCR} from './engine.js';
 import {hourlyBreakdown,convertSalary,overtime} from './hourly.js';
 import {initAdvanced,setAdvancedCurrent,resetAdvanced} from './advanced-ui.js';
+import {renderVisuals,renderCalculations,renderLineFormulas,checkFormula} from './visuals.js';
 import {faq} from './faq.js';
 import {eraseGridPixels} from './ocr-grid.js';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const demo='Salaire brut 2 500,00\nCotisations salariales 500,00\nNet à payer avant impôt 2 000,00\nNet imposable 2 200,00\nMontant net social 2 000,00\nPrélèvement à la source 110,00\nTaux de prélèvement 5,00\nNet à payer 1 890,00\nCotisations patronales 850,00\nCoût total employeur 3 350,00\nHeures rémunérées 151,67\nTaux horaire brut 16,48';
-let version=0, busy=false, verifiedValues=null;
+const demo=`ELEMENTS DE REVENU BRUT Quantité Valeur unitaire Montant Employeur
+SALAIRE DE BASE 151,67 16,483 2500,00
+SALAIRE BRUT 2500,00
+MONTANT BRUT 2500,00
+COTISATIONS ET CONTRIBUTIONS SOCIALES OBLIGATOIRES Base Taux Salarié Employeur
+Sécurité Sociale Vieillesse plafonnée 2500,00 6,900 -172,50 213,75
+CSG déductible 2456,25 6,800 -167,03 0,00
+Retraite complémentaire 2500,00 3,150 -78,75 118,13
+TOTAL DES COTISATIONS ET CONTRIBUTIONS OBLIGATOIRES -500,00 850,00
+MONTANT NET SOCIAL 2000,00
+MONTANT NET A PAYER AVANT IMPOT SUR LE REVENU 2000,00
+IMPOT SUR LE REVENU Base Taux Montant Cumul annuel
+Montant net imposable 0,00 0,000 2200,00 4400,00
+IMPOT SUR LE REVENU PRELEVE A LA SOURCE 2200,00 5,000 110,00 220,00
+MONTANT NET A PAYER (en Euros) 1890,00
+Total versé par l'employeur 3350,00
+DU MOIS CUMULE DU MOIS CUMULE
+BRUT 2500,00 5000,00 COTISATIONS SALARIALES 500,00 1000,00
+COTISATIONS PATRONALES 850,00 1700,00
+Total ajustements nets 0,00
+Heures rémunérées 151,67
+Taux horaire brut 16,48`;
+let version=0, busy=false, verifiedValues=null, recognizedRows=[];
 $('fields').innerHTML=fields.map(([id,label,desc])=>`<div class="field"><label for="${id}">${label}</label><div class="unit"><input id="${id}" type="text" inputmode="decimal" placeholder="—" autocomplete="off" aria-describedby="hint-${id}"><span>${id==='hours'?'h':id==='taxRate'?'%':'€'}</span></div><small id="hint-${id}">${desc}</small><div class="hint" id="found-${id}"></div></div>`).join('');
 const status=s=>$('status').textContent=s;
-function clearFields(){verifiedValues=null;setAdvancedCurrent(null);$('use-payslip').disabled=true;for(const [id] of fields){$(id).value='';$('found-'+id).textContent='';$(id).removeAttribute('aria-invalid');}}
+function clearFields(){recognizedRows=[];verifiedValues=null;setAdvancedCurrent(null);$('use-payslip').disabled=true;for(const [id] of fields){$(id).value='';$('found-'+id).textContent='';$(id).removeAttribute('aria-invalid');}}
 function readText(t){
  clearFields(); $('results').hidden=true;
- const {values,matches,recognized}=extract(t);
+ const {values,matches,recognized}=extract(t);recognizedRows=recognized;
  for(const [id,val] of Object.entries(values))$(id).value=String(val).replace('.',',');
  for(const [id,items] of Object.entries(matches)){
   $('found-'+id).textContent=(id in values?'Repéré — à confirmer : ':'Plusieurs valeurs ou cumul — choisissez le montant mensuel : ')+items.map(x=>x.line).join(' / ');
  }
- $('line-list').innerHTML=recognized.map(g=>`<details class="line"><summary>${esc(g.title)} <span>${esc(g.line)}</span></summary><p>${esc(g.explanation)}</p>${g.detail?.length?'<ul class="line-values">'+g.detail.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul>':''}</details>`).join('');
+ $('line-list').innerHTML=recognized.map(g=>`<details class="line"><summary>${esc(g.title)} <span>${esc(g.line)}</span></summary><p>${esc(g.explanation)}</p>${g.detail?.length?'<ul class="line-values">'+g.detail.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul>':''}${renderLineFormulas(g)}</details>`).join('');
  $('lines').hidden=!recognized.length;
  status(Object.keys(values).length+' montant(s) proposé(s). Vérifiez chaque chiffre avec votre bulletin. Les autres sont à saisir manuellement.');
 }
@@ -100,8 +122,11 @@ function render(){
  const computed=calculate(v);const metrics=computed.metrics.filter(([a])=>!/^Net moyen|^Taux horaire/.test(a)),checks=computed.checks;
  verifiedValues={...v};setAdvancedCurrent(verifiedValues);$('use-payslip').disabled=!(Number.isFinite(v.gross)&&v.gross>0&&Number.isFinite(v.hours)&&v.hours>0&&hourlyBreakdown(v).rate!==null&&hourlyBreakdown(v).rate<1);
  const card=(id,desc)=>`<article class="result-card ${id==='after'?'highlight':''}"><span>${fields.find(x=>x[0]===id)[1]}</span><strong>${money(v[id])}</strong><p>${desc}</p></article>`;
- const bar=Number.isFinite(v.gross)&&v.gross>0&&Number.isFinite(v.after)&&v.after>=0&&v.after<=v.gross?`<div class="bar-block"><div class="bar-label"><strong>Net reçu / brut</strong><span>${(v.after/v.gross*100).toLocaleString('fr-FR',{maximumFractionDigits:1})} %</span></div><div class="bar"><i style="width:${v.after/v.gross*100}%"></i></div><p>Le reste n’est pas forcément composé uniquement de cotisations.</p></div>`:'';
- $('results').innerHTML=`<div class="section-title"><div><p class="eyebrow">VOTRE ANALYSE</p><h2>Où va votre argent ?</h2><p>Calculs basés sur les valeurs que vous avez saisies ou confirmées.</p></div><div class="actions"><a class="secondary" href="#advanced">Comparer / bilan annuel</a><button class="secondary" id="print">Imprimer / PDF</button></div></div>${hourCards(v)}<div class="result-grid">${card('after','Ce que vous devez recevoir sur votre compte.')}${card('gross','Votre rémunération avant les retenues.')}${card('before','Ce que vous percevriez avant l’impôt.')}${card('tax','L’impôt retenu à la source.')}${card('taxable','Le montant fiscal, pas le montant reçu.')}${card('social','Le montant utilisé pour certaines prestations.')}${card('employee','Votre part des cotisations, si renseignée.')}${card('adjustments','Remboursements et autres ajustements, si renseignés.')}${card('employer','La part financée par votre employeur.')}${card('cost','Le coût total affiché sur votre fiche.')}</div>${bar}<div class="result-lower"><div class="panel"><h3>Vos chiffres en détail</h3>${metrics.length?metrics.map(([a,b,c])=>`<div class="metric"><span>${esc(a)}</span><strong>${esc(b)}</strong><small>${esc(c)}</small></div>`).join(''):'<p>Renseignez plus de montants pour afficher les calculs.</p>'}</div><div class="panel"><h3>Points à contrôler</h3>${checks.length?checks.map(c=>`<div class="check ${c.ok?'ok':'warn'}"><strong>${c.ok?'✓ Cohérent':'! À vérifier'} · ${esc(c.title)}</strong><p>${esc(c.message)}</p></div>`).join(''):'<p>Renseignez les montants nécessaires pour comparer les calculs.</p>'}<p class="tiny">Ces contrôles sont arithmétiques, pas un audit de conformité. Les écarts ne prouvent pas une erreur et un résultat cohérent ne garantit pas une paie correcte.</p></div></div>`;
+ $('results').innerHTML=`<div class="section-title"><div><p class="eyebrow">VOTRE ANALYSE</p><h2>Où va votre argent ?</h2><p>Calculs basés sur les valeurs que vous avez saisies ou confirmées.</p></div><div class="actions"><a class="secondary" href="#advanced">Comparer / bilan annuel</a><button class="secondary" id="print">Imprimer / PDF</button></div></div>${renderVisuals(v,recognizedRows)}${hourCards(v)}<div class="result-grid">${card('after','Ce que vous devez recevoir sur votre compte.')}${card('gross','Votre rémunération avant les retenues.')}${card('before','Ce que vous percevriez avant l’impôt.')}${card('tax','L’impôt retenu à la source.')}${card('taxable','Le montant fiscal, pas le montant reçu.')}${card('social','Le montant utilisé pour certaines prestations.')}${card('employee','Votre part des cotisations, si renseignée.')}${card('adjustments','Remboursements et autres ajustements, si renseignés.')}${card('employer','La part financée par votre employeur.')}${card('cost','Le coût total affiché sur votre fiche.')}</div>${renderCalculations(v)}<section class="panel calculation-panel"><h3>Vérifier une cotisation manuellement</h3><p>Si les colonnes n’ont pas été reconnues, recopiez la base, le pourcentage et le montant de la ligne.</p><div class="convert-form"><div class="field"><label for="check-base">Base retenue (€)</label><div class="unit"><input id="check-base" inputmode="decimal" placeholder="ex. 2500"></div></div><div class="field"><label for="check-rate">Taux (%)</label><div class="unit"><input id="check-rate" inputmode="decimal" placeholder="ex. 6,9"></div></div><div class="field"><label for="check-amount">Montant de la ligne (€)</label><div class="unit"><input id="check-amount" inputmode="decimal" placeholder="ex. 172,50"></div></div></div><p id="check-manual" aria-live="polite">Renseignez les trois valeurs.</p></section><div class="result-lower"><div class="panel"><h3>Vos chiffres en détail</h3>${metrics.length?metrics.map(([a,b,c])=>`<div class="metric"><span>${esc(a)}</span><strong>${esc(b)}</strong><small>${esc(c)}</small></div>`).join(''):'<p>Renseignez plus de montants pour afficher les calculs.</p>'}</div><div class="panel"><h3>Points à contrôler</h3>${checks.length?checks.map(c=>`<div class="check ${c.ok?'ok':'warn'}"><strong>${c.ok?'✓ Cohérent':'! À vérifier'} · ${esc(c.title)}</strong><p>${esc(c.message)}</p></div>`).join(''):'<p>Renseignez les montants nécessaires pour comparer les calculs.</p>'}<p class="tiny">Ces contrôles sont arithmétiques, pas un audit de conformité. Les écarts ne prouvent pas une erreur et un résultat cohérent ne garantit pas une paie correcte.</p></div></div>`;
+ for(const id of ['check-base','check-rate','check-amount'])$(id).oninput=()=>{
+ const f=checkFormula({base:parseNumber($('check-base').value),rate:parseNumber($('check-rate').value),actual:parseNumber($('check-amount').value)});
+ $('check-manual').textContent=f?'Montant calculé : '+money(f.expected)+' · Montant imprimé : '+money(f.actual)+' · Écart (montants absolus) : '+money(f.difference)+(f.ok?' · Cohérent à 2 centimes près.':' · Vérifiez les arrondis, la base et la période.'):'Renseignez les trois valeurs.';
+ };
  $('results').hidden=false;$('print').onclick=()=>window.print();$('results').scrollIntoView({behavior:'smooth',block:'start'});
 }
 $('analyze').onclick=render;

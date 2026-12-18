@@ -124,7 +124,7 @@ function recognizeColumnLayout(lines) {
       }else continue;
     }else if(section==='contribution'){
       if(/^total des cotisations|^exonerations/.test(key))continue;
-      if(a.length===4 && a[2]<=0 && a[3]>=0)notes.push('Base : '+money(a[0]),'Taux salarié : '+a[1].toLocaleString('fr-FR')+' %','Part salarié : '+money(a[2]),'Part employeur : '+money(a[3]));
+      if(a.length===4 && a[2]<=0 && a[3]>=0)notes.push('Base : '+money(a[0]),'Taux salarié : '+a[1].toLocaleString('fr-FR',{maximumFractionDigits:4})+' %','Part salarié : '+money(a[2]),'Part employeur : '+money(a[3]));
       else if(a.length===2 && a[0]<0 && a[1]>=0)notes.push('Part salarié : '+money(a[0]),'Part employeur : '+money(a[1]));
       else if(a.length===2 && a[0]>=0 && a[1]>=0 && /securite sociale.*maladie|accidents? du travail|^famille|^chomage/.test(key))notes.push('Base : '+money(a[0]),'Part employeur : '+money(a[1]));
       else if(a.length===1 && /^autres charges dues par l.employeur/.test(key))notes.push('Part employeur : '+money(a[0]));
@@ -233,9 +233,9 @@ function recognizeOtherLayouts(lines) {
       title=title??'Indemnité';explanation=explanation??'Indemnité ajoutée au montant reçu, selon les conditions de la fiche.';
     }else if(section==='contribution'&&g&&!/^exoneration/.test(label)){
       // For the 6-column layout, each side has its own base and rate. For ambiguous 3-number rows leave untranslated.
-      if(dot&&a.length===6)notes.push('Base salarié : '+money(a[0]),'Taux salarié : '+a[1].toLocaleString('fr-FR')+' %','Part salarié : '+money(a[2]),'Base employeur : '+money(a[3]),'Taux employeur : '+a[4].toLocaleString('fr-FR')+' %','Part employeur : '+money(a[5]));
-      else if(!dot&&a.length===4)notes.push('Base : '+money(a[0]),'Taux salarié : '+a[1].toLocaleString('fr-FR')+' %','Part salarié : '+money(a[2]),'Part employeur : '+money(a[3]));
-      else if(a.length===3&&/^csg/.test(label))notes.push('Base : '+money(a[0]),'Taux salarié : '+a[1].toLocaleString('fr-FR')+' %','Part salarié : '+money(a[2]));
+      if(dot&&a.length===6)notes.push('Base salarié : '+money(a[0]),'Taux salarié : '+a[1].toLocaleString('fr-FR',{maximumFractionDigits:4})+' %','Part salarié : '+money(a[2]),'Base employeur : '+money(a[3]),'Taux employeur : '+a[4].toLocaleString('fr-FR',{maximumFractionDigits:4})+' %','Part employeur : '+money(a[5]));
+      else if(!dot&&a.length===4)notes.push('Base : '+money(a[0]),'Taux salarié : '+a[1].toLocaleString('fr-FR',{maximumFractionDigits:4})+' %','Part salarié : '+money(a[2]),'Part employeur : '+money(a[3]));
+      else if(a.length===3&&/^csg/.test(label))notes.push('Base : '+money(a[0]),'Taux salarié : '+a[1].toLocaleString('fr-FR',{maximumFractionDigits:4})+' %','Part salarié : '+money(a[2]));
       else continue;
     }else continue;
     structured.push({line,title:title??'Ligne de paie',explanation:explanation??'Montant lu sur le bulletin.',detail:notes});
@@ -291,9 +291,9 @@ function recognizePublicLayout(lines){
   if(/^traitement brut\b/.test(key)&&a.length===1){title='Traitement brut';explanation='Rémunération de base de l’agent public, distincte du brut total avec indemnités.';notes.push('Effet sur le brut : '+money(a[0]));}
   else if(/^indem\.? residence\b/.test(key)&&a.length===1){title='Indemnité de résidence';explanation='Complément de rémunération associé à la zone géographique d’affectation.';notes.push('Effet sur le brut : '+money(a[0]));}
   else if(/^indem\.? diff\b/.test(key)&&a.length===1){title='Indemnité différentielle';explanation='Complément de rémunération affiché sur le bulletin.';notes.push('Effet sur le brut : '+money(a[0]));}
-  else if(/^(?:ircantec|vieillesse)\b/.test(key)&&a.length===5){title=key.startsWith('ircantec')?'Ircantec — retraite complémentaire':'Assurance vieillesse — retraite de base';explanation=key.startsWith('ircantec')?'Régime de retraite complémentaire des agents contractuels de droit public concernés.':'Cotisation de retraite de base.';notes.push('Base : '+money(a[0]),'Taux salarié : '+a[1].toLocaleString('fr-FR')+' %','Part salarié : '+money(a[2]),'Taux employeur : '+a[3].toLocaleString('fr-FR')+' %','Part employeur : '+money(a[4]));}
-  else if(/^(?:csg|rds|crds)\b/.test(key)&&a.length===3){title='CSG / CRDS';explanation='Contributions sociales ; le libellé indique si une partie est déductible ou non.';notes.push('Base : '+money(a[0]),'Taux salarié : '+a[1].toLocaleString('fr-FR')+' %','Part salarié : '+money(a[2]));}
-  else if(/^(?:maladie|alloc fam|sol\. autonomie|chomage|fnal|taxe transport|taxe salaire)/.test(key)&&a.length===3){title='Contribution employeur';explanation='Une cotisation payée par l’employeur, distincte de vos retenues salariales.';notes.push('Base : '+money(a[0]),'Taux employeur : '+a[1].toLocaleString('fr-FR')+' %','Part employeur : '+money(a[2]));}
+  else if(/^(?:ircantec|vieillesse)\b/.test(key)&&a.length===5){title=key.startsWith('ircantec')?'Ircantec — retraite complémentaire':'Assurance vieillesse — retraite de base';explanation=key.startsWith('ircantec')?'Régime de retraite complémentaire des agents contractuels de droit public concernés.':'Cotisation de retraite de base.';notes.push('Base : '+money(a[0]),'Taux salarié : '+a[1].toLocaleString('fr-FR',{maximumFractionDigits:4})+' %','Part salarié : '+money(a[2]),'Taux employeur : '+a[3].toLocaleString('fr-FR',{maximumFractionDigits:4})+' %','Part employeur : '+money(a[4]));}
+  else if(/^(?:csg|rds|crds)\b/.test(key)&&a.length===3){title='CSG / CRDS';explanation='Contributions sociales ; le libellé indique si une partie est déductible ou non.';notes.push('Base : '+money(a[0]),'Taux salarié : '+a[1].toLocaleString('fr-FR',{maximumFractionDigits:4})+' %','Part salarié : '+money(a[2]));}
+  else if(/^(?:maladie|alloc fam|sol\. autonomie|chomage|fnal|taxe transport|taxe salaire)/.test(key)&&a.length===3){title='Contribution employeur';explanation='Une cotisation payée par l’employeur, distincte de vos retenues salariales.';notes.push('Base : '+money(a[0]),'Taux employeur : '+a[1].toLocaleString('fr-FR',{maximumFractionDigits:4})+' %','Part employeur : '+money(a[2]));}
   else continue;
   structured.push({line,title,explanation,detail:notes});
  }
