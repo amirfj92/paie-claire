@@ -4,6 +4,7 @@ import {initNavigation,showReport,showEntry,invalidate} from './navigation.js';
 import './style.css';
 import './refresh.css';
 import './mobile.css';
+import './novafact.css';
 import {fields,extract,calculate,money,parseNumber,norm,needsPublicTableOCR,mergePublicTableOCR} from './engine.js';
 import {hourlyBreakdown,convertSalary,overtime} from './hourly.js';
 import {initAdvanced,setAdvancedCurrent,resetAdvanced} from './advanced-ui.js';

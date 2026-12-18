@@ -1,7 +1,7 @@
 import {money,parseNumber,norm} from './engine.js';
 const finite=Number.isFinite;
 const cents=x=>Math.round(x*100);
-const colors={gross:'#527e67',adjustment:'#729bb9',net:'#235c40',employee:'#b67a29',tax:'#a54e68',deduction:'#735b91',unknown:'#8a9490',employer:'#536f95'};
+const colors={gross:'var(--chart-gross)',adjustment:'#729bb9',net:'var(--chart-net)',employee:'var(--gold)',tax:'var(--chart-tax)',deduction:'#735b91',unknown:'#8a9490',employer:'#536f95'};
 const item=(id,label,amount)=>({id,label,amount:amount/100,color:colors[id]});
 // Balance validated monthly values in integer cents. A balancing residual is explicitly unknown,
 // never attributed to social insurance, tax, or a guessed reimbursement.
@@ -42,7 +42,7 @@ function sankey(flow){
  const midTop=20,midX=190,bar=10;
  let offset=0;const incoming=inputs.map(x=>{const y=midTop+offset;offset+=x.h;return `<path d="M 28 ${x.y} C 95 ${x.y}, 125 ${y}, ${midX} ${y} L ${midX} ${y+x.h} C 125 ${y+x.h},95 ${x.y+x.h},28 ${x.y+x.h} Z" fill="${x.color}" opacity=".68"/><rect x="18" y="${x.y}" width="${bar}" height="${x.h}" rx="1" fill="${x.color}"/>`;});
  offset=0;const outgoing=outputs.map(x=>{const y=midTop+offset;offset+=x.h;return `<path d="M 200 ${y} C 267 ${y},305 ${x.y},372 ${x.y} L 372 ${x.y+x.h} C 305 ${x.y+x.h},267 ${y+x.h},200 ${y+x.h} Z" fill="${x.color}" opacity=".68"/><rect x="372" y="${x.y}" width="${bar}" height="${x.h}" rx="1" fill="${x.color}"/>`;});
- return `<div class="flow-labels"><span>Origine</span><span>Sommes disponibles</span><span>Destination</span></div><svg class="sankey" viewBox="0 0 ${width} ${height}" role="img" aria-label="Flux proportionnels des origines vers les destinations, détaillés dans les légendes"><title>Flux du brut au net versé</title>${incoming.join('')}${outgoing.join('')}<rect x="${midX}" y="${midTop}" width="${bar}" height="120" rx="1" fill="#60796e"/></svg><div class="flow-legends"><div><h4>Entrées · ${money(flow.total)}</h4>${legend(flow.inputs,flow.total)}</div><div><h4>Sorties · ${money(flow.total)}</h4>${legend(flow.outputs,flow.total)}</div></div>`;
+ return `<div class="flow-labels"><span>Origine</span><span>Sommes disponibles</span><span>Destination</span></div><svg class="sankey" viewBox="0 0 ${width} ${height}" role="img" aria-label="Flux proportionnels des origines vers les destinations, détaillés dans les légendes"><title>Flux du brut au net versé</title>${incoming.join('')}${outgoing.join('')}<rect x="${midX}" y="${midTop}" width="${bar}" height="120" rx="1" fill="var(--muted)"/></svg><div class="flow-legends"><div><h4>Entrées · ${money(flow.total)}</h4>${legend(flow.inputs,flow.total)}</div><div><h4>Sorties · ${money(flow.total)}</h4>${legend(flow.outputs,flow.total)}</div></div>`;
 }
 const getNote=(row,key)=>{
  const note=row.detail?.find(x=>x.startsWith(key+' :'));

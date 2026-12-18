@@ -31,7 +31,7 @@ export function explainChange({changes,contributions,complete,residual}){
  const rows=items.map(({key,value})=>{
   const sign=value>0?'+':'−';
   const text=key==='rest'?'Écart non expliqué':labels[key]+(changes[key]>0?' en hausse':' en baisse');
-  return `<div class="effect"><span>${text}</span><b>${sign}${money(Math.abs(value))}</b><i style="width:${100*Math.abs(value)/scale}%;background:${value>0?'#20805e':'#bf553c'}"></i></div>`;
+  return `<div class="effect"><span>${text}</span><b>${sign}${money(Math.abs(value))}</b><i style="width:${100*Math.abs(value)/scale}%;background:${value>0?'var(--chart-net)':'var(--chart-tax)'}"></i></div>`;
  }).join('');
  return `<section class="balance"><h3>${headline}</h3><p>Effet de chaque variation sur le montant versé, du premier au second mois.</p>${rows}${!complete?'<p>Explication partielle. Certaines valeurs manquent.</p>':residual?'<p>Vérifiez les montants et les ajustements sur les deux bulletins.</p>':'<p>Les montants renseignés expliquent tout l’écart.</p>'}</section>`;
 }

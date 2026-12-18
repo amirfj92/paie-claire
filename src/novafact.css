@@ -1,0 +1,80 @@
+/* NovaFact • palette Ardoise des pages publiques */
+:root {
+  color-scheme: light;
+  --brand: #1447e6;
+  --brand-hover: #1038c7;
+  --gold: #c9a84c;
+  --page: #f5f7fa;
+  --surface: #fff;
+  --raised: #f1f4f8;
+  --overlay: #e8edf3;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #d8dde5;
+  --strong-border: #aab3c0;
+  --soft: #eff4ff;
+  --link: #1447e6;
+  --deep: #1038c7;
+  --success: #166534;
+  --success-bg: #e8f6ee;
+  --warning: #9a3412;
+  --warning-bg: #fdf3e6;
+  --danger: #b91c1c;
+  --danger-bg: #ffe5e5;
+  --chart-net: #1447e6;
+  --chart-tax: #bf5361;
+  --chart-gross: #475569;
+  --halo: #cfddff;
+  --band: #0f172a;
+}
+@media screen and (prefers-color-scheme:dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b1120;
+    --surface: #111827;
+    --raised: #1a2232;
+    --overlay: #222b3c;
+    --ink: #f3f4f6;
+    --muted: #a3adbb;
+    --border: #2b3646;
+    --strong-border: #475569;
+    --soft: #243044;
+    --link: #8cb4ff;
+    --deep: #b3ceff;
+    --success: #b7dcc6;
+    --success-bg: #1e3328;
+    --warning: #f0d0a8;
+    --warning-bg: #3a2c1c;
+    --danger: #f0b4b0;
+    --danger-bg: #45212b;
+    --chart-net: #648fff;
+    --chart-tax: #ed8792;
+    --chart-gross: #a3adbb;
+    --halo: #203d78;
+    --band: #1a2846;
+  }
+}
+::selection { background:rgba(20,71,230,.22) }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px }
+input,select,textarea { accent-color:var(--brand); color:var(--ink) }
+input::placeholder,textarea::placeholder { color:var(--muted); opacity:1 }
+#lab input,.text-details textarea,#line-search {
+  background:var(--raised);border:1px solid var(--border);
+  width:100%;min-width:0;padding:12px;border-radius:10px;
+}
+.powered,.nf-promo { display:inline-flex;align-items:center;color:var(--ink);gap:10px }
+.powered { font-size:14px;letter-spacing:-.02em;margin-bottom:20px }
+.powered strong,.nf-promo strong { font-weight:750 }
+.powered:hover,.nf-promo:hover { text-decoration:none;color:var(--link) }
+.powered:hover strong,.nf-promo:hover strong { text-decoration:underline }
+.powered img,.nf-promo img { flex:none }
+.nf-promo { padding:10px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface);text-align:left }
+.nf-promo small { display:block;color:var(--muted);font-size:13px;margin-top:3px }
+.nf-promo b,.powered b { color:var(--link);font-size:17px }
+footer { align-items:center;flex-wrap:wrap }
+footer>div { display:grid;gap:4px }
+@media(max-width:600px){
+  footer { flex-direction:column-reverse;align-items:stretch }
+  .nf-promo b { margin-left:auto }
+  .powered { margin-bottom:16px }
+}

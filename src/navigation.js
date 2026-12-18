@@ -85,7 +85,7 @@ export function renderTrend(entries,year){
  const host=$('annual-output');
  if(!year)return;
  const section=document.createElement('div');section.className='trend';
- section.innerHTML=(t.rows.length?`<h4>Net versé par mois</h4><p>Moyenne sur ${t.rows.length} mois renseigné(s) · <b>${money(t.average)}</b></p>`+t.rows.map(e=>`<div><span>${new Date(e.month+'-01T12:00:00').toLocaleDateString('fr-FR',{month:'short'})}</span><i><b style="width:${Math.abs(e.values.after)/t.peak*100}%;background:${e.values.after<0?'#ab4551':'#247a61'}"></b></i><strong>${money(e.values.after)}</strong></div>`).join(''):'')+'<button class="secondary">Exporter le bilan CSV</button><p class="tiny">Ce fichier contient vos montants personnels.</p>';
+ section.innerHTML=(t.rows.length?`<h4>Net versé par mois</h4><p>Moyenne sur ${t.rows.length} mois renseigné(s) · <b>${money(t.average)}</b></p>`+t.rows.map(e=>`<div><span>${new Date(e.month+'-01T12:00:00').toLocaleDateString('fr-FR',{month:'short'})}</span><i><b style="width:${Math.abs(e.values.after)/t.peak*100}%;background:${e.values.after<0?'var(--chart-tax)':'var(--chart-net)'}"></b></i><strong>${money(e.values.after)}</strong></div>`).join(''):'')+'<button class="secondary">Exporter le bilan CSV</button><p class="tiny">Ce fichier contient vos montants personnels.</p>';
  section.querySelector('button').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv(entries,year)],{type:'text/csv;charset=utf-8'}));a.download='bilan-'+year+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
  host.prepend(section);
 }
