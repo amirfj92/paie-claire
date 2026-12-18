@@ -19,7 +19,7 @@ export function showReport(v,checks,demo){
  };
  panels.forEach(([title],i)=>{const b=document.createElement('button');b.textContent=title;b.onclick=()=>select(i);tabs.append(b);});
  tabs.lastChild.hidden=!$('line-list').children.length;
- summary.querySelector('button').onclick=()=>select(2);
+ summary.querySelector('button').onclick=()=>{select(2);root.querySelector('.audit').scrollIntoView({block:'start'});};
  root.querySelector('.section-title').after(summary,tabs);
  root.querySelector('h2').textContent=demo?'Exemple de bulletin':'Votre salaire en détail';
  root.querySelector('.section-title p:last-child').textContent=demo?'Tous les montants de cet exemple sont fictifs.':'Calculs fondés sur les montants confirmés.';
@@ -73,7 +73,7 @@ export function initNavigation(){
  const panels=[...$('advanced').querySelectorAll('article.tool-panel')];
  const buttons=document.createElement('div');buttons.className='switches';
  const list=[$('advanced').querySelector('.tool-panel'),...panels];
- ['Comparaison & bilan','SMIC','Augmentation','Primes','Congés','Public / privé'].forEach((name,i)=>{
+ ['Comparaison & bilan','SMIC','Augmentation','Primes','Congés','Public / privé','Temps & offres'].forEach((name,i)=>{
   const b=document.createElement('button');b.textContent=name;b.onclick=()=>{list.forEach((p,j)=>{show(p,j===i);buttons.children[j].setAttribute('aria-pressed',String(i===j));});};buttons.append(b);
  });
  $('advanced').firstElementChild.after(buttons);buttons.firstChild.click();

@@ -1,3 +1,5 @@
+import {initLab,syncLab,resetLab} from './lab.js';
+import {explainChange} from './review.js';
 import {renderTrend} from './navigation.js';
 import {fields,money,parseNumber} from './engine.js';
 import {comparisonKeys,compareMonths,annualSummary,smicCheck,raiseEstimate,leaveEstimate,publicLeave,premium} from './advanced.js';
@@ -41,14 +43,14 @@ export function initAdvanced(){
  for(const id of ['smic-month','smic-hour','raise-gross','raise-percent','raise-rate','raise-hours','premium-kind','premium-hour','premium-hours','premium-percent','premium-rate','leave-sector','leave-ref','leave-acquired','leave-taken','leave-maintained','leave-days','sector-kind'])$(id).addEventListener('input',renderTools);
  $('smic-use').onclick=()=>{if(current&&Number.isFinite(current.hourly)){$('smic-hour').value=current.hourly;if($('save-month').value)$('smic-month').value=$('save-month').value;renderTools();}};
  $('raise-use').onclick=()=>{if(!current)return;$('raise-gross').value=current.gross;$('raise-hours').value=current.hours;$('raise-rate').value=(current.employee/current.gross*100).toFixed(4);renderTools();};
- renderMonths();renderTools();
+ initLab();renderMonths();renderTools();
 }
 export function setAdvancedCurrent(v,demo=false){
- sample=demo;
+ syncLab(v);sample=demo;
  current=v;if(!v)$('save-month').value='';$('save-month-btn').disabled=!v;$('smic-use').disabled=!(v&&Number.isFinite(v.hourly));$('raise-use').disabled=!(v&&v.gross>0&&v.hours>0&&Number.isFinite(v.employee)&&v.employee>=0&&v.employee<v.gross);
 }
 export function resetAdvanced(){
- entries=[];setAdvancedCurrent(null);$('month-status').textContent='';$('save-month').value='';$('smic-month').value='2026-12';$('smic-hour').value='';$('raise-gross').value='2500';$('raise-percent').value='5';$('raise-rate').value='20';$('raise-hours').value='151,67';$('premium-kind').value='night';for(const id of ['premium-hour','premium-hours','premium-percent','leave-ref','leave-acquired','leave-taken','leave-maintained'])$(id).value='';$('premium-rate').value='20';$('leave-days').value='5';$('leave-sector').value='private';$('sector-kind').value='private';renderMonths();renderTools();
+ resetLab();entries=[];setAdvancedCurrent(null);$('month-status').textContent='';$('save-month').value='';$('smic-month').value='2026-12';$('smic-hour').value='';$('raise-gross').value='2500';$('raise-percent').value='5';$('raise-rate').value='20';$('raise-hours').value='151,67';$('premium-kind').value='night';for(const id of ['premium-hour','premium-hours','premium-percent','leave-ref','leave-acquired','leave-taken','leave-maintained'])$(id).value='';$('premium-rate').value='20';$('leave-days').value='5';$('leave-sector').value='private';$('sector-kind').value='private';renderMonths();renderTools();
 }
 function renderMonths(){
  entries.sort((a,b)=>a.month.localeCompare(b.month));
@@ -64,7 +66,7 @@ function renderHistory(){
  const a=entries.find(e=>e.month===$('compare-a').value),b=entries.find(e=>e.month===$('compare-b').value);
  if(a&&b&&a!==b){
   const c=compareMonths(a.values,b.values);
-  $('compare-output').innerHTML=`<h4>Évolution du net versé : ${sign(c.changes.after)}</h4><div class="table-wrap"><table class="conversion-table"><thead><tr><th>Élément</th><th>${a.month}</th><th>${b.month}</th><th>Écart</th></tr></thead><tbody>${comparisonKeys.map(k=>`<tr><th scope="row">${label(k)}</th><td>${fmt(k,a.values[k])}</td><td>${fmt(k,b.values[k])}</td><td>${delta(k,c.changes[k])}</td></tr>`).join('')}</tbody></table></div><h4>Pourquoi le versement change</h4>${c.contributions.map(({key,value})=>`<div class="metric"><span>Effet de : ${label(key)}</span><strong>${sign(value)}</strong></div>`).join('')}<p class="tiny">${c.complete?'Écart restant non expliqué : '+money(c.residual)+'. Les effets sont calculés arithmétiquement, pas une identification automatique de chaque prime.':'Montants manquants : impossible de réconcilier entièrement la différence. Les effets affichés sont partiels, pas des causes certaines.'}</p>`;
+  $('compare-output').innerHTML=`${explainChange(c)}<h4>Détail des deux mois</h4><div class="table-wrap"><table class="conversion-table"><thead><tr><th>Élément</th><th>${a.month}</th><th>${b.month}</th><th>Écart</th></tr></thead><tbody>${comparisonKeys.map(k=>`<tr><th scope="row">${label(k)}</th><td>${fmt(k,a.values[k])}</td><td>${fmt(k,b.values[k])}</td><td>${delta(k,c.changes[k])}</td></tr>`).join('')}</tbody></table></div>`;
  }else $('compare-output').innerHTML='<p>Ajoutez et sélectionnez deux mois différents pour les comparer.</p>';
  const year=$('annual-year').value;
  if(!year){$('annual-output').innerHTML='<p>Ajoutez des bulletins pour obtenir le bilan annuel.</p>';return;}
