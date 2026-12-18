@@ -1,3 +1,4 @@
+import {initMore,syncMore,resetMore} from './app.js';
 import {initLab,syncLab,resetLab} from './lab.js';
 import {explainChange} from './review.js';
 import {renderTrend} from './navigation.js';
@@ -43,14 +44,14 @@ export function initAdvanced(){
  for(const id of ['smic-month','smic-hour','raise-gross','raise-percent','raise-rate','raise-hours','premium-kind','premium-hour','premium-hours','premium-percent','premium-rate','leave-sector','leave-ref','leave-acquired','leave-taken','leave-maintained','leave-days','sector-kind'])$(id).addEventListener('input',renderTools);
  $('smic-use').onclick=()=>{if(current&&Number.isFinite(current.hourly)){$('smic-hour').value=current.hourly;if($('save-month').value)$('smic-month').value=$('save-month').value;renderTools();}};
  $('raise-use').onclick=()=>{if(!current)return;$('raise-gross').value=current.gross;$('raise-hours').value=current.hours;$('raise-rate').value=(current.employee/current.gross*100).toFixed(4);renderTools();};
- initLab();renderMonths();renderTools();
+ initLab();initMore();renderMonths();renderTools();
 }
 export function setAdvancedCurrent(v,demo=false){
- syncLab(v);sample=demo;
+ syncLab(v);syncMore(v);sample=demo;
  current=v;if(!v)$('save-month').value='';$('save-month-btn').disabled=!v;$('smic-use').disabled=!(v&&Number.isFinite(v.hourly));$('raise-use').disabled=!(v&&v.gross>0&&v.hours>0&&Number.isFinite(v.employee)&&v.employee>=0&&v.employee<v.gross);
 }
 export function resetAdvanced(){
- resetLab();entries=[];setAdvancedCurrent(null);$('month-status').textContent='';$('save-month').value='';$('smic-month').value='2026-12';$('smic-hour').value='';$('raise-gross').value='2500';$('raise-percent').value='5';$('raise-rate').value='20';$('raise-hours').value='151,67';$('premium-kind').value='night';for(const id of ['premium-hour','premium-hours','premium-percent','leave-ref','leave-acquired','leave-taken','leave-maintained'])$(id).value='';$('premium-rate').value='20';$('leave-days').value='5';$('leave-sector').value='private';$('sector-kind').value='private';renderMonths();renderTools();
+ resetLab();resetMore();entries=[];setAdvancedCurrent(null);$('month-status').textContent='';$('save-month').value='';$('smic-month').value='2026-12';$('smic-hour').value='';$('raise-gross').value='2500';$('raise-percent').value='5';$('raise-rate').value='20';$('raise-hours').value='151,67';$('premium-kind').value='night';for(const id of ['premium-hour','premium-hours','premium-percent','leave-ref','leave-acquired','leave-taken','leave-maintained'])$(id).value='';$('premium-rate').value='20';$('leave-days').value='5';$('leave-sector').value='private';$('sector-kind').value='private';renderMonths();renderTools();
 }
 function renderMonths(){
  entries.sort((a,b)=>a.month.localeCompare(b.month));

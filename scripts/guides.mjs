@@ -1,3 +1,4 @@
+import {more} from './more-guides.mjs';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 const root='https://paie.novafact.fr';
 const sp=['Service Public · Fiche de paie','https://www.service-public.gouv.fr/particuliers/vosdroits/F559'];
@@ -17,7 +18,7 @@ export const guides=[
  ['4. Comparer avec le virement','Repérez le net avant impôt, le prélèvement à la source puis le net payé. En cas d’écart, recherchez un acompte, des titres-restaurant ou un remboursement de transport. Contrôlez les montants lus sur le document original avant de demander une explication au service paie.']
  ]},
 {
- slug:'salaire-brut-en-net',short:'Passer du brut au net',
+ slug:'salaire-brut-en-net',kind:'gross',short:'Passer du brut au net',
  title:'2 500 € brut, combien en net ?',
  desc:'Exemple de conversion de 2 500 € brut en net avant et après impôt. Adaptez les cotisations et les ajustements aux chiffres de votre bulletin.',
  intro:'Avec 500 € de cotisations salariales et aucun autre ajustement, 2 500 € brut donnent 2 000 € avant impôt. Si le prélèvement est de 110 €, le virement atteint 1 890 €. Ces chiffres sont fictifs.',
@@ -29,7 +30,7 @@ export const guides=[
  ['Estimer une offre sans bulletin','Dans le convertisseur, modifiez le pourcentage de cotisations pour tester plusieurs hypothèses. Pour une estimation affinée selon votre contrat, utilisez le simulateur de l’Urssaf.']
  ]},
 {
- slug:'taux-horaire-net',short:'Calculer son taux horaire net',
+ slug:'taux-horaire-net',kind:'hourly',short:'Calculer son taux horaire net',
  title:'Comment calculer son taux horaire net ?',
  desc:'Calculez le salaire horaire moyen brut, net avant impôt et net versé à partir du nombre d’heures rémunérées et des montants du mois.',
  intro:'Divisez le net du mois par le nombre d’heures rémunérées sur la même période. Le choix du net dépend de la question que vous vous posez.',
@@ -51,7 +52,7 @@ export const guides=[
  ['Pourquoi le net imposable est-il plus élevé ?','Le net imposable, aussi appelé net fiscal, suit les règles fiscales. Une fraction de la CSG peut être retenue sur le salaire tout en restant imposable. Pour contrôler le prélèvement, repérez la base mensuelle imprimée sur la ligne correspondante et distinguez-la du cumul annuel.'],
  ['Quel montant regarder pour la Caf ?','Pour les salaires de votre déclaration trimestrielle de RSA ou de prime d’activité, repérez la ligne « Montant net social ». Comparez-la aux données préremplies pour le mois concerné. Si la ligne manque, demandez-la au service paie avant de remplacer ce montant par un autre net.'],
  ['Que faire si deux chiffres diffèrent ?','Vérifiez d’abord le nom de la ligne, le mois de versement et l’employeur. Si vous avez plusieurs bulletins, comparez chaque source de revenu séparément avant de vérifier les totaux.']
- ]}
+ ]},...more
 ];
 export const pathFor=g=>'/guides/'+g.slug+'/';
 const links=items=>items.map(g=>`<a href="${pathFor(g)}">${g.short} <span aria-hidden="true">→</span></a>`).join('');
@@ -70,6 +71,7 @@ export function render(g){
 <script type="application/ld+json">${JSON.stringify(data)}</script></head>
 <body><header><a href="/"><img src="/novafact.svg" width="32" height="32" alt="">NovaFact Paie</a><a href="/#analyse">Analyser ma paie</a></header>
 <main><article><a href="/#guides">← Guides pratiques</a><h1>${g.title}</h1><p class="lead">${g.intro}</p>
+${g.kind?`<div id="calculator" data-kind="${g.kind}"></div><script type="module" src="/guides/sim.js"></script>`:''}
 ${g.blocks.map(([heading,body,eq])=>`<h2>${heading}</h2><p>${body}</p>${eq?`<div class="formula">${eq}</div>`:''}`).join('\n')}
 <a class="cta" href="/#${g.action[0]}">${g.action[1]} →</a>
 <p>Analyse locale sans compte. Les calculs sont indicatifs.</p>
@@ -79,7 +81,10 @@ ${g.blocks.map(([heading,body,eq])=>`<h2>${heading}</h2><p>${body}</p>${eq?`<div
 export async function buildGuides(dir){
  await mkdir(dir+'/guides',{recursive:true});
  const css=await readFile(new URL('../src/lecture.css',import.meta.url),'utf8');
- await writeFile(dir+'/guides/lecture.css',css);
+ const simCss=await readFile(new URL('../src/sim.css',import.meta.url),'utf8');
+ const sim=await readFile(new URL('../src/sim.js',import.meta.url),'utf8');
+ await writeFile(dir+'/guides/lecture.css',css+'\n'+simCss);
+ await writeFile(dir+'/guides/sim.js',sim+'\nconst el=document.getElementById("calculator");mount(el,el.dataset.kind);');
  for(const g of guides){
   await mkdir(dir+pathFor(g),{recursive:true});
   await writeFile(dir+pathFor(g)+'index.html',render(g));

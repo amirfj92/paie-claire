@@ -4,7 +4,7 @@
   "description": "Décryptez votre fiche de paie française, localement.",
   "scripts": {
     "dev": "node scripts/assets.mjs && vite --host 0.0.0.0",
-    "build": "node scripts/assets.mjs && vite build",
+    "build": "node scripts/assets.mjs && vite build && node scripts/offline.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test"
   },
