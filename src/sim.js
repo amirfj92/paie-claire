@@ -62,7 +62,7 @@ export function mount(box,kind,withSlip=false){
   let html='';
   if(pro){
    const f=freelance(a,b,c,d);
-   if(f)html=row('Tarif journalier HT minimum estimé',euro(f.daily))+row('CA annuel HT à encaisser',euro(f.revenue))+row('CA mensuel moyen HT',euro(f.revenue/12))+row('Cotisations annuelles',euro(f.annualFees))+row('Frais annuels',euro(f.annualCosts))+row('Calcul du CA',euro((a+b)*12)+' ÷ '+number(1-d/100));
+   if(f)html=row('Tarif journalier HT minimum estimé',euro(f.daily))+row('CA annuel HT à encaisser',euro(f.revenue))+row('CA mensuel moyen HT',euro(f.revenue/12))+row('Cotisations annuelles',euro(f.annualFees))+row('Frais annuels',euro(f.annualCosts))+row('Calcul du CA',euro((a+b)*12)+' ÷ '+(1-d/100).toLocaleString('fr-FR',{maximumFractionDigits:12}));
   }else if(clock){
    const time=elapsed()+d*60;
    const t=ticker(a,b,time,c);
