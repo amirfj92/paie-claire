@@ -1,6 +1,7 @@
 import './style.css';
 import {fields,extract,calculate,money,parseNumber,norm,needsPublicTableOCR,mergePublicTableOCR} from './engine.js';
 import {hourlyBreakdown,convertSalary,overtime} from './hourly.js';
+import {initAdvanced,setAdvancedCurrent,resetAdvanced} from './advanced-ui.js';
 import {faq} from './faq.js';
 import {eraseGridPixels} from './ocr-grid.js';
 const $=id=>document.getElementById(id);
@@ -9,7 +10,7 @@ const demo='Salaire brut 2 500,00\nCotisations salariales 500,00\nNet à payer a
 let version=0, busy=false, verifiedValues=null;
 $('fields').innerHTML=fields.map(([id,label,desc])=>`<div class="field"><label for="${id}">${label}</label><div class="unit"><input id="${id}" type="text" inputmode="decimal" placeholder="—" autocomplete="off" aria-describedby="hint-${id}"><span>${id==='hours'?'h':id==='taxRate'?'%':'€'}</span></div><small id="hint-${id}">${desc}</small><div class="hint" id="found-${id}"></div></div>`).join('');
 const status=s=>$('status').textContent=s;
-function clearFields(){verifiedValues=null;$('use-payslip').disabled=true;for(const [id] of fields){$(id).value='';$('found-'+id).textContent='';$(id).removeAttribute('aria-invalid');}}
+function clearFields(){verifiedValues=null;setAdvancedCurrent(null);$('use-payslip').disabled=true;for(const [id] of fields){$(id).value='';$('found-'+id).textContent='';$(id).removeAttribute('aria-invalid');}}
 function readText(t){
  clearFields(); $('results').hidden=true;
  const {values,matches,recognized}=extract(t);
@@ -85,7 +86,7 @@ $('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag');};
 $('drop').ondragleave=()=>$('drop').classList.remove('drag');
 $('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');load(e.dataTransfer.files[0]);};
 $('parse').onclick=()=>{if(busy)return;readText($('raw').value);};
-$('reset').onclick=()=>{version++;clearFields();$('raw').value='';$('results').hidden=true;$('results').textContent='';$('lines').hidden=true;$('line-list').textContent='';$('convert-amount').value='2500';$('convert-direction').value='gross';$('convert-period').value='month';$('convert-hours').value='151,67';$('convert-rate').value='20';$('extra-hourly').value='';$('extra-hours').value='1';$('extra-bonus').value='';$('convert-rate-note').textContent='20 % est un exemple fictif modifiable, pas un taux légal.';updateConverter();status('Données effacées.');};
+$('reset').onclick=()=>{version++;clearFields();resetAdvanced();$('raw').value='';$('results').hidden=true;$('results').textContent='';$('lines').hidden=true;$('line-list').textContent='';$('convert-amount').value='2500';$('convert-direction').value='gross';$('convert-period').value='month';$('convert-hours').value='151,67';$('convert-rate').value='20';$('extra-hourly').value='';$('extra-hours').value='1';$('extra-bonus').value='';$('convert-rate-note').textContent='20 % est un exemple fictif modifiable, pas un taux légal.';updateConverter();status('Données effacées.');};
 function hourCards(v){
  const h=hourlyBreakdown(v);
  const card=(label,value,description,emphasis=false)=>`<article class="result-card ${emphasis?'highlight':''}"><span>${label}</span><strong>${Number.isFinite(value)?money(value)+' /h':'Non renseigné'}</strong><p>${description}</p></article>`;
@@ -97,10 +98,10 @@ function render(){
  if(!valid){status('Corrigez les valeurs signalées.');return;}
  if(!Object.values(v).some(Number.isFinite)){status('Saisissez au moins un montant pour commencer.');return;}
  const computed=calculate(v);const metrics=computed.metrics.filter(([a])=>!/^Net moyen|^Taux horaire/.test(a)),checks=computed.checks;
- verifiedValues={...v};$('use-payslip').disabled=!(Number.isFinite(v.gross)&&v.gross>0&&Number.isFinite(v.hours)&&v.hours>0&&hourlyBreakdown(v).rate!==null&&hourlyBreakdown(v).rate<1);
+ verifiedValues={...v};setAdvancedCurrent(verifiedValues);$('use-payslip').disabled=!(Number.isFinite(v.gross)&&v.gross>0&&Number.isFinite(v.hours)&&v.hours>0&&hourlyBreakdown(v).rate!==null&&hourlyBreakdown(v).rate<1);
  const card=(id,desc)=>`<article class="result-card ${id==='after'?'highlight':''}"><span>${fields.find(x=>x[0]===id)[1]}</span><strong>${money(v[id])}</strong><p>${desc}</p></article>`;
  const bar=Number.isFinite(v.gross)&&v.gross>0&&Number.isFinite(v.after)&&v.after>=0&&v.after<=v.gross?`<div class="bar-block"><div class="bar-label"><strong>Net reçu / brut</strong><span>${(v.after/v.gross*100).toLocaleString('fr-FR',{maximumFractionDigits:1})} %</span></div><div class="bar"><i style="width:${v.after/v.gross*100}%"></i></div><p>Le reste n’est pas forcément composé uniquement de cotisations.</p></div>`:'';
- $('results').innerHTML=`<div class="section-title"><div><p class="eyebrow">VOTRE ANALYSE</p><h2>Où va votre argent ?</h2><p>Calculs basés sur les valeurs que vous avez saisies ou confirmées.</p></div><button class="secondary" id="print">Imprimer / PDF</button></div>${hourCards(v)}<div class="result-grid">${card('after','Ce que vous devez recevoir sur votre compte.')}${card('gross','Votre rémunération avant les retenues.')}${card('before','Ce que vous percevriez avant l’impôt.')}${card('tax','L’impôt retenu à la source.')}${card('taxable','Le montant fiscal, pas le montant reçu.')}${card('social','Le montant utilisé pour certaines prestations.')}${card('employee','Votre part des cotisations, si renseignée.')}${card('adjustments','Remboursements et autres ajustements, si renseignés.')}${card('employer','La part financée par votre employeur.')}${card('cost','Le coût total affiché sur votre fiche.')}</div>${bar}<div class="result-lower"><div class="panel"><h3>Vos chiffres en détail</h3>${metrics.length?metrics.map(([a,b,c])=>`<div class="metric"><span>${esc(a)}</span><strong>${esc(b)}</strong><small>${esc(c)}</small></div>`).join(''):'<p>Renseignez plus de montants pour afficher les calculs.</p>'}</div><div class="panel"><h3>Points à contrôler</h3>${checks.length?checks.map(c=>`<div class="check ${c.ok?'ok':'warn'}"><strong>${c.ok?'✓ Cohérent':'! À vérifier'} · ${esc(c.title)}</strong><p>${esc(c.message)}</p></div>`).join(''):'<p>Renseignez les montants nécessaires pour comparer les calculs.</p>'}<p class="tiny">Ces contrôles sont arithmétiques, pas un audit de conformité. Les écarts ne prouvent pas une erreur et un résultat cohérent ne garantit pas une paie correcte.</p></div></div>`;
+ $('results').innerHTML=`<div class="section-title"><div><p class="eyebrow">VOTRE ANALYSE</p><h2>Où va votre argent ?</h2><p>Calculs basés sur les valeurs que vous avez saisies ou confirmées.</p></div><div class="actions"><a class="secondary" href="#advanced">Comparer / bilan annuel</a><button class="secondary" id="print">Imprimer / PDF</button></div></div>${hourCards(v)}<div class="result-grid">${card('after','Ce que vous devez recevoir sur votre compte.')}${card('gross','Votre rémunération avant les retenues.')}${card('before','Ce que vous percevriez avant l’impôt.')}${card('tax','L’impôt retenu à la source.')}${card('taxable','Le montant fiscal, pas le montant reçu.')}${card('social','Le montant utilisé pour certaines prestations.')}${card('employee','Votre part des cotisations, si renseignée.')}${card('adjustments','Remboursements et autres ajustements, si renseignés.')}${card('employer','La part financée par votre employeur.')}${card('cost','Le coût total affiché sur votre fiche.')}</div>${bar}<div class="result-lower"><div class="panel"><h3>Vos chiffres en détail</h3>${metrics.length?metrics.map(([a,b,c])=>`<div class="metric"><span>${esc(a)}</span><strong>${esc(b)}</strong><small>${esc(c)}</small></div>`).join(''):'<p>Renseignez plus de montants pour afficher les calculs.</p>'}</div><div class="panel"><h3>Points à contrôler</h3>${checks.length?checks.map(c=>`<div class="check ${c.ok?'ok':'warn'}"><strong>${c.ok?'✓ Cohérent':'! À vérifier'} · ${esc(c.title)}</strong><p>${esc(c.message)}</p></div>`).join(''):'<p>Renseignez les montants nécessaires pour comparer les calculs.</p>'}<p class="tiny">Ces contrôles sont arithmétiques, pas un audit de conformité. Les écarts ne prouvent pas une erreur et un résultat cohérent ne garantit pas une paie correcte.</p></div></div>`;
  $('results').hidden=false;$('print').onclick=()=>window.print();$('results').scrollIntoView({behavior:'smooth',block:'start'});
 }
 $('analyze').onclick=render;
@@ -128,3 +129,6 @@ $('use-payslip').onclick=()=>{
  updateConverter();
 };
 updateConverter();
+
+initAdvanced();
+for(const [id] of fields)$(id).addEventListener('input',()=>{verifiedValues=null;setAdvancedCurrent(null);$('use-payslip').disabled=true;$('results').hidden=true;});

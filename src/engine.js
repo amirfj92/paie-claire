@@ -20,7 +20,7 @@ export const glossary = [
  [/heures normales/,'Heures normales','Heures rémunérées au taux de base.'],
  [/salaire de base|salaire mensuel/,'Salaire de base','La rémunération prévue au contrat, avant primes, heures en plus ou absences.'],
  [/heures supp|h\.s\.|heures complement/,'Heures en plus','Heures payées en plus de la durée habituelle. Le taux et les règles dépendent du contrat et des accords applicables.'],
- [/majoration nuit|majoration dimanche|majoration jour ferie/,'Majoration horaire','Montant supplémentaire lié aux heures de nuit, du dimanche ou d’un jour férié. Vérifiez le nombre d’heures et le taux prévu.'],
+ [/(?:majoration|prime|majo\.?) (?:de |du |des )?(?:nuit|dimanche|jours? feries?)/,'Majoration horaire','Montant supplémentaire lié aux heures de nuit, du dimanche ou d’un jour férié. Vérifiez le nombre d’heures et le taux prévu.'],
  [/prime|majoration|bonus/,'Prime ou majoration','Une somme ajoutée au salaire pour un motif précis : ancienneté, nuit, dimanche, performance…'],
  [/securite sociale - maladie|securite sociale maladie/,'Assurance maladie','Cotisation de protection sociale liée notamment à la santé, la maternité et l’invalidité. Vérifiez la colonne employeur.'],
  [/absence|retenue absence|maladie|ijss/,'Absence ou indemnités','Peut modifier le salaire. Comparez les dates, les heures et les indemnités éventuelles avec votre situation.'],
@@ -343,6 +343,11 @@ export function calculate(v){
  const knownAdjustments=Number.isFinite(v.adjustments);
  const gap=v.before-(v.gross-v.employee+(knownAdjustments?v.adjustments:0));
  out.checks.push({ok:Math.abs(gap)<=.02,title:'Passage du brut au net avant impôt',message:Math.abs(gap)<=.02?'Brut moins cotisations salariales, plus les ajustements renseignés, correspond au net avant impôt.':`Différence de ${money(gap)} après cotisations et ajustements renseignés : transport, titres-restaurant, acompte, avantages ou autres ajustements peuvent l’expliquer.`});
+ }
+ if(has('gross','employee')&&v.gross>0&&(v.employee<0||v.employee>v.gross))out.checks.push({ok:false,title:'Cotisations salariales inhabituelles',message:'Le total est négatif ou supérieur au brut. Vérifiez le signe, la période et les éventuelles régularisations.'});
+ if(has('gross','employer','cost')){
+ const expected=v.gross+v.employer, gap=v.cost-expected;
+ out.checks.push({ok:Math.abs(gap)<=.02,title:'Coût employeur',message:Math.abs(gap)<=.02?'Brut plus cotisations patronales correspond au coût affiché.':`Écart de ${money(gap)} par rapport au brut plus cotisations patronales. Allègements, remboursements et autres éléments peuvent expliquer cet écart.`});
  }
  if(has('adjustments'))out.metrics.push(['Ajustements nets',money(v.adjustments),'Remboursements et éventuelles retenues après cotisations, si renseignés.']);
  if(has('gross','before')&&v.gross>0)out.metrics.push(['Écart brut → net avant impôt',money(v.gross-v.before), 'Ce n’est pas nécessairement le total des cotisations.']);

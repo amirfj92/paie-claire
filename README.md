@@ -42,7 +42,7 @@ Sources de référence pour les explications (consultées le 17/12/2026) :
 
 ## Limites / pistes
 
-L'application ne prend pas en charge l'intégralité des conventions collectives, salariés publics, particularités d'intérim, cotisations, cumuls annuels ou régularisations. Vérifiez toutes les extractions. Une future version pourra comparer deux bulletins, reconnaître davantage de colonnes et intégrer des règles versionnées. Aucun document réel n'est inclus.
+L'application ne prend pas en charge l'intégralité des conventions collectives, salariés publics, particularités d'intérim, cotisations, cumuls annuels ou régularisations. Vérifiez toutes les extractions. La comparaison s’appuie sur les champs confirmés, sans identification automatique des causes détaillées ligne par ligne. Les règles versionnées restent limitées au repère SMIC. Aucun document réel n'est inclus.
 
 Dépendances : PDF.js, Tesseract.js, Vite et données OCR françaises. Leurs licences propres s'appliquent. Aucune licence générale de redistribution du code original n'a été choisie à ce stade.
 
@@ -59,3 +59,12 @@ Références : [cotisations d’un agent contractuel](https://www.service-public
 
 ### Rémunération horaire et simulateurs
 Le tableau horaire distingue le taux brut normal **déclaré**, son équivalent net **indicatif** (part salariale observée), et les moyennes calculées à partir des heures du bulletin. Les moyennes peuvent inclure des primes, indemnités ou ajustements. Un calculateur séparé convertit un montant horaire, mensuel ou annuel dans les deux sens brut/net sur 12 mois identiques, avant impôt, avec un taux de cotisations explicite et modifiable. Le bouton d'import reprend les valeurs confirmées du bulletin. Le simulateur de majoration applique le pourcentage fourni par l'utilisateur sans modéliser les exonérations. Les calculs restent locaux et les valeurs importées sont effacées au reset.
+
+### Outils avancés
+- Comparaison de deux mois : écarts pour chaque champ disponible et réconciliation du net versé (brut, cotisations salariales, ajustements, impôt) avec résidu explicite.
+- Bilan annuel : somme des montants mensuels confirmés et couverture par champ ; aucun montant absent traité comme zéro, aucune extrapolation. Un total par mois, un même emploi pour le bilan. Les entrées restent en mémoire, effacées à la fermeture ou au reset.
+- Contrôles supplémentaires : cohérence du coût employeur et cotisations inhabituelles, sans diagnostic légal.
+- Repère SMIC horaire brut France hors Mayotte de janvier 2022 à décembre 2026 ; pas de projection hors période ni calcul de cas particuliers. [Insee – historique](https://www.insee.fr/fr/statistiques/1375188), [Service Public – SMIC](https://www.service-public.gouv.fr/particuliers/vosdroits/F2300).
+- Simulation d’augmentation, de primes de nuit, dimanche et jours fériés, et congés payés. Hypothèses réglables, sans calcul réglementaire des cotisations. Le maintien de salaire doit être fourni par l’utilisateur, puis comparé au dixième proratisé. Pour le public, repère de congés annuels d’une année complète.
+- Comparaison pédagogique des statuts privé, contractuel et fonctionnaire, sans taux universel.
+- Références : [nuit](https://www.service-public.gouv.fr/particuliers/vosdroits/F2212), [dimanche](https://www.service-public.gouv.fr/particuliers/vosdroits/F13887), [jours fériés](https://www.service-public.gouv.fr/particuliers/vosdroits/F2405), [congés privés](https://www.service-public.gouv.fr/particuliers/vosdroits/F33359), [congés publics](https://www.service-public.gouv.fr/particuliers/vosdroits/F488), [contractuels](https://www.service-public.gouv.fr/particuliers/vosdroits/F469), [fonctionnaires](https://www.service-public.gouv.fr/particuliers/vosdroits/F468). Vérifié le 18/12/2026.
