@@ -7,3 +7,6 @@ await copyFile(dir('node_modules/tesseract.js/dist/worker.min.js'),dir('public/o
 await copyFile(dir('node_modules/tesseract.js/dist/worker.min.js.LICENSE.txt'),dir('public/ocr/worker.min.js.LICENSE.txt'));
 for(const name of await readdir(dir('node_modules/tesseract.js-core/')))if(/\.wasm(?:\.js)?$|^LICENSE$/.test(name))await copyFile(dir('node_modules/tesseract.js-core/'+name),dir('public/ocr/core/'+name));
 await copyFile(dir('node_modules/@tesseract.js-data/fra/4.0.0_best_int/fra.traineddata.gz'),dir('public/ocr/lang/fra.traineddata.gz'));
+import {buildGuides} from './guides.mjs';
+import {fileURLToPath} from 'node:url';
+await buildGuides(fileURLToPath(dir('public')));

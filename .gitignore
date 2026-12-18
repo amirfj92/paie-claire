@@ -3,3 +3,7 @@ dist/
 public/ocr/
 .vercel/
 *.log
+
+/public/guides/
+/public/sitemap.xml
+/public/robots.txt

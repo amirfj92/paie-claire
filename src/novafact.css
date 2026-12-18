@@ -85,3 +85,9 @@ footer>div { display:grid;gap:4px }
   header .brand { font-size:18px }
   .brand img { width:26px;height:26px;margin-right:6px }
 }
+#guides{margin:44px 0}
+.reading{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:14px;margin-top:22px}
+.reading a{display:grid;align-content:start;gap:7px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;color:var(--muted);font-size:15px;line-height:1.55}
+.reading strong{font-size:18px;color:var(--link);letter-spacing:-.025em}
+.reading a:hover{border-color:var(--link);background:var(--soft)}
+@media print{#guides{display:none!important}}

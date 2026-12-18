@@ -36,6 +36,7 @@ function route(){
  if(page==='rapport'&&!$('results').children.length)page='analyse';
  if(!['top','analyse','saisie','rapport','conversion','advanced','faq'].includes(page))page='top';
  const home=page==='top',entry=['analyse','saisie'].includes(page),report=page==='rapport';
+ show($('guides'),home||page==='faq');
  show(hero,home);show($('analyse'),home||entry||report);
  show(workspace,home||entry);show(document.querySelector('.fields-panel'),page==='saisie');
  show(document.querySelector('.input-panel'),page!=='saisie');
@@ -53,7 +54,8 @@ function route(){
  $('quick-report').hidden=report||!$('results').children.length||home||entry;
  $('demo-top').hidden=$('demo').hidden=!!$('results').children.length;
  $('demo').hidden=true;
- window.scrollTo({top:0,behavior:'instant'});
+ if(location.hash==='#guides')$('guides').scrollIntoView({behavior:'instant'});
+ else window.scrollTo({top:0,behavior:'instant'});
 }
 export function initNavigation(){
  document.querySelector('.panel-heading').remove();
