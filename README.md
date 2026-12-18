@@ -1,4 +1,6 @@
-# Paie Claire
+# NovaFact Paie
+
+[Ouvrir NovaFact Paie](https://paie.novafact.fr/)
 
 Outil pédagogique de décryptage de bulletins de salaire français, principalement du secteur privé. Accessible sur téléphone et ordinateur, sans compte ni API.
 

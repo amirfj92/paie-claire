@@ -78,3 +78,10 @@ footer>div { display:grid;gap:4px }
   .nf-promo b { margin-left:auto }
   .powered { margin-bottom:16px }
 }
+.brand { white-space:nowrap;letter-spacing:-.05em }
+.brand img { margin-right:8px }
+.brand>span { margin-left:.22em }
+@media (max-width:360px) {
+  header .brand { font-size:18px }
+  .brand img { width:26px;height:26px;margin-right:6px }
+}
