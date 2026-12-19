@@ -36,10 +36,33 @@ Total ajustements nets 0,00
 Heures rémunérées 151,67
 Taux horaire brut 16,48`;
 let version=0, busy=false, verifiedValues=null, recognizedRows=[];
-$('fields').innerHTML=fields.map(([id,label,desc])=>`<div class="field"><label for="${id}">${label}</label><div class="unit"><input id="${id}" type="text" inputmode="decimal" placeholder="—" autocomplete="off" aria-describedby="hint-${id}"><span>${id==='hours'?'h':id==='taxRate'?'%':'€'}</span></div><small id="hint-${id}">${desc}</small><div class="hint" id="found-${id}"></div></div>`).join('');
+$('fields').innerHTML=fields.map(([id,label,desc])=>`<div class="field"><label for="${id}">${label}</label><div class="unit"><input id="${id}" type="text" inputmode="decimal" placeholder="—" autocomplete="off" aria-describedby="hint-${id} found-${id}"><span>${id==='hours'?'h':id==='taxRate'?'%':'€'}</span></div><small id="hint-${id}">${desc}</small><div class="hint" id="found-${id}"></div></div>`).join('');
 const status=s=>$('status').textContent=s;
 let isExample=false;
-function clearFields(){invalidate();isExample=false;$('demo-note').dataset.active='false';$('line-search').value='';$('line-count').textContent='';$('input-error').textContent='';recognizedRows=[];verifiedValues=null;setAdvancedCurrent(null);$('use-payslip').disabled=true;for(const [id] of fields){$(id).value='';$('found-'+id).textContent='';$(id).removeAttribute('aria-invalid');}}
+const reviewBox=document.createElement('div'), reviewMessage=document.createElement('strong'), reviewLinks=document.createElement('ul');
+reviewBox.className='small-note'; reviewBox.hidden=true;
+reviewMessage.setAttribute('role','status');
+reviewBox.append(reviewMessage,reviewLinks);
+$('fields').before(reviewBox);
+let unresolvedFields=[];
+function validFieldValue(id,value){
+ const n=parseNumber(value);
+ return n!==null&&(!['hours','hourly','taxRate'].includes(id)||n>=0)&&(id!=='taxRate'||n<=100);
+}
+function showReview(){
+ const pending=unresolvedFields.filter(([id])=>!validFieldValue(id,$(id).value));
+ reviewBox.hidden=!pending.length;
+ const message=pending.length===1?'1 montant n’a pas été retenu.':pending.length+' montants n’ont pas été retenus.';
+ const instruction=pending.length?message+' Vérifiez le chiffre du mois sur le bulletin ou laissez le champ vide.':'';
+ if(reviewMessage.textContent!==instruction)reviewMessage.textContent=instruction;
+ reviewLinks.replaceChildren(...pending.map(([id,label])=>{
+  const li=document.createElement('li'),link=document.createElement('a');
+  link.href='#'+id; link.textContent=label; link.className='secondary';
+  link.onclick=e=>{e.preventDefault();$(id).focus();};
+  li.append(link);return li;
+ }));
+}
+function clearFields(){invalidate();isExample=false;$('demo-note').dataset.active='false';$('line-search').value='';$('line-count').textContent='';$('input-error').textContent='';recognizedRows=[];verifiedValues=null;setAdvancedCurrent(null);$('use-payslip').disabled=true;unresolvedFields=[];showReview();for(const [id] of fields){$(id).value='';$('found-'+id).textContent='';$(id).removeAttribute('aria-invalid');}}
 function readText(t){
  clearFields(); $('results').hidden=true;
  const {values,matches,recognized}=extract(t);recognizedRows=recognized;
@@ -47,6 +70,8 @@ function readText(t){
  for(const [id,items] of Object.entries(matches)){
   $('found-'+id).textContent=(id in values?'Repéré — à confirmer : ':'Plusieurs valeurs ou cumul — choisissez le montant mensuel : ')+items.map(x=>x.line).join(' / ');
  }
+ unresolvedFields=fields.filter(([id])=>Object.hasOwn(matches,id)&&!Object.hasOwn(values,id));
+ showReview();
  $('line-list').innerHTML=recognized.map(g=>`<details class="line"><summary>${esc(g.title)} <span>${esc(g.line)}</span></summary><p>${esc(g.explanation)}</p>${g.detail?.length?'<ul class="line-values">'+g.detail.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul>':''}${renderLineFormulas(g)}</details>`).join('');
  $('lines').hidden=!recognized.length;
  status(Object.keys(values).length+' montant(s) proposé(s). Vérifiez chaque chiffre avec votre bulletin. Les autres sont à saisir manuellement.');
@@ -125,7 +150,7 @@ function hourCards(v){
 function render(){
  $('input-error').textContent='';
  const v={};let valid=true;
- for(const [id,label] of fields){const input=$(id);v[id]=parseNumber(input.value);const invalid=input.value.trim()&&(v[id]===null||(['hours','hourly','taxRate'].includes(id)&&v[id]<0)||(id==='taxRate'&&v[id]>100));if(invalid){input.setAttribute('aria-invalid','true'); $('found-'+id).textContent='Valeur invalide — vérifiez '+label;valid=false;}else input.removeAttribute('aria-invalid');}
+ for(const [id,label] of fields){const input=$(id);v[id]=parseNumber(input.value);const invalid=input.value.trim()&&!validFieldValue(id,input.value);if(invalid){input.setAttribute('aria-invalid','true'); $('found-'+id).textContent='Valeur invalide — vérifiez '+label;valid=false;}else input.removeAttribute('aria-invalid');}
  if(!valid){$('input-error').textContent='Corrigez les valeurs signalées.';document.querySelector('[aria-invalid=true]')?.focus();return;}
  if(!Object.values(v).some(Number.isFinite)){$('input-error').textContent='Saisissez au moins un montant pour commencer.';$('gross').focus();return;}
  const computed=calculate(v);const metrics=computed.metrics.filter(([a])=>!/^Net moyen|^Taux horaire/.test(a)),checks=[...computed.checks,...lineChecks(recognizedRows)].sort((a,b)=>Number(a.ok)-Number(b.ok));
@@ -169,4 +194,4 @@ $('start').onclick=()=>$('file').click();
 $('new-slip').onclick=()=>{clearFields();$('raw').value='';$('line-list').replaceChildren();status('Choisissez votre prochain bulletin.');location.hash='analyse';};
 $('reset').addEventListener('click',()=>{$('search').value='';renderFaq();});
 
-for(const [id] of fields)$(id).addEventListener('input',()=>{invalidate();$('input-error').textContent='';verifiedValues=null;setAdvancedCurrent(null);$('use-payslip').disabled=true;$('results').hidden=true;});
+for(const [id] of fields)$(id).addEventListener('input',()=>{if(unresolvedFields.some(([key])=>key===id))showReview();invalidate();$('input-error').textContent='';verifiedValues=null;setAdvancedCurrent(null);$('use-payslip').disabled=true;$('results').hidden=true;});
