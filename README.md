@@ -92,3 +92,6 @@ Lecture locale des mentions métier/convention/IDCC : l'annexe VIII sûreté aé
 
 ### Couverture France : référentiel de recherche
 Voir [sources, grilles et matrice de recette nationale](docs/france/README.md). Le catalogue DSN local facilite l’identification des IDCC et de certains libellés, mais n’autorise pas à appliquer une convention ou des taux non vérifiés. Les sources KALI/DSN et leurs dates/empreintes sont documentées ; les nouvelles règles doivent rester versionnées et testées séparément.
+
+### Lecture grand public : besoins observés
+[Recherche d'usage et témoignages publics](docs/france/USAGES-SALARIES.md) : le net à payer en premier, une explication en langage simple, puis les détails et contrôles à la demande. Les comparaisons ou estimations ne sont pas un contrôle exhaustif du respect du contrat ou de la convention. La satisfaction propre à NovaFact Paie reste à mesurer ; aucune donnée extraite des bulletins n'est utilisée à cet effet.

@@ -11,9 +11,9 @@ export function showReport(v,checks,demo){
  const warnings=checks.filter(c=>!c.ok).length;
  const summary=document.createElement('div');
  summary.className='summary-strip';
- summary.innerHTML=`<div><small>${demo?'Exemple fictif · ':''}Net à payer</small><strong>${money(v.after)}</strong></div><div><small>Brut mensuel</small><strong>${money(v.gross)}</strong></div><div><small>Impôt prélevé</small><strong>${money(v.tax)}</strong></div><button data-check>${warnings?warnings+' point(s) à vérifier':checks.length?checks.length+' calculs cohérents':'Contrôles incomplets'} ↗</button>`;
+ summary.innerHTML=`<div><small>${demo?'Exemple fictif · ':''}Net à payer sur votre compte</small><strong>${money(v.after)}</strong></div><div><small>Brut mensuel</small><strong>${money(v.gross)}</strong></div><div><small>Cotisations salariales</small><strong>${money(v.employee)}</strong></div><button data-check>${warnings?warnings+' point(s) à vérifier':checks.length?checks.length+' calculs cohérents':'Contrôles incomplets'} ↗</button>`;
  const tabs=document.createElement('div');tabs.className='switches';
- const panels=[['Synthèse','.visual-section'],['Détail & heures','.hour-section,.result-grid'],['Vérifications','.calculation-panel,.result-lower'],['Lignes du bulletin','']];
+ const panels=[['Synthèse','.plain-summary'],['Détail & heures','.hour-section,.result-grid,.visual-section'],['Vérifications','.calculation-panel,.result-lower'],['Lignes du bulletin','']];
  const select=i=>{
   panels.forEach(([,selector],j)=>{if(selector)root.querySelectorAll(selector).forEach(n=>show(n,i===j));tabs.children[j].setAttribute('aria-pressed',String(i===j));});
   show(lines,i===3);
@@ -22,13 +22,14 @@ export function showReport(v,checks,demo){
  tabs.lastChild.hidden=!$('line-list').children.length;
  summary.querySelector('button').onclick=()=>{select(2);root.querySelector('.audit').scrollIntoView({block:'start'});};
  root.querySelector('.section-title').after(summary,tabs);
- root.querySelector('h2').textContent=demo?'Exemple de bulletin':'Votre salaire en détail';
+ root.querySelector('h2').textContent=demo?'Exemple de bulletin':'Votre salaire expliqué';
+ root.querySelector('[data-open-checks]').onclick=()=>{select(2);root.querySelector('.audit').scrollIntoView({block:'start'});};
  root.querySelector('.section-title p:last-child').textContent=demo?'Tous les montants de cet exemple sont fictifs.':'Calculs fondés sur les montants confirmés.';
  const edit=document.createElement('a');edit.href='#saisie';edit.className='secondary';edit.textContent='Modifier';root.querySelector('.actions').prepend(edit);
  root.querySelector('a[href="#lines"]')?.addEventListener('click',e=>{e.preventDefault();if(!tabs.lastChild.hidden){select(3);lines.scrollIntoView();}});
  if(tabs.lastChild.hidden)root.querySelector('a[href="#lines"]')?.parentElement.remove();
  root.querySelector('a[href="#advanced"]').onclick=()=>document.querySelector('#advanced .switches button').click();
- tabs.insertAdjacentHTML('afterend','<div class="next-tools"><a href="#pro">Passer en indépendant →</a><a href="#clock">Mon salaire en direct →</a><a href="#forecast">Prévoir ma prochaine paie →</a></div>');
+ root.querySelector('.print-report').insertAdjacentHTML('beforebegin','<div class="next-tools"><a href="#pro">Passer en indépendant →</a><a href="#clock">Mon salaire en direct →</a><a href="#forecast">Prévoir ma prochaine paie →</a></div>');
  root.querySelector('a[href="#forecast"]').onclick=()=>prefillForecast();
  select(0);go('rapport');
 }

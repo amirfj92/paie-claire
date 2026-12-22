@@ -26,3 +26,28 @@ test('majoration saisie et net indicatif',()=>{
  assert.deepEqual(overtime({hourly:20,hours:3,bonus:25,rate:20}),{grossHourly:25,gross:75,net:60});
  assert.equal(overtime({hourly:20,hours:3,bonus:null,rate:20}),null);
 });
+test('base et durée hebdo explicite : taux normal estimé, pas heures payées inventées',()=>{
+ const h=hourlyBreakdown({gross:2700,employee:500},'Salaire de base 2000,00\nDurée hebdo.contr. : 35,00');
+ assert.ok(Math.abs(h.contract-2000/(35*52/12))<1e-10);
+ assert.match(h.contractSource,/Estimation/);
+ assert.equal(h.hours,null);assert.equal(h.netAfter,null);
+ assert.equal(hourlyBreakdown({gross:2700},'Salaire de base 2000,00').contract,null);
+ assert.equal(hourlyBreakdown({gross:2700},'Salaire de base 2000,00\nSalaire de base 1800,00\nDurée hebdo.contr. : 35,00').contract,null);
+ const verified=hourlyBreakdown({},'Salaire de base 100,00 15,00 1500,00');
+ assert.equal(verified.contract,15);assert.equal(verified.hours,null);
+ assert.equal(hourlyBreakdown({},'Salaire de base 100,00 15,00 1800,00').contract,null);
+});
+test('taux sans nature brut/net dans en-tête contractuel : affiché mais jamais utilisé pour calculer',()=>{
+ const h=hourlyBreakdown({gross:2000,employee:400},'Taux horaire : 15,1500 Durée hebdo.contr.: 35,00');
+ assert.deepEqual(h.printed,{rate:15.15,weekly:35});
+ assert.equal(h.contract,null);assert.equal(h.estimatedContractNet,null);assert.equal(h.hours,null);
+ assert.equal(hourlyBreakdown({},'Taux horaire : 15,1500').printed,null);
+});
+test('en-tête à zéro : estimation base / durée contractuelle explicite, sans heures payées',()=>{
+ const h=hourlyBreakdown({gross:2500,employee:500},'Taux horaire : 0,0000 Durée hebdo.contr.: 35,00\nSalaire de base 2000,00 1 Nov');
+ assert.ok(Math.abs(h.contract-2000/(35*52/12))<1e-10);
+ assert.match(h.contractSource,/zéro/);
+ assert.equal(h.hours,null);assert.equal(h.netAfter,null);
+ const conflict=hourlyBreakdown({},'Taux horaire : 19,0000 Durée hebdo.contr.: 35,00\nSalaire de base 2000,00');
+ assert.equal(conflict.contract,null);assert.equal(conflict.printed.rate,19);
+});
