@@ -10,7 +10,7 @@ import './report.css';
 import {renderSummary,renderPrintReport} from './report.js';
 import {fields,extract,calculate,money,parseNumber,norm,needsPublicTableOCR,mergePublicTableOCR} from './engine.js';
 import {hourlyBreakdown,convertSalary,overtime} from './hourly.js';
-import {initAdvanced,setAdvancedCurrent,resetAdvanced} from './advanced-ui.js';
+import {initAdvanced,setAdvancedCurrent,resetAdvanced,openComparisonAfterImport} from './advanced-ui.js';
 import {renderVisuals,renderCalculations,renderLineFormulas,checkFormula} from './visuals.js';
 import {faq} from './faq.js';
 import {eraseGridPixels} from './ocr-grid.js';
@@ -41,7 +41,7 @@ Taux horaire brut 16,48`;
 let version=0, busy=false, verifiedValues=null, recognizedRows=[];
 $('fields').innerHTML=fields.map(([id,label,desc])=>`<div class="field"><label for="${id}">${label}</label><div class="unit"><input id="${id}" type="text" inputmode="decimal" placeholder="—" autocomplete="off" aria-describedby="hint-${id}"><span>${id==='hours'?'h':id==='taxRate'?'%':'€'}</span></div><small id="hint-${id}">${desc}</small><div class="hint" id="found-${id}"></div></div>`).join('');
 const status=s=>$('status').textContent=s;
-let isExample=false,forecastImport=false;
+let isExample=false,forecastImport=false,comparisonImport=false;
 $('fields').insertAdjacentHTML('beforebegin','<section id="review-quick" class="review-quick"><div id="review-message"></div><button id="analyze-quick" class="primary" type="button">Comprendre mon salaire →</button><small>Vous pouvez aussi corriger les champs plus bas.</small></section>');
 $('analyze-quick').onclick=()=>render();
 function reviewQuick(values={},matches={}){
@@ -129,7 +129,7 @@ $('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag');};
 $('drop').ondragleave=()=>$('drop').classList.remove('drag');
 $('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');load(e.dataTransfer.files[0]);};
 $('parse').onclick=()=>{if(busy)return;readText($('raw').value);showEntry();};
-$('reset').onclick=()=>{version++;clearFields();resetAdvanced();$('raw').value='';$('results').hidden=true;$('results').textContent='';$('lines').hidden=true;$('line-list').textContent='';$('convert-amount').value='2500';$('convert-direction').value='gross';$('convert-period').value='month';$('convert-hours').value='151,67';$('convert-rate').value='20';$('extra-hourly').value='';$('extra-hours').value='1';$('extra-bonus').value='';$('convert-rate-note').textContent='20 % est un exemple fictif modifiable, pas un taux légal.';updateConverter();status('Données effacées.');};
+$('reset').onclick=()=>{forecastImport=false;comparisonImport=false;version++;clearFields();resetAdvanced();$('raw').value='';$('results').hidden=true;$('results').textContent='';$('lines').hidden=true;$('line-list').textContent='';$('convert-amount').value='2500';$('convert-direction').value='gross';$('convert-period').value='month';$('convert-hours').value='151,67';$('convert-rate').value='20';$('extra-hourly').value='';$('extra-hours').value='1';$('extra-bonus').value='';$('convert-rate-note').textContent='20 % est un exemple fictif modifiable, pas un taux légal.';updateConverter();status('Données effacées.');};
 function hourCards(v){
  const h=hourlyBreakdown(v,$('raw').value);
  const card=(label,value,description,emphasis=false)=>`<article class="result-card ${emphasis?'highlight':''}"><span>${label}</span><strong>${Number.isFinite(value)?money(value)+' /h':'Non renseigné'}</strong><p>${description}</p></article>`;
@@ -149,10 +149,10 @@ function render(){
  const f=checkFormula({base:parseNumber($('check-base').value),rate:parseNumber($('check-rate').value),actual:parseNumber($('check-amount').value)});
  $('check-manual').textContent=f?'Montant calculé : '+money(f.expected)+' · Montant imprimé : '+money(f.actual)+' · Écart (montants absolus) : '+money(f.difference)+(f.ok?' · Cohérent à 2 centimes près.':' · Vérifiez les arrondis, la base et la période.'):'Renseignez les trois valeurs.';
  };
- $('results').hidden=false;$('print').onclick=()=>window.print();showReport(v,checks,isExample);if(forecastImport){forecastImport=false;prefillForecast();location.hash='forecast';}
+ $('results').hidden=false;$('print').onclick=()=>window.print();showReport(v,checks,isExample);if(forecastImport){forecastImport=false;prefillForecast();location.hash='forecast';}else if(comparisonImport){comparisonImport=false;openComparisonAfterImport();}
 }
 $('analyze').onclick=render;
-function example(){if(busy)return;$('raw').value=demo;readText(demo);isExample=true;render();}
+function example(){if(busy)return;forecastImport=false;comparisonImport=false;$('raw').value=demo;readText(demo);isExample=true;render();}
 $('demo').onclick=example;$('demo-top').onclick=example;
 function renderFaq(q=''){$('qa').innerHTML=faq.filter(a=>norm(a.join(' ')).includes(norm(q))).map(([q,a])=>`<details class="question"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')||'<p>Aucune question trouvée. Essayez un autre mot.</p>';}
 $('search').oninput=e=>renderFaq(e.target.value);renderFaq();
@@ -178,9 +178,10 @@ $('use-payslip').onclick=()=>{
 updateConverter();
 
 initAdvanced();initNavigation();
-$('fc-import-slip').onclick=()=>{forecastImport=true;$('file').click();};$('file').addEventListener('cancel',()=>{forecastImport=false;});
+$('fc-import-slip').onclick=()=>{forecastImport=true;comparisonImport=false;$('file').click();};
+$('compare-import').onclick=()=>{forecastImport=false;comparisonImport=true;$('file').click();};$('file').addEventListener('cancel',()=>{forecastImport=false;comparisonImport=false;});
 $('start').onclick=()=>$('file').click();
-$('new-slip').onclick=()=>{clearFields();$('raw').value='';$('line-list').replaceChildren();status('Choisissez votre prochain bulletin.');location.hash='analyse';};
+$('new-slip').onclick=()=>{forecastImport=false;comparisonImport=false;clearFields();$('raw').value='';$('line-list').replaceChildren();status('Choisissez votre prochain bulletin.');location.hash='analyse';};
 $('reset').addEventListener('click',()=>{$('search').value='';renderFaq();});
 
 for(const [id] of fields)$(id).addEventListener('input',()=>{invalidate();$('input-error').textContent='';verifiedValues=null;setAdvancedCurrent(null);$('use-payslip').disabled=true;$('results').hidden=true;});

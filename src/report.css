@@ -45,3 +45,11 @@
 .review-quick>small{font-size:12px;display:block;margin-top:8px;color:var(--muted)}
 .review-links{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
 .review-links button{min-height:44px}
+
+.month-summary .month-effect{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);font-size:14px}
+.month-effect span{min-width:0;overflow-wrap:anywhere}.month-effect b{white-space:nowrap;flex-shrink:0}.month-effect small{display:block;color:inherit;font-weight:400}
+.month-summary h4{margin-top:20px}.month-summary p{margin:12px 0;font-size:14px}.month-summary .extra-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+.month-detail{margin:14px 0}.month-detail summary{cursor:pointer;font-weight:650;padding:12px;background:var(--soft);border-radius:8px}
+
+.month-entry{display:flex;align-items:center;gap:6px;max-width:100%}.month-entry input{min-width:0;width:100%;font-size:16px}.month-entry button{min-width:44px;min-height:44px;flex-shrink:0}
+.tool-actions .month-entry button{flex:0 0 44px;min-width:44px;width:44px;padding:8px}.tool-actions .month-entry input{flex:1 1 0;min-width:0;width:0}.tool-actions .month-entry{width:100%}
