@@ -54,6 +54,7 @@ export function parsePlanningCSV(raw,parseNumber){
 
 // Les données du bulletin déjà vérifié servent de point de départ, pas de nouveau barème.
 import {norm,parseNumber} from './engine.js';
+import {identifyConvention} from './conventions.js';
 export function profileFromSlip(values,recognized=[],raw=''){
  if(!values)return null;
  const fixed=[],suggestions=[],daily={meal:[],dress:[],transport:[],night:[],sunday:[]};
@@ -101,7 +102,7 @@ export function profileFromSlip(values,recognized=[],raw=''){
  const weekly=unique(weeklyCandidates),base=fixed.length===1?fixed[0]:null;
  const hourly=valid(values.hourly,0.01,1000)?values.hourly:valid(base,0.01,100000)&&weekly!==null?base/(weekly*52/12):null;
  const lags=suggestions.map(v=>v.sourceMonth&&month?monthIndex(month)-monthIndex(v.sourceMonth):null).filter(n=>Number.isInteger(n)&&valid(n,0,3));
- const sector=detectPayrollSector(raw);
+ const sector=detectPayrollSector(raw,month);
  const unitPercent=xs=>{const u=unique(xs);return u!==null&&hourly!==null&&valid(100*u/hourly,0,300)?100*u/hourly:null;};
  const observedSunday=unitPercent(daily.sunday),observedNight=unitPercent(daily.night);
  return {base,ratio,tax:valid(values.tax,0,100000)?values.tax:null,hourly,hourlyDerived:!valid(values.hourly,0.01,1000)&&hourly!==null,month,suggestions,delay:unique(lags),meal:unique(daily.meal),dress:unique(daily.dress),transport:unique(daily.transport),airportSuggested:sector.rule==='airport',sector,observedSunday,observedNight};
@@ -118,16 +119,22 @@ export function carryVariable(candidate,referenceMonth,target,delayOverride=null
 
 // Registre local et versionné : ne s'étend qu'aux règles effectivement vérifiées.
 // L'IDCC seul ne suffit pas pour l'annexe VIII : il faut une preuve métier/annexe.
-export function detectPayrollSector(raw=''){
+export function detectPayrollSector(raw='',month=null){
  const t=norm(raw);
  const ids=[...t.matchAll(/\bidcc\s*[:n°o.\s]*([0-9]{3,4})\b/g)].map(m=>Number(m[1]));
  const unique=[...new Set(ids)];
- const idcc=unique.length===1?unique[0]:null;
+ const identification=identifyConvention(raw,month);
+ const idcc=unique.length===1?unique[0]:identification.status==='libelle-identifie'?Number(identification.code):null;
  const security=idcc===1351||/convention collective(?: nationale)?(?: des entreprises de prevention et de)?\s*securite\b/.test(t)||/prevention et securite/.test(t);
  const aviation=/surete (?:aerienne et )?aeroportuaire|annexe viii/.test(t)||(/\baexp\s*\d{1,2}\b/.test(t)&&/emploi\s*:\s*[^\n]{0,80}(?:operateur|agent) surete(?: qualifie)?/.test(t));
- if(unique.length<=1&&(idcc===null||idcc===1351)&&security&&aviation)return {idcc:1351,label:'Sûreté aéroportuaire · profil probable (annexe VIII)',rule:'airport',source:'https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000037938180/',night:25,sunday:50};
+ if(unique.length<=1&&identification.status!=='ambigu'&&(idcc===null||idcc===1351)&&security&&aviation)return {idcc:1351,label:'Sûreté aéroportuaire · profil probable (annexe VIII)',rule:'airport',source:'https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000037938180/',night:25,sunday:50};
  if(security&&!unique.some(x=>x!==1351))return {idcc:1351,label:'Sécurité / prévention · sous-branche non confirmée',rule:null};
- return {idcc,label:idcc!==null?'Convention IDCC '+idcc+' · règles spécifiques non intégrées':'Convention non identifiée de façon fiable',rule:null};
+ const entry=identification.entry;
+ if(identification.status==='ambigu')return {idcc:null,label:'Plusieurs conventions possibles · à vérifier',rule:null};
+ if(entry?.status==='code-technique')return {idcc,label:'Code DSN '+entry.idcc+' · '+entry.title,rule:null};
+ if(entry?.status==='hors-periode')return {idcc,label:'IDCC '+entry.idcc+' · référence hors période DSN, à vérifier',rule:null};
+ if(entry)return {idcc,label:'IDCC '+entry.idcc+' · '+entry.title+' (règles spécifiques non intégrées)',rule:null,reference:entry.kaliReference??null};
+ return {idcc,label:idcc!==null?'Convention IDCC '+String(idcc).padStart(4,'0')+' · règles spécifiques non intégrées':'Convention non identifiée de façon fiable',rule:null};
 }
 // Préparation des variables d'une seule source : aucun cumul planning/prépaie.
 // Un mode provisoire peut afficher les éléments connus, mais doit conserver
