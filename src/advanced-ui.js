@@ -47,8 +47,8 @@ export function initAdvanced(){
  $('raise-use').onclick=()=>{if(!current)return;$('raise-gross').value=current.gross;$('raise-hours').value=current.hours;$('raise-rate').value=(current.employee/current.gross*100).toFixed(4);renderTools();};
  initLab();initMore();initForecast();renderMonths();renderTools();
 }
-export function setAdvancedCurrent(v,demo=false){
- syncLab(v);syncMore(v);syncForecast(v,demo);sample=demo;
+export function setAdvancedCurrent(v,demo=false,recognized=[],raw=""){
+ syncLab(v);syncMore(v);syncForecast(v,demo,recognized,raw);sample=demo;
  current=v;if(!v)$('save-month').value='';$('save-month-btn').disabled=!v;$('smic-use').disabled=!(v&&Number.isFinite(v.hourly));$('raise-use').disabled=!(v&&v.gross>0&&v.hours>0&&Number.isFinite(v.employee)&&v.employee>=0&&v.employee<v.gross);
 }
 export function resetAdvanced(){

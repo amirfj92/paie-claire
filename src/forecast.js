@@ -51,3 +51,51 @@ export function parsePlanningCSV(raw,parseNumber){
  }
  return {rows};
 }
+
+// Les données du bulletin déjà vérifié servent de point de départ, pas de nouveau barème.
+import {norm,parseNumber} from './engine.js';
+export function profileFromSlip(values,recognized=[],raw=''){
+ if(!values)return null;
+ const fixed=[],suggestions=[];
+ const effect=(r,kind)=>{
+  const candidates=(r.detail??[]).filter(s=>s.startsWith(kind+' : ')||s.startsWith(kind+': '));
+  return candidates.length===1?parseNumber(candidates[0].slice(candidates[0].indexOf(':')+1)):null;
+ };
+ const dateCandidates=[...raw.matchAll(/(?:p[ée]riode\s+(?:de paie\s+)?(?:du\s+)?)(\d{2})[/.\-](\d{2})[/.\-](20\d{2})\s*(?:au|à|[-–])\s*(\d{2})[/.\-](\d{2})[/.\-](20\d{2})/gi)].filter(m=>m[2]===m[5]&&m[3]===m[6]).map(m=>m[3]+'-'+m[2]);
+ const month=new Set(dateCandidates).size===1&&validMonth(dateCandidates[0])?dateCandidates[0]:null;
+ for(const r of recognized){
+  const line=norm(r.line),lag=line.match(/^rap (20\d{2})(0[1-9]|1[0-2]) /),label=line.replace(/^rap 20\d{4} /,'');
+  const gross=effect(r,'Effet sur le brut'), net=effect(r,'Effet sur le net');
+  if(!lag&&/^(?:salaire de base|salaire mensuel|heures normales)\b/.test(label)&&!/cumul|annuel/.test(label)){
+   let amount=gross;
+   if(amount===null){
+    const nums=[...r.line.matchAll(/(?<![\d.,])[-−]?(?:\d{1,3}(?:[ \u00a0\u202f.]\d{3})+|\d+)[,.]\d{2,4}(?![\d.,])/g)].map(m=>parseNumber(m[0]));
+    if(nums.length===1)amount=nums[0];
+    else if(nums.length===3&&Math.abs(nums[0]*nums[1]-nums[2])<=0.05)amount=nums[2];
+   }
+   if(valid(amount,0.01,100000))fixed.push(amount);
+   continue;
+  }
+  let kind,amount;
+  if(Number.isFinite(gross)){
+   if(gross>0&&/^majoration|^majo\.?\s|^prime\b/.test(label)){kind='prime';amount=gross;}
+   else if(gross>0&&/^heures supp|^heures complement/.test(label)){kind='extra';amount=gross;}
+   else if(gross<0&&/^heures absences|^absence/.test(label)){kind='absence';amount=-gross;}
+  }else if(Number.isFinite(net)){
+   if(net>0&&/^(?:ind\.? ?(?:de )?(?:transport|repas|nettoyage)|indemnite|panier|titre.restaurant)/.test(label)){kind='refund';amount=net;}
+   else if(net<0&&/^(?:acompte|avance|titre.restaurant)/.test(label)){kind='deduction';amount=-net;}
+  }
+  if(kind&&valid(amount,0.01,100000)&&suggestions.length<40)suggestions.push({kind,amount,sourceMonth:lag?lag[1]+'-'+lag[2]:null,label:r.line.slice(0,160)});
+ }
+ const ratio=valid(values.gross,0.01,100000)&&valid(values.employee,0,values.gross-0.01)?100*values.employee/values.gross:null;
+ return {base:fixed.length===1?fixed[0]:null,ratio,tax:valid(values.tax,0,100000)?values.tax:null,hourly:valid(values.hourly,0.01,1000)?values.hourly:null,month,suggestions};
+}
+const monthIndex=m=>validMonth(m)?Number(m.slice(0,4))*12+Number(m.slice(5))-1:null;
+export function carryVariable(candidate,referenceMonth,target,delayOverride=null){
+ const a=monthIndex(referenceMonth),b=monthIndex(target),source=monthIndex(candidate.sourceMonth);
+ if(a===null||b===null||a>=b||!Object.hasOwn(kinds,candidate.kind)||!valid(candidate.amount,0.01,100000))return null;
+ const delay=delayOverride??(source===null?0:a-source);
+ if(!Number.isInteger(delay)||!valid(delay,0,3))return null;
+ const p=b-delay,month=String(Math.floor(p/12))+'-'+String(p%12+1).padStart(2,'0');
+ return {month,kind:candidate.kind,quantity:1,unit:candidate.amount,delay,label:candidate.label};
+}

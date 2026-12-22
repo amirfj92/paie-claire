@@ -1,3 +1,4 @@
+import {prefillForecast} from './forecast-ui.js';
 import {money,norm} from './engine.js';
 import {trend,csv} from './insights.js';
 const $=id=>document.getElementById(id);
@@ -28,6 +29,7 @@ export function showReport(v,checks,demo){
  if(tabs.lastChild.hidden)root.querySelector('a[href="#lines"]')?.parentElement.remove();
  root.querySelector('a[href="#advanced"]').onclick=()=>document.querySelector('#advanced .switches button').click();
  tabs.insertAdjacentHTML('afterend','<div class="next-tools"><a href="#pro">Passer en indépendant →</a><a href="#clock">Mon salaire en direct →</a><a href="#forecast">Prévoir ma prochaine paie →</a></div>');
+ root.querySelector('a[href="#forecast"]').onclick=()=>prefillForecast();
  select(0);go('rapport');
 }
 export function showEntry(){go('saisie');}

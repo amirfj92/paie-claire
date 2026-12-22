@@ -31,3 +31,38 @@ test('CSV accepts French decimals, multiple rows, rejects malformed partially',(
  assert.equal(p.rows[0].unit,3.75);assert.equal(p.rows.length,2);
  for(const bad of ['2026-13;prime;8;3,75;1','2026-11;prime;8;3,75;5','2026-11;prime;;3,75;1','2026-11;other;8;3,75;1','2026-11;absence;-2;14;1'])assert.ok(parsePlanningCSV(header+'2026-11;prime;8;3,75;1\n'+bad,parseNumber).error);
 });
+
+import {profileFromSlip,carryVariable} from '../src/forecast.js';
+import {extract} from '../src/engine.js';
+test('réutilisation du bulletin sans prendre le total brut pour le fixe',()=>{
+ const raw=`Période du 01/11/2026 au 30/11/2026
+ELEMENTS DE REVENU BRUT Quantité Valeur unitaire Montant Employeur
+SALAIRE DE BASE 2000,00
+RAP 202610 PRIME HABILLAGE 10,00 2,000 20,00
+SALAIRE BRUT 2020,00
+MONTANT BRUT 2020,00
+COTISATIONS ET CONTRIBUTIONS SOCIALES OBLIGATOIRES Base Taux Salarié Employeur
+TOTAL DES COTISATIONS ET CONTRIBUTIONS OBLIGATOIRES -400,00 900,00
+MONTANT NET SOCIAL 1620,00
+REMBOURSEMENTS ET DEDUCTIONS DIVERSES Base Taux Salarié Employeur
+RAP 202610 PANIER 10,00 5,000 50,00
+MONTANT NET A PAYER AVANT IMPOT SUR LE REVENU 1670,00
+IMPOT SUR LE REVENU Base Taux Montant Cumul annuel
+IMPOT SUR LE REVENU PRELEVE A LA SOURCE 1700,00 0,000 0,00 0,00
+MONTANT NET A PAYER (en Euros) 1670,00
+DU MOIS CUMULE DU MOIS CUMULE`;
+ const r=extract(raw);
+ const p=profileFromSlip({gross:2020,employee:400,tax:0},r.recognized,raw);
+ assert.equal(p.base,2000);assert.equal(p.tax,0);assert.equal(p.month,'2026-11');
+ assert.ok(Math.abs(p.ratio-400/2020*100)<1e-10);
+ assert.equal(p.suggestions.length,2);
+ const carry=carryVariable(p.suggestions[0],p.month,'2026-12');
+ assert.deepEqual({month:carry.month,delay:carry.delay,unit:carry.unit},{month:'2026-11',delay:1,unit:20});
+ assert.equal(carryVariable(p.suggestions[0],p.month,'2026-11'),null);
+});
+test('brut total et base ambigüe non repris automatiquement',()=>{
+ assert.equal(profileFromSlip({gross:2500,employee:500,tax:null},[]).base,null);
+ assert.equal(profileFromSlip({gross:2500},[{line:'Salaire de base 2000,00'},{line:'Salaire de base 1800,00'}]).base,null);
+ assert.equal(profileFromSlip({gross:2500},[{line:'Salaire de base 151,67 15,0 3000,00'}]).base,null);
+ const p=profileFromSlip({gross:2500},[{line:'Salaire de base 151,67 15,000 2275,05'}]);assert.equal(p.base,2275.05);
+});

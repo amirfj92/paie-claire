@@ -13,3 +13,7 @@
 #forecast button{min-height:44px;white-space:normal}
 @media(max-width:750px){#forecast .fc-row{grid-template-columns:repeat(2,minmax(0,1fr))}#forecast .forecast-block{padding:10px}}
 @media(max-width:370px){#forecast .fc-row,#forecast .tool-form{grid-template-columns:minmax(0,1fr)}}
+#forecast .fc-start{background:var(--soft)}
+#forecast #fc-prefill-status{font-weight:600}
+#forecast #fc-suggestions{max-height:300px;overflow:auto}
+#forecast #fc-suggestions .fc-check{padding:9px 0;border-bottom:1px solid var(--border)}
