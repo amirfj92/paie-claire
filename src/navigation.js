@@ -1,3 +1,4 @@
+import {prefillForecast} from './forecast-ui.js';
 import {money,norm} from './engine.js';
 import {trend,csv} from './insights.js';
 const $=id=>document.getElementById(id);
@@ -27,17 +28,20 @@ export function showReport(v,checks,demo){
  root.querySelector('a[href="#lines"]')?.addEventListener('click',e=>{e.preventDefault();if(!tabs.lastChild.hidden){select(3);lines.scrollIntoView();}});
  if(tabs.lastChild.hidden)root.querySelector('a[href="#lines"]')?.parentElement.remove();
  root.querySelector('a[href="#advanced"]').onclick=()=>document.querySelector('#advanced .switches button').click();
- tabs.insertAdjacentHTML('afterend','<div class="next-tools"><a href="#pro">Passer en indépendant →</a><a href="#clock">Mon salaire en direct →</a></div>');
+ tabs.insertAdjacentHTML('afterend','<div class="next-tools"><a href="#pro">Passer en indépendant →</a><a href="#clock">Mon salaire en direct →</a><a href="#forecast">Prévoir ma prochaine paie →</a></div>');
+ root.querySelector('a[href="#forecast"]').onclick=()=>prefillForecast();
  select(0);go('rapport');
 }
 export function showEntry(){go('saisie');}
 function go(name){if(location.hash==='#'+name)route();else location.hash=name;}
 function route(){
  let page=location.hash.slice(1)||'top';
- if(['pro','clock'].includes(page)){
-  document.querySelectorAll('#advanced .switches button')[page==='pro'?7:8].click();
+ const forecastPage=page==='forecast';
+ if(['pro','clock','forecast'].includes(page)){
+  document.querySelectorAll('#advanced .switches button')[page==='pro'?7:page==='clock'?8:9].click();
   page='advanced';
  }
+ const menus=$('advanced').querySelector('.switches');menus.hidden=forecastPage; $('advanced').firstElementChild.hidden=forecastPage; document.body.classList.toggle('forecast-route',forecastPage);
  if(page==='rapport'&&!$('results').children.length)page='analyse';
  if(!['top','analyse','saisie','rapport','conversion','advanced','faq'].includes(page))page='top';
  const home=page==='top',entry=['analyse','saisie'].includes(page),report=page==='rapport';
@@ -80,7 +84,7 @@ export function initNavigation(){
  const panels=[...$('advanced').querySelectorAll('article.tool-panel')];
  const buttons=document.createElement('div');buttons.className='switches';
  const list=[$('advanced').querySelector('.tool-panel'),...panels];
- ['Comparaison & bilan','SMIC','Augmentation','Primes','Congés','Public / privé','Temps & offres','Indépendant','Salaire en direct'].forEach((name,i)=>{
+ ['Comparaison & bilan','SMIC','Augmentation','Primes','Congés','Public / privé','Temps & offres','Indépendant','Salaire en direct','Prévoir ma paie'].forEach((name,i)=>{
   const b=document.createElement('button');b.textContent=name;b.onclick=()=>{list.forEach((p,j)=>{show(p,j===i);buttons.children[j].setAttribute('aria-pressed',String(i===j));});};buttons.append(b);
  });
  $('advanced').firstElementChild.after(buttons);buttons.firstChild.click();

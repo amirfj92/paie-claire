@@ -1,3 +1,4 @@
+import {prefillForecast} from './forecast-ui.js';
 import {lineChecks} from './review.js';
 
 import {initNavigation,showReport,showEntry,invalidate} from './navigation.js';
@@ -38,7 +39,7 @@ Taux horaire brut 16,48`;
 let version=0, busy=false, verifiedValues=null, recognizedRows=[];
 $('fields').innerHTML=fields.map(([id,label,desc])=>`<div class="field"><label for="${id}">${label}</label><div class="unit"><input id="${id}" type="text" inputmode="decimal" placeholder="—" autocomplete="off" aria-describedby="hint-${id}"><span>${id==='hours'?'h':id==='taxRate'?'%':'€'}</span></div><small id="hint-${id}">${desc}</small><div class="hint" id="found-${id}"></div></div>`).join('');
 const status=s=>$('status').textContent=s;
-let isExample=false;
+let isExample=false,forecastImport=false;
 function clearFields(){invalidate();isExample=false;$('demo-note').dataset.active='false';$('line-search').value='';$('line-count').textContent='';$('input-error').textContent='';recognizedRows=[];verifiedValues=null;setAdvancedCurrent(null);$('use-payslip').disabled=true;for(const [id] of fields){$(id).value='';$('found-'+id).textContent='';$(id).removeAttribute('aria-invalid');}}
 function readText(t){
  clearFields(); $('results').hidden=true;
@@ -129,14 +130,14 @@ function render(){
  if(!valid){$('input-error').textContent='Corrigez les valeurs signalées.';document.querySelector('[aria-invalid=true]')?.focus();return;}
  if(!Object.values(v).some(Number.isFinite)){$('input-error').textContent='Saisissez au moins un montant pour commencer.';$('gross').focus();return;}
  const computed=calculate(v);const metrics=computed.metrics.filter(([a])=>!/^Net moyen|^Taux horaire/.test(a)),checks=[...computed.checks,...lineChecks(recognizedRows)].sort((a,b)=>Number(a.ok)-Number(b.ok));
- verifiedValues={...v};setAdvancedCurrent(verifiedValues,isExample);$('use-payslip').disabled=!(Number.isFinite(v.gross)&&v.gross>0&&Number.isFinite(v.hours)&&v.hours>0&&hourlyBreakdown(v).rate!==null&&hourlyBreakdown(v).rate<1);
+ verifiedValues={...v};setAdvancedCurrent(verifiedValues,isExample,recognizedRows,$('raw').value);$('use-payslip').disabled=!(Number.isFinite(v.gross)&&v.gross>0&&Number.isFinite(v.hours)&&v.hours>0&&hourlyBreakdown(v).rate!==null&&hourlyBreakdown(v).rate<1);
  const card=(id,desc)=>`<article class="result-card ${id==='after'?'highlight':''}"><span>${fields.find(x=>x[0]===id)[1]}</span><strong>${money(v[id])}</strong><p>${desc}</p></article>`;
  $('results').innerHTML=`<div class="section-title"><div><p class="eyebrow">VOTRE ANALYSE</p><h2>Où va votre argent ?</h2><p>Calculs basés sur les valeurs que vous avez saisies ou confirmées.</p></div><div class="actions"><a class="secondary" href="#advanced">Comparer / bilan annuel</a><button class="secondary" id="print">Imprimer / PDF</button></div></div>${renderVisuals(v,recognizedRows)}<div class="panel calculation-panel audit"><h3>Points à contrôler</h3>${checks.length?checks.map(c=>`<div class="check ${c.ok?'ok':'warn'}"><strong>${c.ok?'✓ Cohérent':'! À vérifier'} · ${esc(c.title)}</strong><p>${esc(c.message)}</p></div>`).join(''):'<p>Renseignez les montants nécessaires pour comparer les calculs.</p>'}<p class="tiny">Ces contrôles sont arithmétiques, pas un audit de conformité. Les écarts ne prouvent pas une erreur et un résultat cohérent ne garantit pas une paie correcte.</p></div>${hourCards(v)}<div class="result-grid">${card('after','Ce que vous devez recevoir sur votre compte.')}${card('gross','Votre rémunération avant les retenues.')}${card('before','Ce que vous percevriez avant l’impôt.')}${card('tax','L’impôt retenu à la source.')}${card('taxable','Le montant fiscal, pas le montant reçu.')}${card('social','Le montant utilisé pour certaines prestations.')}${card('employee','Votre part des cotisations, si renseignée.')}${card('adjustments','Remboursements et autres ajustements, si renseignés.')}${card('employer','La part financée par votre employeur.')}${card('cost','Le coût total affiché sur votre fiche.')}</div>${renderCalculations(v)}<section class="panel calculation-panel"><h3>Vérifier une cotisation manuellement</h3><p>Si les colonnes n’ont pas été reconnues, recopiez la base, le pourcentage et le montant de la ligne.</p><div class="convert-form"><div class="field"><label for="check-base">Base retenue (€)</label><div class="unit"><input id="check-base" inputmode="decimal" placeholder="ex. 2500"></div></div><div class="field"><label for="check-rate">Taux (%)</label><div class="unit"><input id="check-rate" inputmode="decimal" placeholder="ex. 6,9"></div></div><div class="field"><label for="check-amount">Montant de la ligne (€)</label><div class="unit"><input id="check-amount" inputmode="decimal" placeholder="ex. 172,50"></div></div></div><p id="check-manual" aria-live="polite">Renseignez les trois valeurs.</p></section><div class="result-lower"><div class="panel"><h3>Vos chiffres en détail</h3>${metrics.length?metrics.map(([a,b,c])=>`<div class="metric"><span>${esc(a)}</span><strong>${esc(b)}</strong><small>${esc(c)}</small></div>`).join(''):'<p>Renseignez plus de montants pour afficher les calculs.</p>'}</div></div>`;
  for(const id of ['check-base','check-rate','check-amount'])$(id).oninput=()=>{
  const f=checkFormula({base:parseNumber($('check-base').value),rate:parseNumber($('check-rate').value),actual:parseNumber($('check-amount').value)});
  $('check-manual').textContent=f?'Montant calculé : '+money(f.expected)+' · Montant imprimé : '+money(f.actual)+' · Écart (montants absolus) : '+money(f.difference)+(f.ok?' · Cohérent à 2 centimes près.':' · Vérifiez les arrondis, la base et la période.'):'Renseignez les trois valeurs.';
  };
- $('results').hidden=false;$('print').onclick=()=>window.print();showReport(v,checks,isExample);
+ $('results').hidden=false;$('print').onclick=()=>window.print();showReport(v,checks,isExample);if(forecastImport){forecastImport=false;prefillForecast();location.hash='forecast';}
 }
 $('analyze').onclick=render;
 function example(){if(busy)return;$('raw').value=demo;readText(demo);isExample=true;render();}
@@ -165,6 +166,7 @@ $('use-payslip').onclick=()=>{
 updateConverter();
 
 initAdvanced();initNavigation();
+$('fc-import-slip').onclick=()=>{forecastImport=true;$('file').click();};$('file').addEventListener('cancel',()=>{forecastImport=false;});
 $('start').onclick=()=>$('file').click();
 $('new-slip').onclick=()=>{clearFields();$('raw').value='';$('line-list').replaceChildren();status('Choisissez votre prochain bulletin.');location.hash='analyse';};
 $('reset').addEventListener('click',()=>{$('search').value='';renderFaq();});
