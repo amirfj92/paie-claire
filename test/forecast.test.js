@@ -81,3 +81,16 @@ test('variables horaires à partir d’une seule source, absence explicite, taux
  assert.ok(variablesFromSchedule(doc,{...rates,meal:null}).error);
  assert.equal(forecast({target:'2026-11',base:2000,low:20,central:20,high:20,tax:0,rows:v.rows}).included.length,0);
 });
+import {detectPayrollSector} from '../src/forecast.js';
+test('convention détectée, annexe seulement avec preuve métier et sécurité',()=>{
+ assert.equal(detectPayrollSector('IDCC 1351 Emploi : agent de sûreté aéroportuaire').rule,'airport');
+ assert.equal(detectPayrollSector('Convention collective Sécurité Classif : AEXP99 Emploi : opérateur sûreté qualifié').rule,'airport');
+ assert.equal(detectPayrollSector('IDCC 1351 Agent de sécurité').rule,null);
+ assert.equal(detectPayrollSector('IDCC 9999 Agent de sûreté aéroportuaire').rule,null);
+ assert.equal(detectPayrollSector('IDCC 1234 Nouvelle convention').idcc,1234);
+ assert.equal(detectPayrollSector('IDCC 1351 et IDCC 1234 emploi sûreté aéroportuaire').rule,null);
+});
+test('estimation partielle conserve tous les paramètres non identifiés',()=>{
+ const p=variablesFromSchedule({month:'2026-11',sundayHours:4,nightHours:0,workedDays:2,absenceHours:0},{delay:1,hourly:12,sunday:null,night:null,meal:5,dress:null,transport:0,absenceRate:null,allowPartial:true});
+ assert.equal(p.rows.length,1);assert.deepEqual(p.missing,['Dimanche — majoration','Habillage']);assert.equal(p.rows[0].unit,5);
+});

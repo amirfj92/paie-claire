@@ -56,7 +56,7 @@ export function parsePlanningCSV(raw,parseNumber){
 import {norm,parseNumber} from './engine.js';
 export function profileFromSlip(values,recognized=[],raw=''){
  if(!values)return null;
- const fixed=[],suggestions=[],daily={meal:[],dress:[],transport:[]};
+ const fixed=[],suggestions=[],daily={meal:[],dress:[],transport:[],night:[],sunday:[]};
  const effect=(r,kind)=>{
   const candidates=(r.detail??[]).filter(s=>s.startsWith(kind+' : ')||s.startsWith(kind+': '));
   return candidates.length===1?parseNumber(candidates[0].slice(candidates[0].indexOf(':')+1)):null;
@@ -92,6 +92,7 @@ export function profileFromSlip(values,recognized=[],raw=''){
    if(kind==='prime'&&/habillage/.test(label)&&valid(u,0,10000))daily.dress.push(u);
    if(kind==='refund'&&/panier|repas/.test(label)&&valid(u,0,10000))daily.meal.push(u);
    if(kind==='refund'&&/transport/.test(label))daily.transport.push(amount);
+   if(kind==='prime'&&/^maj(?:oration|o)\.?\s|^prime\b/.test(label)&&valid(u,0,1000)){if(/dimanche/.test(label))daily.sunday.push(u);if(/nuit/.test(label))daily.night.push(u);}
   }
  }
  const ratio=valid(values.gross,0.01,100000)&&valid(values.employee,0,values.gross-0.01)?100*values.employee/values.gross:null;
@@ -100,7 +101,10 @@ export function profileFromSlip(values,recognized=[],raw=''){
  const weekly=unique(weeklyCandidates),base=fixed.length===1?fixed[0]:null;
  const hourly=valid(values.hourly,0.01,1000)?values.hourly:valid(base,0.01,100000)&&weekly!==null?base/(weekly*52/12):null;
  const lags=suggestions.map(v=>v.sourceMonth&&month?monthIndex(month)-monthIndex(v.sourceMonth):null).filter(n=>Number.isInteger(n)&&valid(n,0,3));
- return {base,ratio,tax:valid(values.tax,0,100000)?values.tax:null,hourly,hourlyDerived:!valid(values.hourly,0.01,1000)&&hourly!==null,month,suggestions,delay:unique(lags),meal:unique(daily.meal),dress:unique(daily.dress),transport:unique(daily.transport),airportSuggested:/\baexp\s*\d{1,2}\b/i.test(raw)&&/s[ûu]ret[ée]/i.test(raw)};
+ const sector=detectPayrollSector(raw);
+ const unitPercent=xs=>{const u=unique(xs);return u!==null&&hourly!==null&&valid(100*u/hourly,0,300)?100*u/hourly:null;};
+ const observedSunday=unitPercent(daily.sunday),observedNight=unitPercent(daily.night);
+ return {base,ratio,tax:valid(values.tax,0,100000)?values.tax:null,hourly,hourlyDerived:!valid(values.hourly,0.01,1000)&&hourly!==null,month,suggestions,delay:unique(lags),meal:unique(daily.meal),dress:unique(daily.dress),transport:unique(daily.transport),airportSuggested:sector.rule==='airport',sector,observedSunday,observedNight};
 }
 const monthIndex=m=>validMonth(m)?Number(m.slice(0,4))*12+Number(m.slice(5))-1:null;
 export function carryVariable(candidate,referenceMonth,target,delayOverride=null){
@@ -112,18 +116,38 @@ export function carryVariable(candidate,referenceMonth,target,delayOverride=null
  return {month,kind:candidate.kind,quantity:1,unit:candidate.amount,delay,label:candidate.label};
 }
 
+// Registre local et versionné : ne s'étend qu'aux règles effectivement vérifiées.
+// L'IDCC seul ne suffit pas pour l'annexe VIII : il faut une preuve métier/annexe.
+export function detectPayrollSector(raw=''){
+ const t=norm(raw);
+ const ids=[...t.matchAll(/\bidcc\s*[:n°o.\s]*([0-9]{3,4})\b/g)].map(m=>Number(m[1]));
+ const unique=[...new Set(ids)];
+ const idcc=unique.length===1?unique[0]:null;
+ const security=idcc===1351||/convention collective(?: nationale)?(?: des entreprises de prevention et de)?\s*securite\b/.test(t)||/prevention et securite/.test(t);
+ const aviation=/surete (?:aerienne et )?aeroportuaire|annexe viii/.test(t)||(/\baexp\s*\d{1,2}\b/.test(t)&&/emploi\s*:\s*[^\n]{0,80}(?:operateur|agent) surete(?: qualifie)?/.test(t));
+ if(unique.length<=1&&(idcc===null||idcc===1351)&&security&&aviation)return {idcc:1351,label:'Sûreté aéroportuaire · profil probable (annexe VIII)',rule:'airport',source:'https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000037938180/',night:25,sunday:50};
+ if(security&&!unique.some(x=>x!==1351))return {idcc:1351,label:'Sécurité / prévention · sous-branche non confirmée',rule:null};
+ return {idcc,label:idcc!==null?'Convention IDCC '+idcc+' · règles spécifiques non intégrées':'Convention non identifiée de façon fiable',rule:null};
+}
 // Préparation des variables d'une seule source : aucun cumul planning/prépaie.
-export function variablesFromSchedule(s,{delay,hourly,sunday,night,meal,dress,transport,absenceRate}){
+// Un mode provisoire peut afficher les éléments connus, mais doit conserver
+// explicitement la liste des postes dont le montant est manquant.
+export function variablesFromSchedule(s,{delay,hourly,sunday,night,meal,dress,transport,absenceRate,allowPartial=false}){
  if(!s||s.error||!validMonth(s.month)||!Number.isInteger(delay)||!valid(delay,0,3))return {error:'Vérifiez le mois et le décalage du document.'};
- const fields=[['sundayHours',sunday],['nightHours',night],['workedDays',meal],['workedDays',dress],['absenceHours',absenceRate]];
- if(!valid(hourly,0.01,1000)||!valid(transport,0,10000)||fields.some(([key,v])=>!Number.isFinite(s[key])||s[key]<0||(s[key]>0&&!valid(v,0,1000))))return {error:'Vérifiez les taux et indemnités. Saisissez explicitement 0 si non applicable.'};
- const rows=[];
- const add=(kind,quantity,unit,label)=>{if(quantity>0&&unit>0)rows.push({month:s.month,kind,quantity,unit,delay,label});};
- add('prime',s.sundayHours,hourly*sunday/100,'Dimanche — heures × majoration');
- add('prime',s.nightHours,hourly*night/100,'Nuit — heures × majoration');
- add('prime',s.workedDays,dress,'Habillage — jours travaillés');
- add('refund',s.workedDays,meal,'Paniers/repas — jours travaillés');
- add('refund',1,transport,'Transport — montant prévu');
+ const rows=[],missing=[];
+ const add=(kind,quantity,unit,label)=>{
+  if(!Number.isFinite(quantity)||quantity<0){missing.push(label+' (quantité)');return;}
+  if(quantity===0)return;
+  if(!valid(unit,0,100000)){missing.push(label);return;}
+  if(unit>0)rows.push({month:s.month,kind,quantity,unit,delay,label});
+ };
+ const premium=rate=>valid(rate,0,300)&&(rate===0||valid(hourly,0.01,1000))?rate===0?0:hourly*rate/100:null;
+ add('prime',s.sundayHours,premium(sunday),'Dimanche — majoration');
+ add('prime',s.nightHours,premium(night),'Nuit — majoration');
+ add('prime',s.workedDays,dress,'Habillage');
+ add('refund',s.workedDays,meal,'Paniers/repas');
+ add('refund',1,transport,'Transport');
  add('absence',s.absenceHours,absenceRate,'Absence — taux de retenue estimé');
- return {rows,payMonth:shiftMonth(s.month,delay)};
+ if(missing.length&&!allowPartial)return {error:'Vérifiez les taux et indemnités. Saisissez explicitement 0 si non applicable.',missing};
+ return {rows,missing,payMonth:shiftMonth(s.month,delay)};
 }

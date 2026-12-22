@@ -11,6 +11,7 @@ let pdf='%PDF-1.4\n';const offsets=[0];for(let i=0;i<objects.length;i++){offsets
 const pdf=pdfText('PLANNING FICTIF - novembre 2026\n8 heures de nuit, prime unitaire 3,75 EUR');
 const slip=pdfText(`Periode de paie : du 01/11/2026 au 30/11/2026
 Duree hebdo.contr. : 35,00
+IDCC 1351 Emploi : agent de surete aeroportuaire
 ELEMENTS DE REVENU BRUT Quantité Valeur unitaire Montant Employeur
 SALAIRE DE BASE 2000,00
 RAP 202610 PRIME HABILLAGE 10,00 2,000 20,00
@@ -57,18 +58,25 @@ for(const width of [320,390,1280]){
  await page.locator('#fc-pdf').setInputFiles({name:'planning-fictif-decembre-2026.pdf',mimeType:'application/pdf',buffer:wrong});
  await page.waitForFunction(()=>document.querySelector('#fs-status').textContent.includes('2027-01'));assert.equal(await page.locator('#fs-apply').isDisabled(),true);
  await page.locator('#fc-pdf').setInputFiles({name:'prepaie-fictive-2026-11.pdf',mimeType:'application/pdf',buffer:prepay});
- await page.waitForFunction(()=>document.querySelector('#fs-detected').textContent.includes('Prépaie'));
+ await page.waitForFunction(()=>document.querySelector('#fc-result').textContent.includes('PRÉVISION AUTOMATIQUE'));await expectStep(2);
  assert.match(await page.locator('#fs-detected').innerText(),/2026-11/);
- if(!(await page.locator('#fs-profile').isVisible()))await page.getByText('Vérifier les taux et indemnités',{exact:true}).click();
- await page.locator('#fs-profile').selectOption('airport');
- // Le transport, les paniers et l'habillage sont repris du bulletin fictif : aucune recopie.
+ assert.equal(await page.locator('#fs-profile').inputValue(),'airport');
+ assert.equal(await page.locator('#fs-sunday').inputValue(),'50');assert.equal(await page.locator('#fs-night').inputValue(),'25');
  assert.equal(await page.locator('#fs-dress').inputValue(),'2');assert.equal(await page.locator('#fs-meal').inputValue(),'5');assert.equal(await page.locator('#fs-transport').inputValue(),'30');
- await page.locator('#fs-apply').click();assert.equal(await page.locator('#fc-rows fieldset').count(),6);
- await page.locator('#fs-apply').click();assert.equal(await page.locator('#fc-rows fieldset').count(),6);
- await step(2);await expectStep(2);await page.locator('#fc-confirm').check();await page.locator('#fc-calculate').click();assert.match(await page.locator('#fc-result').innerText(),/NET ESTIMÉ/);
+ assert.equal(await page.locator('#fc-rows fieldset').count(),6);
+ assert.equal(await page.locator('#fc-confirm').isChecked(),false);
+ await step(1);await page.locator('#fs-apply').click();await expectStep(2);assert.equal(await page.locator('#fc-rows fieldset').count(),6);
  await page.getByText('Voir le détail du calcul',{exact:true}).click();assert.match(await page.locator('#fc-result').innerText(),/Variables comptées \(6\)/);
+
+ await step(1);const attendance=pdfText(`Feuille de presence
+Date Entree Sortie Pause Duree Signature
+06/11/2026 05:00 10:00 00:00 05:00 signe
+08/11/2026 08:00 12:00 00:00 04:00 signe`);
+ await page.locator('#fc-pdf').setInputFiles({name:'presence-fictive-2026-11.pdf',mimeType:'application/pdf',buffer:attendance});await page.waitForFunction(()=>document.querySelector('#fs-detected').textContent.includes('Feuille de présence'));await expectStep(2);
+ assert.equal(await page.locator('#fc-rows fieldset').count(),5);
+ await step(0);const monthControl=page.locator('#fc-month').locator('..');await monthControl.getByRole('button',{name:'Mois suivant'}).click();assert.equal(await page.locator('#fc-month').inputValue(),'2027-01');await monthControl.getByRole('button',{name:'Mois précédent'}).click();assert.equal(await page.locator('#fc-month').inputValue(),'2026-12');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
  await page.reload();await page.locator('#forecast').waitFor({state:'visible'});assert.equal(await page.locator('#fc-base').inputValue(),'');assert.equal(await page.locator('#fc-rows fieldset').count(),0);
- assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log('PASS',width,'wizard, previous PDF, mismatched month warning, GTP PDF, variables, result and reset; no external requests');await context.close();
+ assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log('PASS',width,'automatic convention, two PDFs, mismatched month warning, provisional result, reset; no external requests');await context.close();
 }
 await browser.close();

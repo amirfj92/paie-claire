@@ -93,3 +93,24 @@ DANA
 7 DANA 6.5`);
  assert.equal(x.workedDays,2);assert.equal(x.workedHours,13.5);assert.equal(x.nightHours,1.75);
 });
+test('feuille de présence : colonnes explicites, pauses, signatures, nuits à minimum certain',()=>{
+ const raw=`Feuille d’émargement
+01/04/2025 au 30/04/2025
+Date Entrée Sortie Pause Durée Signature
+06/04/2025 05:00 13:00 00:30 07:30 signé
+07/04/2025 08:00 16:00 00:20 07:40 20:00 signature
+08/04/2025 08:00 16:00 00:30 08:00 signature
+09/04/2025 08:00 16:00 0.5 07:30 signature`;
+ const r=parseSchedule(raw,{year:2025,month:4});
+ assert.equal(r.kind,'presence');assert.equal(r.workedDays,2);assert.equal(r.workedHours,15.167);assert.equal(r.sundayHours,7.5);assert.equal(r.nightHours,.5);
+ assert.match(r.warnings.join(' '),/ambiguës/);
+});
+test('présence : unités explicites et en-tête début-fin, inférence de mois si unique',()=>{
+ const r=parseSchedule(`Date;Début;Fin;Pause (min);Durée (h);Émargement
+2025-03-01;08:00;14:00;30;5.5;XX
+2025-03-02;22:00;04:00;0;6;XX`);
+ assert.equal(r.month,'2025-03');assert.equal(r.workedDays,2);assert.equal(r.workedHours,11.5);assert.equal(r.sundayHours,2);assert.equal(r.nightHours,6);
+ assert.ok(parseSchedule('Date Horaire Signature\n2025-03-01 08:00 14:00 XX').error);
+ assert.ok(parseSchedule('Date Entrée Sortie Pause\n2025-03-01 08:00 14:00 30').error);
+ assert.ok(parseSchedule('Date Entrée Sortie\n2025-03-01 08:00 14:00\n2025-04-01 08:00 14:00').error);
+});

@@ -24,6 +24,35 @@ function monthValue(y,m){
  y=Number(y);m=Number(m);
  return Number.isInteger(y)&&y>=1900&&y<=2200&&Number.isInteger(m)&&m>=1&&m<=12?{year:y,month:m,key:`${y}-${String(m).padStart(2,'0')}`}:null;
 }
+// Attendance forms: only explicit date + entry/exit headers, with optional
+// pause/duration and optional final signature. Never infer columns from values.
+function presenceHeader(line){
+ const clean=line.replace(/[;|,]/g,' ').replace(/\bheure(?:s)?\s+d(?:e |['’])(?=entree|sortie|debut|fin)/g,'').trim().replace(/\s+/g,' ');
+ const m=/^date(?: de presence)? (?:(entree) (sortie)|(debut) (fin))(.*)$/.exec(clean);
+ if(!m)return null;
+ let rest=m[5].trim(),columns=[];
+ for(let i=0;i<3&&rest;i++){
+  const token=/^(pause|duree(?: travail(?:lee)?| effective)?|signature(?:s)?|emargement)(?:\s*\(?(min(?:utes)?|h(?:eures)?)\)?)?(?:\s+|$)/.exec(rest);
+  if(!token)return null;
+  const name=token[1].startsWith('duree')?'duration':token[1]==='pause'?'pause':'signature';
+  if(columns.some(c=>c.name===name)||columns.some(c=>c.name==='signature')||(name==='signature'&&token[2]))return null;
+  columns.push({name,unit:token[2]?.startsWith('min')?'min':token[2]?'h':null});
+  rest=rest.slice(token[0].length);
+ }
+ return rest?null:columns;
+}
+function presenceDate(line){
+ const m=/^(?:(\d{4})[-/](\d{1,2})[-/](\d{1,2})|(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4}))(?:[;| ]+)(.*)$/.exec(line);
+ if(!m)return null;
+ return {date:m[1]?dateKey(+m[1],+m[2],+m[3]):dateKey(+m[6],+m[5],+m[4]),tail:m[7]};
+}
+function presenceDuration(value,unit){
+ if(/^\d{1,2}:\d{2}$/.test(value||''))return clock(value);
+ const n=number(value);
+ if(n===null||!unit)return null;
+ const min=unit==='min'?n:n*60;
+ return Number.isFinite(min)&&min>=0&&min<=1440&&Number.isInteger(min)?min:null;
+}
 const error=message=>({error:message});
 export function parseSchedule(text,{year,month,nightStart=21,nightEnd=6}={}){
  if(typeof text!=='string'||!text.trim()||text.length>250000)return error('Texte absent ou trop volumineux.');
@@ -32,7 +61,10 @@ export function parseSchedule(text,{year,month,nightStart=21,nightEnd=6}={}){
  const lines=normalize(text).split(/\r?\n/).map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean);
  const prepaie=lines.some(l=>/\bdate\s+prev\s+hpre\s+vac\s+hw\b/.test(l));
  const planning=lines.some(l=>/\bsem\s+jour\s+date\s+horaire\s+abs\s+affectation\s+duree\b/.test(l));
- if(prepaie===planning)return error('Format ambigu ou non reconnu : utilisez un planning daté ou une prépaie GTP identifiable.');
+ const presenceHeaders=lines.map(presenceHeader).filter(x=>x!==null);
+ const presence=presenceHeaders.length>0;
+ if(Number(prepaie)+Number(planning)+Number(presence)!==1)return error('Format ambigu ou non reconnu : utilisez un planning, une prépaie GTP ou une feuille de présence datée identifiable.');
+ let activePresence=null;
  const warnings=new Set();
  const warn=s=>warnings.add(s);
  let period=monthValue(year,month);
@@ -46,6 +78,10 @@ export function parseSchedule(text,{year,month,nightStart=21,nightEnd=6}={}){
    period=doc;
   }
  }
+ if(presence&&!period){
+  const months=new Set(lines.map(presenceDate).filter(r=>r?.date).map(r=>isoDate(r.date).slice(0,7)));
+  if(months.size===1)period=monthValue(null,[...months][0]);
+ }
  if(!period)return error('Mois et année du document à confirmer.');
  const records=[],seen=new Set();let group=null;
  function push(date,working,absence,{status='worked',worked=null,notes=[]}={}){
@@ -55,7 +91,7 @@ export function parseSchedule(text,{year,month,nightStart=21,nightEnd=6}={}){
   const real=worked??c.total;
   if(real>c.total||real<0){warn('Durée réalisée incompatible avec les heures Vac : ligne ignorée.');return;}
   const delta=c.total-real;
-  if(delta>0)warn('Durée réalisée inférieure à la plage Vac : nuit et dimanche comptés au minimum certain, faute de ventilation.');
+  if(delta>0)warn('Durée réalisée inférieure à la plage : nuit et dimanche comptés au minimum certain, faute de ventilation.');
   let night=Math.max(0,c.night-delta),sunday=Math.max(0,c.sunday-delta);
   for(const s of notes)warn(s);
   const key=[isoDate(date),working?.join('-'),absence,status,real].join('|');
@@ -104,6 +140,30 @@ export function parseSchedule(text,{year,month,nightStart=21,nightEnd=6}={}){
   push(date,actual,0,{worked:real});
  }
  for(const line of lines){
+  if(presence){
+   const header=presenceHeader(line);
+   if(header!==null){activePresence=header;continue;}
+   if(activePresence===null)continue; // period/title/signature dates before table are not rows.
+   if(/\b\d{1,2}[/.\-]\d{1,2}[/.\-]\d{4}\s+(?:au|a)\s+\d{1,2}[/.\-]\d{1,2}[/.\-]\d{4}\b/.test(line))continue;
+   const row=presenceDate(line);if(!row)continue;
+   if(!row.date){warn('Date de présence invalide ignorée.');continue;}
+   const tail=row.tail.trim().replace(/[;|]/g,' ').split(/\s+/);
+   const hours=interval(tail[0],tail[1]);
+   if(!hours){warn('Entrée ou sortie non confirmée : ligne de présence ignorée.');continue;}
+   const total=hours[1]-hours[0];let pause=null,duration=null,valid=true,cursor=2;
+   for(const col of activePresence){
+    if(col.name==='signature'){cursor=tail.length;continue;} // only final column; no hours mined from signatures.
+    const n=presenceDuration(tail[cursor++],col.unit);
+    if(n===null){valid=false;break;}
+    if(col.name==='pause')pause=n;else duration=n;
+   }
+   if(!valid||cursor!==tail.length||pause>total||duration>total||(pause!==null&&duration!==null&&Math.abs(total-pause-duration)>1)){
+    warn('Pause, durée ou colonnes de présence ambiguës : ligne ignorée.');continue;
+   }
+   if(pause===null&&duration===null)warn('Pause non renseignée : durée de présence brute uniquement.');
+   push(row.date,hours,0,{worked:duration??(total-(pause??0))});
+   continue;
+  }
   if(prepaie){
    if(/\b\d{2}\/\d{2}\/\d{4}\s+au\s+\d{2}\/\d{2}\/\d{4}\b/.test(line)||/\bdate\s+prev\s+hpre\s+vac\s+hw\b/.test(line)){flush();continue;}
    const m=/^(\d{2})\/(\d{2})\/(\d{4})\s+(.*)$/.exec(line);
@@ -146,5 +206,5 @@ export function parseSchedule(text,{year,month,nightStart=21,nightEnd=6}={}){
   kept.push(r);
  }
  const sum=key=>roundHours(kept.reduce((n,r)=>n+r[key],0));
- return {month:period.key,kind:prepaie?'prepaie':'planning',workedDays:new Set(kept.filter(r=>r.workedMinutes>0).map(r=>r.date)).size,sundayHours:sum('sundayMinutes'),nightHours:sum('nightMinutes'),absenceHours:sum('absenceMinutes'),workedHours:sum('workedMinutes'),warnings:[...warnings],rows:kept.map(r=>({date:r.date,status:r.status,workedHours:roundHours(r.workedMinutes),sundayHours:roundHours(r.sundayMinutes),nightHours:roundHours(r.nightMinutes),absenceHours:roundHours(r.absenceMinutes)}))};
+ return {month:period.key,kind:prepaie?'prepaie':presence?'presence':'planning',workedDays:new Set(kept.filter(r=>r.workedMinutes>0).map(r=>r.date)).size,sundayHours:sum('sundayMinutes'),nightHours:sum('nightMinutes'),absenceHours:sum('absenceMinutes'),workedHours:sum('workedMinutes'),warnings:[...warnings],rows:kept.map(r=>({date:r.date,status:r.status,workedHours:roundHours(r.workedMinutes),sundayHours:roundHours(r.sundayMinutes),nightHours:roundHours(r.nightMinutes),absenceHours:roundHours(r.absenceMinutes)}))};
 }
