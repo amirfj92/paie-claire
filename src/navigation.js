@@ -28,7 +28,7 @@ export function showReport(v,checks,demo){
  const edit=document.createElement('a');edit.href='#saisie';edit.className='secondary';edit.textContent='Modifier';root.querySelector('.actions').prepend(edit);
  root.querySelector('a[href="#lines"]')?.addEventListener('click',e=>{e.preventDefault();if(!tabs.lastChild.hidden){select(3);lines.scrollIntoView();}});
  if(tabs.lastChild.hidden)root.querySelector('a[href="#lines"]')?.parentElement.remove();
- root.querySelector('a[href="#advanced"]').onclick=()=>document.querySelector('#advanced .switches button').click();
+ root.querySelector('a[href="#advanced"]').href='#comparison';
  root.querySelector('.print-report').insertAdjacentHTML('beforebegin','<div class="next-tools"><a href="#pro">Passer en indépendant →</a><a href="#clock">Mon salaire en direct →</a><a href="#forecast">Prévoir ma prochaine paie →</a></div>');
  root.querySelector('a[href="#forecast"]').onclick=()=>prefillForecast();
  select(0);go('rapport');
@@ -38,6 +38,7 @@ function go(name){if(location.hash==='#'+name)route();else location.hash=name;}
 function route(){
  let page=location.hash.slice(1)||'top';
  const forecastPage=page==='forecast';
+ if(page==='comparison'){document.querySelector('#advanced .switches button').click();page='advanced';}
  if(['pro','clock','forecast'].includes(page)){
   document.querySelectorAll('#advanced .switches button')[page==='pro'?7:page==='clock'?8:9].click();
   page='advanced';
