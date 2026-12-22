@@ -1,0 +1,15 @@
+#forecast .forecast-block{margin:18px 0;padding:16px;border:1px solid var(--border);border-radius:14px;min-width:0}
+#forecast .forecast-block h4{margin:0 0 8px;font-size:16px}
+#forecast .forecast-block p{margin:8px 0;overflow-wrap:anywhere}
+#forecast .fc-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px;margin:12px 0;border:1px solid var(--border);border-radius:12px;min-width:0}
+#forecast .fc-row label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:13px;font-weight:600}
+#forecast .fc-row input,#forecast .fc-row select,#forecast textarea{width:100%;min-width:0;min-height:44px;background:var(--raised);border:1px solid var(--border);color:var(--ink);border-radius:8px;padding:8px;font:inherit;font-size:16px}
+#forecast .fc-check{display:flex;align-items:flex-start;gap:10px;margin:12px 0;font-size:14px}
+#forecast .fc-check input{flex-shrink:0;width:20px;height:20px}
+#forecast details{margin:12px 0;overflow-wrap:anywhere}
+#forecast details label{display:block;margin-top:8px}
+#forecast input[type=file]{max-width:100%}
+#forecast textarea{resize:vertical}
+#forecast button{min-height:44px;white-space:normal}
+@media(max-width:750px){#forecast .fc-row{grid-template-columns:repeat(2,minmax(0,1fr))}#forecast .forecast-block{padding:10px}}
+@media(max-width:370px){#forecast .fc-row,#forecast .tool-form{grid-template-columns:minmax(0,1fr)}}
