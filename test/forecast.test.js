@@ -66,3 +66,18 @@ test('brut total et base ambigüe non repris automatiquement',()=>{
  assert.equal(profileFromSlip({gross:2500},[{line:'Salaire de base 151,67 15,0 3000,00'}]).base,null);
  const p=profileFromSlip({gross:2500},[{line:'Salaire de base 151,67 15,000 2275,05'}]);assert.equal(p.base,2275.05);
 });
+import {variablesFromSchedule} from '../src/forecast.js';
+test('date de bulletin avec deux-points, durée contractuelle et variables distinctes',()=>{
+ const p=profileFromSlip({gross:2020,employee:400,tax:0},[{line:'SALAIRE DE BASE 2000,00'},{line:'RAP 202610 PANIER 10,00 5,00 50,00',detail:['Effet sur le net : 50,00 €','Valeur unitaire : 5,00 €']}],'Période de paie : du 01/11/2026 au 30/11/2026\nDurée hebdo.contr. : 35,00');
+ assert.equal(p.month,'2026-11');assert.equal(p.delay,1);assert.equal(p.meal,5);assert.ok(Math.abs(p.hourly-2000/(35*52/12))<1e-10);
+});
+test('variables horaires à partir d’une seule source, absence explicite, taux manquant refusé',()=>{
+ const doc={month:'2026-11',sundayHours:4,nightHours:2,workedDays:3,absenceHours:2};
+ const rates={delay:1,hourly:12,sunday:50,night:25,meal:5,dress:2,transport:30,absenceRate:12};
+ const v=variablesFromSchedule(doc,rates);
+ assert.equal(v.rows.length,6);assert.equal(v.payMonth,'2026-12');
+ const r=forecast({target:'2026-12',base:2000,low:20,central:20,high:20,tax:0,rows:v.rows});
+ assert.equal(r.gross,2012);assert.equal(r.adjustments,45);assert.equal(r.net,1654.60);
+ assert.ok(variablesFromSchedule(doc,{...rates,meal:null}).error);
+ assert.equal(forecast({target:'2026-11',base:2000,low:20,central:20,high:20,tax:0,rows:v.rows}).included.length,0);
+});

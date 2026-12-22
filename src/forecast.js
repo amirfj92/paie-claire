@@ -56,12 +56,12 @@ export function parsePlanningCSV(raw,parseNumber){
 import {norm,parseNumber} from './engine.js';
 export function profileFromSlip(values,recognized=[],raw=''){
  if(!values)return null;
- const fixed=[],suggestions=[];
+ const fixed=[],suggestions=[],daily={meal:[],dress:[],transport:[]};
  const effect=(r,kind)=>{
   const candidates=(r.detail??[]).filter(s=>s.startsWith(kind+' : ')||s.startsWith(kind+': '));
   return candidates.length===1?parseNumber(candidates[0].slice(candidates[0].indexOf(':')+1)):null;
  };
- const dateCandidates=[...raw.matchAll(/(?:p[ée]riode\s+(?:de paie\s+)?(?:du\s+)?)(\d{2})[/.\-](\d{2})[/.\-](20\d{2})\s*(?:au|à|[-–])\s*(\d{2})[/.\-](\d{2})[/.\-](20\d{2})/gi)].filter(m=>m[2]===m[5]&&m[3]===m[6]).map(m=>m[3]+'-'+m[2]);
+ const dateCandidates=[...raw.matchAll(/(?:p[ée]riode\s+(?:de paie\s*)?[:\s]*(?:du\s+)?)(\d{2})[/.\-](\d{2})[/.\-](20\d{2})\s*(?:au|à|[-–])\s*(\d{2})[/.\-](\d{2})[/.\-](20\d{2})/gi)].filter(m=>m[2]===m[5]&&m[3]===m[6]).map(m=>m[3]+'-'+m[2]);
  const month=new Set(dateCandidates).size===1&&validMonth(dateCandidates[0])?dateCandidates[0]:null;
  for(const r of recognized){
   const line=norm(r.line),lag=line.match(/^rap (20\d{2})(0[1-9]|1[0-2]) /),label=line.replace(/^rap 20\d{4} /,'');
@@ -85,10 +85,22 @@ export function profileFromSlip(values,recognized=[],raw=''){
    if(net>0&&/^(?:ind\.? ?(?:de )?(?:transport|repas|nettoyage)|indemnite|panier|titre.restaurant)/.test(label)){kind='refund';amount=net;}
    else if(net<0&&/^(?:acompte|avance|titre.restaurant)/.test(label)){kind='deduction';amount=-net;}
   }
-  if(kind&&valid(amount,0.01,100000)&&suggestions.length<40)suggestions.push({kind,amount,sourceMonth:lag?lag[1]+'-'+lag[2]:null,label:r.line.slice(0,160)});
+  if(kind&&valid(amount,0.01,100000)&&suggestions.length<40){
+   suggestions.push({kind,amount,sourceMonth:lag?lag[1]+'-'+lag[2]:null,label:r.line.slice(0,160)});
+   const unit=(r.detail??[]).find(x=>/^(?:Valeur unitaire(?: imprimée)?|Taux \/ valeur unitaire imprimée) : /.test(x));
+   const u=unit?parseNumber(unit.slice(unit.indexOf(':')+1)):null;
+   if(kind==='prime'&&/habillage/.test(label)&&valid(u,0,10000))daily.dress.push(u);
+   if(kind==='refund'&&/panier|repas/.test(label)&&valid(u,0,10000))daily.meal.push(u);
+   if(kind==='refund'&&/transport/.test(label))daily.transport.push(amount);
+  }
  }
  const ratio=valid(values.gross,0.01,100000)&&valid(values.employee,0,values.gross-0.01)?100*values.employee/values.gross:null;
- return {base:fixed.length===1?fixed[0]:null,ratio,tax:valid(values.tax,0,100000)?values.tax:null,hourly:valid(values.hourly,0.01,1000)?values.hourly:null,month,suggestions};
+ const weeklyCandidates=[...raw.matchAll(/dur[ée]e\s+hebdo\.?\s*(?:contr\.?)?\s*[:\s]+(\d{1,2}[,.]\d{1,4})/gi)].map(m=>parseNumber(m[1])).filter(n=>valid(n,1,48));
+ const unique=xs=>new Set(xs).size===1?xs[0]:null;
+ const weekly=unique(weeklyCandidates),base=fixed.length===1?fixed[0]:null;
+ const hourly=valid(values.hourly,0.01,1000)?values.hourly:valid(base,0.01,100000)&&weekly!==null?base/(weekly*52/12):null;
+ const lags=suggestions.map(v=>v.sourceMonth&&month?monthIndex(month)-monthIndex(v.sourceMonth):null).filter(n=>Number.isInteger(n)&&valid(n,0,3));
+ return {base,ratio,tax:valid(values.tax,0,100000)?values.tax:null,hourly,hourlyDerived:!valid(values.hourly,0.01,1000)&&hourly!==null,month,suggestions,delay:unique(lags),meal:unique(daily.meal),dress:unique(daily.dress),transport:unique(daily.transport),airportSuggested:/\baexp\s*\d{1,2}\b/i.test(raw)&&/s[ûu]ret[ée]/i.test(raw)};
 }
 const monthIndex=m=>validMonth(m)?Number(m.slice(0,4))*12+Number(m.slice(5))-1:null;
 export function carryVariable(candidate,referenceMonth,target,delayOverride=null){
@@ -98,4 +110,20 @@ export function carryVariable(candidate,referenceMonth,target,delayOverride=null
  if(!Number.isInteger(delay)||!valid(delay,0,3))return null;
  const p=b-delay,month=String(Math.floor(p/12))+'-'+String(p%12+1).padStart(2,'0');
  return {month,kind:candidate.kind,quantity:1,unit:candidate.amount,delay,label:candidate.label};
+}
+
+// Préparation des variables d'une seule source : aucun cumul planning/prépaie.
+export function variablesFromSchedule(s,{delay,hourly,sunday,night,meal,dress,transport,absenceRate}){
+ if(!s||s.error||!validMonth(s.month)||!Number.isInteger(delay)||!valid(delay,0,3))return {error:'Vérifiez le mois et le décalage du document.'};
+ const fields=[['sundayHours',sunday],['nightHours',night],['workedDays',meal],['workedDays',dress],['absenceHours',absenceRate]];
+ if(!valid(hourly,0.01,1000)||!valid(transport,0,10000)||fields.some(([key,v])=>!Number.isFinite(s[key])||s[key]<0||(s[key]>0&&!valid(v,0,1000))))return {error:'Vérifiez les taux et indemnités. Saisissez explicitement 0 si non applicable.'};
+ const rows=[];
+ const add=(kind,quantity,unit,label)=>{if(quantity>0&&unit>0)rows.push({month:s.month,kind,quantity,unit,delay,label});};
+ add('prime',s.sundayHours,hourly*sunday/100,'Dimanche — heures × majoration');
+ add('prime',s.nightHours,hourly*night/100,'Nuit — heures × majoration');
+ add('prime',s.workedDays,dress,'Habillage — jours travaillés');
+ add('refund',s.workedDays,meal,'Paniers/repas — jours travaillés');
+ add('refund',1,transport,'Transport — montant prévu');
+ add('absence',s.absenceHours,absenceRate,'Absence — taux de retenue estimé');
+ return {rows,payMonth:shiftMonth(s.month,delay)};
 }

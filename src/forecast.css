@@ -17,3 +17,21 @@
 #forecast #fc-prefill-status{font-weight:600}
 #forecast #fc-suggestions{max-height:300px;overflow:auto}
 #forecast #fc-suggestions .fc-check{padding:9px 0;border-bottom:1px solid var(--border)}
+#forecast .fc-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0}
+#forecast .fc-steps button{border:1px solid var(--border);border-radius:8px;color:var(--ink);background:var(--raised);font-size:13px;font-weight:650;padding:8px 4px}
+#forecast .fc-steps button[aria-current=step]{background:var(--brand);color:white}
+#forecast .fc-footer-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#forecast .fc-footer-actions button{font-size:12px;padding:8px}
+#forecast .fc-screen[hidden]{display:none!important}
+#forecast .fc-screen>.primary{width:100%}
+#forecast .forecast-block>summary{font-weight:650;cursor:pointer}
+#forecast .fc-screen details .forecast-block{margin:0;padding:0;border:0}
+#forecast .fc-start{background:var(--soft)}
+#forecast .fc-screen .balance h3{font-size:clamp(28px,6vw,48px)}
+#forecast #fs-detected{padding:12px 0}
+@media(max-width:750px){#forecast .fc-screen .forecast-block{margin:12px 0}#forecast .fc-screen .actions{display:flex;flex-direction:column;align-items:stretch}#forecast .fc-screen .actions button{width:100%}}
+/* Ne pas coincer les trois actions de rapport dans des colonnes trop étroites. */
+@media(max-width:480px){#results .section-title .actions{display:flex;flex-wrap:wrap;gap:8px}#results .section-title .actions a,#results .section-title .actions button{flex:1 1 43%;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.3}}
+.forecast-route #advanced{margin-top:16px}
+.forecast-route #forecast{scroll-margin-bottom:120px}
+@media(max-width:750px){.forecast-route main{padding-inline:12px}.forecast-route #forecast{padding:14px}.forecast-route #forecast .eyebrow{margin-bottom:5px}.forecast-route #forecast h3{font-size:21px}}

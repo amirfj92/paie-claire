@@ -36,10 +36,12 @@ export function showEntry(){go('saisie');}
 function go(name){if(location.hash==='#'+name)route();else location.hash=name;}
 function route(){
  let page=location.hash.slice(1)||'top';
+ const forecastPage=page==='forecast';
  if(['pro','clock','forecast'].includes(page)){
   document.querySelectorAll('#advanced .switches button')[page==='pro'?7:page==='clock'?8:9].click();
   page='advanced';
  }
+ const menus=$('advanced').querySelector('.switches');menus.hidden=forecastPage; $('advanced').firstElementChild.hidden=forecastPage; document.body.classList.toggle('forecast-route',forecastPage);
  if(page==='rapport'&&!$('results').children.length)page='analyse';
  if(!['top','analyse','saisie','rapport','conversion','advanced','faq'].includes(page))page='top';
  const home=page==='top',entry=['analyse','saisie'].includes(page),report=page==='rapport';

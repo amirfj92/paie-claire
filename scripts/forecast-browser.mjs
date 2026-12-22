@@ -9,7 +9,8 @@ function pdfText(text){const stream='BT /F1 9 Tf 35 790 Td '+text.normalize('NFD
 const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Length '+Buffer.byteLength(stream)+' >>\nstream\n'+stream+'\nendstream'];
 let pdf='%PDF-1.4\n';const offsets=[0];for(let i=0;i<objects.length;i++){offsets.push(Buffer.byteLength(pdf));pdf+=(i+1)+' 0 obj\n'+objects[i]+'\nendobj\n';}const xref=Buffer.byteLength(pdf);pdf+='xref\n0 6\n0000000000 65535 f \n'+offsets.slice(1).map(x=>String(x).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';return Buffer.from(pdf);}
 const pdf=pdfText('PLANNING FICTIF - novembre 2026\n8 heures de nuit, prime unitaire 3,75 EUR');
-const slip=pdfText(`Periode du 01/11/2026 au 30/11/2026
+const slip=pdfText(`Periode de paie : du 01/11/2026 au 30/11/2026
+Duree hebdo.contr. : 35,00
 ELEMENTS DE REVENU BRUT Quantité Valeur unitaire Montant Employeur
 SALAIRE DE BASE 2000,00
 RAP 202610 PRIME HABILLAGE 10,00 2,000 20,00
@@ -20,33 +21,54 @@ TOTAL DES COTISATIONS ET CONTRIBUTIONS OBLIGATOIRES -400,00 900,00
 MONTANT NET SOCIAL 1620,00
 REMBOURSEMENTS ET DEDUCTIONS DIVERSES Base Taux Salarié Employeur
 RAP 202610 PANIER 10,00 5,000 50,00
-MONTANT NET A PAYER AVANT IMPOT SUR LE REVENU 1670,00
+RAP 202610 IND DE TRANSPORT 30,00
+MONTANT NET A PAYER AVANT IMPOT SUR LE REVENU 1700,00
 IMPOT SUR LE REVENU Base Taux Montant Cumul annuel
 IMPOT SUR LE REVENU PRELEVE A LA SOURCE 1700,00 0,000 0,00 0,00
-MONTANT NET A PAYER (en Euros) 1670,00
+MONTANT NET A PAYER (en Euros) 1700,00
 DU MOIS CUMULE DU MOIS CUMULE
 COTISATIONS SALARIALES 400,00 800,00
 COTISATIONS PATRONALES 900,00 1800,00`);
+
+const wrong=pdfText(`Sem Jour Date Horaire Abs Affectation Duree
+49 mar 01-decembre 06:00-14:00
+mer 02-decembre OFF`);
+const prepay=pdfText(`01/11/2026 AU 30/11/2026
+Date Prev HPRE Vac HW
+06/11/2026 05:00 10:00 05:00 10:00 5
+08/11/2026 08:00 12:00 08:00 12:00 4
+09/11/2026 08:00 10:00 08:00 10:00 2
+2 SUSP`);
 for(const width of [320,390,1280]){
  const context=await browser.newContext({viewport:{width,height:844},hasTouch:width<500,isMobile:width<500,locale:'fr-FR'});
  const page=await context.newPage();const errors=[],external=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith(url)&&!r.url().startsWith('blob:'))external.push(r.url())});
- await page.goto(url);await page.getByRole('link',{name:'Prévoir ma paie →'}).click();await page.locator('#forecast').waitFor({state:'visible'});
- await page.locator('#fc-demo').click();assert.match(await page.locator('#fc-result').innerText(),/1[\s\u202f]715,70/);
- assert.match(await page.locator('#fc-result').innerText(),/2027-01/);
- await page.locator('#fc-actual-month').fill('2026-12');await page.locator('#fc-actual').fill('1730');await page.locator('#fc-compare').click();assert.match(await page.locator('#fc-difference').innerText(),/14,30/);
- assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
- await page.locator('#fc-reset').click();assert.equal(await page.locator('#fc-base').inputValue(),'');assert.equal(await page.locator('#fc-rows fieldset').count(),0);
- await page.getByText('Importer une liste CSV',{exact:true}).click();await page.locator('#fc-csv').setInputFiles({name:'fixture.csv',mimeType:'text/csv',buffer:Buffer.from('mois;type;quantite;montant_unitaire;decalage\n2026-11;prime;8;3,75;1')});await page.locator('#fc-csv-apply').click();assert.equal(await page.locator('#fc-rows fieldset').count(),1);
- await page.locator('#fc-month').fill('2026-12');await page.locator('#fc-base').fill('2100');await page.locator('#fc-low').fill('20');await page.locator('#fc-rate').fill('21');await page.locator('#fc-high').fill('22');await page.locator('#fc-tax').fill('45');await page.locator('#fc-confirm').check();await page.locator('#fc-calculate').click();assert.match(await page.locator('#fc-result').innerText(),/1[\s\u202f]637,70/);
- await page.getByText('Lire un planning ou une prépaie PDF texte',{exact:true}).click();await page.locator('#fc-pdf').setInputFiles({name:'planning-fictif.pdf',mimeType:'application/pdf',buffer:Buffer.from(pdf)});await page.waitForFunction(()=>document.querySelector('#fc-text').value.includes('PLANNING FICTIF'));assert.match(await page.locator('#fc-text').inputValue(),/8 heures de nuit/);await page.locator('#fc-pdf-clear').click();assert.equal(await page.locator('#fc-text').inputValue(),'');
- await page.getByRole('button',{name:'Comparaison & bilan',exact:true}).click();await page.locator('#demo-months').click();await page.getByRole('button',{name:'Prévoir ma paie',exact:true}).click();await page.locator('#fc-demo').click();await page.locator('#fc-same').check();await page.locator('#fc-reference').click();assert.equal(await page.locator('#fc-rate').inputValue(),'20.0000');await page.locator('#fc-same').uncheck();assert.equal(await page.locator('#fc-rate').inputValue(),'');
- await page.reload();await page.locator('#forecast').waitFor({state:'visible'});assert.equal(await page.locator('#fc-base').inputValue(),'');assert.equal(await page.locator('#fc-rows fieldset').count(),0);
-
- const chooser=page.waitForEvent('filechooser');await page.locator('#fc-import-slip').click();await (await chooser).setFiles({name:'bulletin-fictif.pdf',mimeType:'application/pdf',buffer:slip});
+ const step=i=>page.locator('#forecast .fc-steps button').nth(i).click();
+ const expectStep=async i=>{for(let j=0;j<3;j++)assert.equal(await page.locator('#fc-step-'+j).isVisible(),i===j);};
+ await page.goto(url);await page.getByRole('link',{name:'Prévoir ma paie →'}).click();await page.locator('#forecast').waitFor({state:'visible'});await expectStep(0);assert.equal(await page.locator('#advanced .switches').isVisible(),false);
+ await page.locator('#fc-demo').click();await expectStep(2);assert.match(await page.locator('#fc-result').innerText(),/1[\s\u202f]715,70/);
+ await page.getByText('Voir le détail du calcul',{exact:true}).click();assert.match(await page.locator('#fc-result').innerText(),/2027-01/);
+ await page.getByText('Comparer au salaire réellement reçu',{exact:true}).click();await page.locator('#fc-actual-month').fill('2026-12');await page.locator('#fc-actual').fill('1730');await page.locator('#fc-compare').click();assert.match(await page.locator('#fc-difference').innerText(),/14,30/);
+ await page.locator('#fc-reset').click();await expectStep(0);assert.equal(await page.locator('#fc-base').inputValue(),'');
+ const chooser=page.waitForEvent('filechooser');await page.locator('#fc-import-slip').click();await (await chooser).setFiles({name:'bulletin-fictif-novembre.pdf',mimeType:'application/pdf',buffer:slip});
  await page.locator('#analyze').waitFor({state:'visible'});assert.equal(await page.locator('#gross').inputValue(),'2020');assert.equal(await page.locator('#employee').inputValue(),'400');assert.equal(await page.locator('#tax').inputValue(),'0');
  await page.locator('#analyze').click();await page.locator('#forecast').waitFor({state:'visible'});assert.equal(await page.locator('#fc-base').inputValue(),'2000');assert.equal(await page.locator('#fc-tax').inputValue(),'0');assert.match(await page.locator('#fc-rate').inputValue(),/19.8020/);assert.equal(await page.locator('#fc-reference-month').inputValue(),'2026-11');
- await page.locator('#fc-month').fill('2026-12');await page.locator('#fc-all-suggested').click();await page.locator('#fc-apply-suggested').click();assert.equal(await page.locator('#fc-rows fieldset').count(),2);await page.locator('#fc-quick').click();assert.match(await page.locator('#fc-result').innerText(),/1[\s\u202f]670,00/);await page.locator('#fc-apply-suggested').click();assert.equal(await page.locator('#fc-rows fieldset').count(),2);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
- assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log('PASS',width,'navigation, forecast, comparison, CSV, PDF, history, prefill from confirmed slip, reset/reload, no external requests');await context.close();
+ await page.locator('#fc-month').fill('2026-12');await step(1);await expectStep(1);assert.match(await page.locator('#fs-expected').innerText(),/2026-11/);
+ await page.locator('#fc-pdf').setInputFiles({name:'planning-fictif-decembre-2026.pdf',mimeType:'application/pdf',buffer:wrong});
+ await page.waitForFunction(()=>document.querySelector('#fs-status').textContent.includes('2027-01'));assert.equal(await page.locator('#fs-apply').isDisabled(),true);
+ await page.locator('#fc-pdf').setInputFiles({name:'prepaie-fictive-2026-11.pdf',mimeType:'application/pdf',buffer:prepay});
+ await page.waitForFunction(()=>document.querySelector('#fs-detected').textContent.includes('Prépaie'));
+ assert.match(await page.locator('#fs-detected').innerText(),/2026-11/);
+ if(!(await page.locator('#fs-profile').isVisible()))await page.getByText('Vérifier les taux et indemnités',{exact:true}).click();
+ await page.locator('#fs-profile').selectOption('airport');
+ // Le transport, les paniers et l'habillage sont repris du bulletin fictif : aucune recopie.
+ assert.equal(await page.locator('#fs-dress').inputValue(),'2');assert.equal(await page.locator('#fs-meal').inputValue(),'5');assert.equal(await page.locator('#fs-transport').inputValue(),'30');
+ await page.locator('#fs-apply').click();assert.equal(await page.locator('#fc-rows fieldset').count(),6);
+ await page.locator('#fs-apply').click();assert.equal(await page.locator('#fc-rows fieldset').count(),6);
+ await step(2);await expectStep(2);await page.locator('#fc-confirm').check();await page.locator('#fc-calculate').click();assert.match(await page.locator('#fc-result').innerText(),/NET ESTIMÉ/);
+ await page.getByText('Voir le détail du calcul',{exact:true}).click();assert.match(await page.locator('#fc-result').innerText(),/Variables comptées \(6\)/);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+ await page.reload();await page.locator('#forecast').waitFor({state:'visible'});assert.equal(await page.locator('#fc-base').inputValue(),'');assert.equal(await page.locator('#fc-rows fieldset').count(),0);
+ assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log('PASS',width,'wizard, previous PDF, mismatched month warning, GTP PDF, variables, result and reset; no external requests');await context.close();
 }
 await browser.close();
