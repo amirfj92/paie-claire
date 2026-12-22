@@ -1,0 +1,4247 @@
+{
+  "schemaVersion": 1,
+  "publishedAt": "2026-11-25",
+  "source": "https://portail.net-entreprises.fr/nmcl/telechargeFichierCsv/NEODESP26-IDCC-P26V01.csv",
+  "sourceSha256": "bb760dde8047be3fea31a5cf76f4d733b90c4aa02575606ed7ccd909fdbaf081",
+  "kaliReferenceDate": "2023-03-06",
+  "kaliSource": "https://echanges.dila.gouv.fr/OPENDATA/KALI/Dila_Kali_Liste_correspondances_conventions-idcc-20230306.xlsx",
+  "kaliSourceSha256": "39a5edc036b55ba4f2e2a22f6b12941ebdb44fb1cc91093a2516a3999154e27a",
+  "entries": {
+    "0016": {
+      "title": "Convention collective nationale des transports routiers et activités auxiliaires du transport",
+      "validFrom": "1950-12-21",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635624"
+    },
+    "0018": {
+      "title": "Convention collective nationale de l'industrie textile",
+      "validFrom": "1951-02-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635689"
+    },
+    "0029": {
+      "title": "Convention collective nationale des établissements privés d'hospitalisation, de soins, de cure et de garde à but non lucratif (FEHAP, convention de 1951)",
+      "validFrom": "1951-10-31",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635234"
+    },
+    "0043": {
+      "title": "Convention collective nationale de l'Import-export et du Commerce international",
+      "validFrom": "1953-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635612"
+    },
+    "0044": {
+      "title": "Convention collective nationale des industries chimiques et connexes",
+      "validFrom": "1952-12-30",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635613"
+    },
+    "0045": {
+      "title": "Convention collective nationale du caoutchouc",
+      "validFrom": "1953-03-06",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635597"
+    },
+    "0054": {
+      "title": "Convention collective régionale des ouvriers, employés, techniciens et agents de maîtrise des industries métallurgiques, mécaniques et connexes de la région parisienne",
+      "validFrom": "1954-07-16",
+      "validUntil": "2023-12-31",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635149"
+    },
+    "0086": {
+      "title": "Convention collective nationale des entreprises de publicité et assimilées",
+      "validFrom": "1955-04-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635630"
+    },
+    "0087": {
+      "title": "Convention collective nationale des ouvriers des industries de carrières et de matériaux",
+      "validFrom": "1955-05-01",
+      "validUntil": "2025-02-17",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635206"
+    },
+    "0112": {
+      "title": "Convention collective nationale de l'industrie laitière",
+      "validFrom": "1977-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635449"
+    },
+    "0135": {
+      "title": "Convention collective nationale des employés techniciens et agents de maîtrise des industries de carrières et de matériaux",
+      "validFrom": "1955-07-01",
+      "validUntil": "2025-02-17",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635649"
+    },
+    "0158": {
+      "title": "Convention collective nationale du travail mécanique du bois, des scieries, du négoce et de l'importation des bois",
+      "validFrom": "1955-11-28",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635966"
+    },
+    "0172": {
+      "title": "Convention collective interrégionale de l'industrie du bois de pin maritime en forêt de Gascogne (Charente, Aquitaine) (annexée à la convention collective nationale du travail mécanique du bois, des scieries, du négoce et de l'importation des bois 0158)",
+      "validFrom": "1956-03-29",
+      "validUntil": "2024-01-31",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000030264028"
+    },
+    "0176": {
+      "title": "Convention collective nationale de l'industrie pharmaceutique",
+      "validFrom": "1956-04-08",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635184"
+    },
+    "0184": {
+      "title": "Convention collective nationale de l'imprimerie de labeur et des industries graphiques",
+      "validFrom": "1956-06-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635955"
+    },
+    "0200": {
+      "title": "Convention collective nationale des exploitations frigorifiques",
+      "validFrom": "1956-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635258"
+    },
+    "0207": {
+      "title": "Convention collective nationale de l'industrie des cuirs et peaux (annexée à la convention collective nationale de travail des industries de la maroquinerie, articles de voyage, chasse sellerie, gainerie, bracelets en cuir 2528)",
+      "validFrom": "1956-10-06",
+      "validUntil": "2024-01-31",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635186"
+    },
+    "0211": {
+      "title": "Convention collective nationale des cadres des industries de carrières et matériaux (UNICEM)",
+      "validFrom": "1956-12-06",
+      "validUntil": "2025-02-17",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635430"
+    },
+    "0214": {
+      "title": "Convention collective régionale des ouvriers des entreprises de presse de la région parisienne",
+      "validFrom": "1956-12-31",
+      "validUntil": null
+    },
+    "0218": {
+      "title": "Convention collective nationale des organismes de sécurité sociale",
+      "validFrom": "1957-04-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000038292684"
+    },
+    "0240": {
+      "title": "Convention collective nationale du personnel des greffes des tribunaux de commerce",
+      "validFrom": "1957-11-14",
+      "validUntil": "2023-10-12"
+    },
+    "0247": {
+      "title": "Convention collective nationale des industries de l'habillement",
+      "validFrom": "1958-02-17",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635647"
+    },
+    "0275": {
+      "title": "Convention collective nationale du personnel au sol des entreprises de transport aérien",
+      "validFrom": "1959-06-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635872"
+    },
+    "0292": {
+      "title": "Convention collective nationale de la plasturgie (transformation des matières plastiques)",
+      "validFrom": "1960-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635856"
+    },
+    "0303": {
+      "title": "Convention collective nationale de la couture parisienne et des autres métiers de la mode",
+      "validFrom": "1961-07-10",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635552"
+    },
+    "0306": {
+      "title": "Convention collective régionale des cadres techniques de la presse quotidienne parisienne",
+      "validFrom": "1961-11-27",
+      "validUntil": null
+    },
+    "0379": {
+      "title": "Convention collective du travail des commerces de la Martinique",
+      "validFrom": "1964-04-03",
+      "validUntil": null
+    },
+    "0394": {
+      "title": "Convention collective des employés de la presse quotidienne Parisienne",
+      "validFrom": "1965-02-17",
+      "validUntil": null
+    },
+    "0405": {
+      "title": "Convention collective nationale des établissements médico-sociaux de l'union intersyndicale des secteurs sanitaires et sociaux (UNISSS, FFESCPE, convention de 1965, enfants, adolescents)",
+      "validFrom": "1965-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000026950865"
+    },
+    "0412": {
+      "title": "Convention collective nationale de travail des guides accompagnateurs et accompagnateurs au service des agences de voyages et de tourisme (annexée à la convention collective nationale du personnel des agences de voyages et de tourisme 1710)",
+      "validFrom": "1966-01-01",
+      "validUntil": "2022-05-12",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635847"
+    },
+    "0413": {
+      "title": "Convention collective nationale de travail des établissements et services pour personnes inadaptées et handicapées (convention de 1966, SNAPEI)",
+      "validFrom": "1966-03-15",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635407"
+    },
+    "0418": {
+      "title": "Convention collective nationale de la chemiserie sur mesure (annexée à la convention collective nationale de la couture parisienne 0303)",
+      "validFrom": "1966-06-15",
+      "validUntil": "2023-11-27"
+    },
+    "0438": {
+      "title": "Convention collective nationale de travail des échelons intermédiaires des services extérieurs de production des sociétés d'assurances",
+      "validFrom": "1968-01-01",
+      "validUntil": "2023-12-20"
+    },
+    "0440": {
+      "title": "Convention collective départementale des sucreries et sucreries-distilleries de la Réunion",
+      "validFrom": "1982-12-23",
+      "validUntil": null
+    },
+    "0454": {
+      "title": "Convention collective nationale des remontées mécaniques et domaines skiables",
+      "validFrom": "1968-05-15",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635642"
+    },
+    "0468": {
+      "title": "Convention collective nationale du commerce succursaliste de la chaussure",
+      "validFrom": "1968-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635394"
+    },
+    "0478": {
+      "title": "Convention collective nationale des sociétés financières",
+      "validFrom": "1968-11-23",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635810"
+    },
+    "0489": {
+      "title": "Convention collective du personnel des industries du cartonnage",
+      "validFrom": "1969-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635973"
+    },
+    "0493": {
+      "title": "Convention collective nationale des vins, cidres, jus de fruits, sirops, spiritueux et liqueurs de France",
+      "validFrom": "1969-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635438"
+    },
+    "0500": {
+      "title": "Convention collective nationale des commerces de gros de l'habillement, de la mercerie, de la chaussure et du jouet",
+      "validFrom": "1969-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635640"
+    },
+    "0509": {
+      "title": "Convention collective des cadres administratifs de la presse quotidienne Parisienne",
+      "validFrom": "1969-05-01",
+      "validUntil": null
+    },
+    "0538": {
+      "title": "Convention collective nationale du personnel des entreprises de manutention ferroviaire et travaux connexes",
+      "validFrom": "1970-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635702"
+    },
+    "0567": {
+      "title": "Convention collective nationale de la bijouterie, joaillerie, orfèvrerie et des activités qui s'y rattachent",
+      "validFrom": "1970-06-05",
+      "validUntil": "2024-01-01",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635412"
+    },
+    "0573": {
+      "title": "Convention collective nationale des commerces de gros",
+      "validFrom": "1970-06-23",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635373"
+    },
+    "0598": {
+      "title": "Convention collective nationale de travail des ouvriers de la presse quotidienne régionale",
+      "validFrom": "1971-01-01",
+      "validUntil": "2022-01-01",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000019459287"
+    },
+    "0614": {
+      "title": "Convention collective nationale des industries de la sérigraphie et des procédés d'impression numérique connexes (annexée à la convention collective nationale de l'imprimerie de labeur et des industries graphiques 0184)",
+      "validFrom": "1970-12-01",
+      "validUntil": "2024-01-30",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635648"
+    },
+    "0625": {
+      "title": "Convention collective nationale des cadres et agents de maîtrise des services généraux et administratifs des théâtres cinématographiques",
+      "validFrom": "1971-07-01",
+      "validUntil": "2022-05-10"
+    },
+    "0627": {
+      "title": "Convention collective départementale des employés, techniciens et agents de maîtrise du bâtiment et des travaux publics de La Réunion",
+      "validFrom": "1972-12-05",
+      "validUntil": null
+    },
+    "0637": {
+      "title": "Convention collective des industries et du commerce de la récupération",
+      "validFrom": "1971-12-06",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635466"
+    },
+    "0650": {
+      "title": "Convention collective nationale des ingénieurs et cadres de la métallurgie",
+      "validFrom": "1972-03-13",
+      "validUntil": "2023-12-31",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635842"
+    },
+    "0653": {
+      "title": "Convention collective nationale des salariés commerciaux des sociétés d'assurances",
+      "validFrom": "1972-04-01",
+      "validUntil": null
+    },
+    "0669": {
+      "title": "Convention collective nationale des industries de fabrication mécanique du verre",
+      "validFrom": "1972-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635650"
+    },
+    "0673": {
+      "title": "Convention collective nationale de la fourrure (annexée à la convention collective nationale de la couture parisienne 0303)",
+      "validFrom": "1972-06-29",
+      "validUntil": "2023-08-07",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635193"
+    },
+    "0675": {
+      "title": "Convention collective nationale des maisons à succursales de vente au détail d'habillement",
+      "validFrom": "1972-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635617"
+    },
+    "0693": {
+      "title": "Convention collective nationale de travail des employés de la presse quotidienne départementale",
+      "validFrom": "1972-11-01",
+      "validUntil": "2022-01-01",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635680"
+    },
+    "0698": {
+      "title": "Convention collective nationale de travail des employés de la presse quotidienne régionale",
+      "validFrom": "1973-01-01",
+      "validUntil": "2022-01-01",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635465"
+    },
+    "0700": {
+      "title": "Convention collective nationale des ingénieurs et cadres de la production des papiers, cartons et celluloses",
+      "validFrom": "1972-12-30",
+      "validUntil": "2022-07-23",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635440"
+    },
+    "0706": {
+      "title": "Convention collective nationale du personnel de la reprographie (annexée à la convention collective nationale des commerces de détail de papeterie, fournitures de bureau, de bureautique et informatique et de librairie 1539)",
+      "validFrom": "1973-01-01",
+      "validUntil": "2024-04-19",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635891"
+    },
+    "0707": {
+      "title": "Convention collective nationale des ingénieurs et cadres de la transformation des papiers cartons et de la pellicule cellulosique",
+      "validFrom": "1972-12-21",
+      "validUntil": "2022-07-23",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635669"
+    },
+    "0714": {
+      "title": "Convention collective départementale des industries du travail des métaux de la Moselle (métallurgie)",
+      "validFrom": "1973-02-01",
+      "validUntil": "2023-12-31"
+    },
+    "0715": {
+      "title": "Convention collective nationale des instruments à écrire et des industries connexes (annexée à la convention collective du personnel des industries du cartonnage 0489)",
+      "validFrom": "1973-03-01",
+      "validUntil": "2024-01-31",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635873"
+    },
+    "0716": {
+      "title": "Convention collective nationale des employés et ouvriers de la distribution cinématographique",
+      "validFrom": "1973-03-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635264"
+    },
+    "0731": {
+      "title": "Convention collective nationale des commerces de quincaillerie, fournitures industrielles, fers, métaux et équipement de la maison, cadres",
+      "validFrom": "1971-07-01",
+      "validUntil": "2023-08-01",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635592"
+    },
+    "0733": {
+      "title": "Convention collective nationale des détaillants en chaussure",
+      "validFrom": "1973-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635629"
+    },
+    "0749": {
+      "title": "Convention collective départementale des ouvriers du bâtiment et des travaux publics de la Martinique",
+      "validFrom": "1973-12-28",
+      "validUntil": null
+    },
+    "0759": {
+      "title": "Convention collective nationale des pompes funèbres",
+      "validFrom": "1974-03-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635490"
+    },
+    "0771": {
+      "title": "Convention collective départementale des ingénieurs assimilés et cadres du bâtiment et des travaux publics de La Réunion",
+      "validFrom": "1974-05-09",
+      "validUntil": null
+    },
+    "0780": {
+      "title": "Convention collective régionale des tailleurs sur mesure de la région parisienne (annexée à la convention collective nationale de la couture parisienne 0303)",
+      "validFrom": "1974-09-30",
+      "validUntil": "2023-11-27"
+    },
+    "0781": {
+      "title": "Convention collective nationale des cadres administratifs de la presse quotidienne départementale",
+      "validFrom": "1974-01-01",
+      "validUntil": "2022-01-01",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635951"
+    },
+    "0783": {
+      "title": "Convention collective des centres d'hébergement et de réadaptation sociale et dans les services d'accueil, d'orientation et d'insertion pour adultes",
+      "validFrom": "1974-10-15",
+      "validUntil": "2026-07-11"
+    },
+    "0787": {
+      "title": "Convention collective nationale des cabinets d'experts-comptables et de commissaires aux comptes",
+      "validFrom": "1975-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635826"
+    },
+    "0804": {
+      "title": "Accord national interprofessionnel des voyageurs, représentants, placiers (VRP)",
+      "validFrom": "1975-11-01",
+      "validUntil": null
+    },
+    "0822": {
+      "title": "Convention collective départementale applicable aux mensuels de la métallurgie de la Savoie",
+      "validFrom": "1975-12-29",
+      "validUntil": "2023-12-31"
+    },
+    "0827": {
+      "title": "Convention collective départementale des industries métallurgiques, mécaniques et connexes des Ardennes",
+      "validFrom": "1976-01-08",
+      "validUntil": "2023-12-31"
+    },
+    "0828": {
+      "title": "Convention collective départementale des industries métallurgiques, mécaniques, connexes et similaires de la Manche",
+      "validFrom": "1976-01-09",
+      "validUntil": "2023-12-31"
+    },
+    "0829": {
+      "title": "Convention collective départementale des industries métallurgiques et des industries connexes du Vaucluse",
+      "validFrom": "1976-01-20",
+      "validUntil": "2023-12-31"
+    },
+    "0836": {
+      "title": "Convention collective départementale des industries métallurgiques, mécaniques, électriques, connexes et similaires de la Haute-Savoie",
+      "validFrom": "1976-02-16",
+      "validUntil": "2023-12-31"
+    },
+    "0843": {
+      "title": "Convention collective nationale de la boulangerie-pâtisserie entreprises artisanales",
+      "validFrom": "1976-04-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635886"
+    },
+    "0860": {
+      "title": "Convention collective départementale de la métallurgie et des industries connexes du Finistère",
+      "validFrom": "1976-04-09",
+      "validUntil": "2023-12-31"
+    },
+    "0863": {
+      "title": "Convention collective régionale des industries métallurgiques et connexes d'Ille-et-Vilaine et du Morbihan",
+      "validFrom": "1976-04-12",
+      "validUntil": "2023-12-31"
+    },
+    "0878": {
+      "title": "Convention collective départementale des mensuels des industries métallurgiques du Rhône",
+      "validFrom": "1976-05-21",
+      "validUntil": "2023-12-31"
+    },
+    "0887": {
+      "title": "Convention collective départementale des industries métallurgiques, mécaniques, électriques et connexes de l'Eure",
+      "validFrom": "1976-07-01",
+      "validUntil": "2023-12-31"
+    },
+    "0892": {
+      "title": "Convention collective nationale des cadres et agents de maîtrise de la distribution de films de l'industrie cinématographique",
+      "validFrom": "1976-06-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635265"
+    },
+    "0897": {
+      "title": "Convention collective nationale des services de santé au travail interentreprises",
+      "validFrom": "1976-11-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635223"
+    },
+    "0898": {
+      "title": "Convention collective départementale des industries métallurgiques, mécaniques, électriques, connexes et similaires de l'Allier",
+      "validFrom": "1976-07-21",
+      "validUntil": "2023-12-31"
+    },
+    "0899": {
+      "title": "Convention collective départementale des industries métallurgiques, mécaniques et connexes de la Marne",
+      "validFrom": "1976-07-26",
+      "validUntil": "2023-12-31"
+    },
+    "0901": {
+      "title": "Convention collective départementale des ouvriers de la boulangerie de la Martinique",
+      "validFrom": "1976-09-06",
+      "validUntil": null
+    },
+    "0911": {
+      "title": "Convention collective départementale des industries métallurgiques, mécaniques, électriques, connexes et similaires de Seine-et-Marne",
+      "validFrom": "1976-11-30",
+      "validUntil": "2023-12-31"
+    },
+    "0914": {
+      "title": "Convention collective départementale des mensuels des industries métallurgiques de l'Ain",
+      "validFrom": "1976-12-01",
+      "validUntil": "2023-12-31"
+    },
+    "0915": {
+      "title": "Convention collective nationale de la branche des sociétés d'expertises et d'évaluations",
+      "validFrom": "1977-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635660"
+    },
+    "0919": {
+      "title": "Convention collective du personnel des garages de la Martinique",
+      "validFrom": "1976-12-17",
+      "validUntil": null
+    },
+    "0920": {
+      "title": "Convention collective départementale des industries métallurgiques électriques et connexes de la Vienne",
+      "validFrom": "1976-12-21",
+      "validUntil": "2023-12-31"
+    },
+    "0923": {
+      "title": "Convention collective départementale de la métallurgie de la Charente-Maritime",
+      "validFrom": "1976-12-27",
+      "validUntil": "2023-12-31"
+    },
+    "0930": {
+      "title": "Convention collective départementale de la métallurgie et des industries connexes de la Sarthe",
+      "validFrom": "1977-03-08",
+      "validUntil": "2023-12-31"
+    },
+    "0934": {
+      "title": "Convention collective départementale des industries métallurgiques mécaniques connexes et similaires de l'Indre",
+      "validFrom": "1977-04-04",
+      "validUntil": "2023-12-31"
+    },
+    "0937": {
+      "title": "Convention collective régionale des industries métallurgiques mécaniques et connexes de la Haute-Vienne et de la Creuse",
+      "validFrom": "1977-06-01",
+      "validUntil": "2023-12-31"
+    },
+    "0943": {
+      "title": "Convention collective départementale des industries métallurgiques mécaniques et connexes du Calvados",
+      "validFrom": "1977-06-30",
+      "validUntil": "2023-12-31"
+    },
+    "0948": {
+      "title": "Convention collective départementale des industries métallurgiques, mécaniques et connexes de l'Orne",
+      "validFrom": "1977-10-06",
+      "validUntil": "2023-12-31"
+    },
+    "0953": {
+      "title": "Convention collective nationale de la charcuterie de détail",
+      "validFrom": "1978-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635375"
+    },
+    "0959": {
+      "title": "Convention collective nationale des laboratoires de biologie médicale extra-hospitaliers",
+      "validFrom": "1978-02-15",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635844"
+    },
+    "0965": {
+      "title": "Convention collective départementale des industries métallurgiques et connexes du département du Var",
+      "validFrom": "1978-03-17",
+      "validUntil": "2023-12-31"
+    },
+    "0979": {
+      "title": "Convention collective locale des industries métallurgiques de l'arrondissement du Havre (Seine-Maritime)",
+      "validFrom": "1978-06-26",
+      "validUntil": "2023-12-31"
+    },
+    "0984": {
+      "title": "Convention collective départementale des industries métallurgiques, mécaniques et connexes d'Eure-et-Loir",
+      "validFrom": "1978-07-27",
+      "validUntil": "2023-12-31"
+    },
+    "0992": {
+      "title": "Convention collective nationale de la boucherie, boucherie-charcuterie et boucherie hippophagique, triperie, commerce de volailles et gibiers",
+      "validFrom": "1978-12-12",
+      "validUntil": "2025-10-31",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635593"
+    },
+    "0993": {
+      "title": "Convention collective nationale des prothésistes dentaires et des personnels des laboratoires de prothèse dentaire",
+      "validFrom": "1979-02-28",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635414"
+    },
+    "0998": {
+      "title": "Convention collective nationale des ouvriers, employés, techniciens et agents de maîtrise de l'exploitation d'équipements thermiques et de génie climatique",
+      "validFrom": "1979-03-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635452"
+    },
+    "1000": {
+      "title": "Convention collective nationale du personnel des cabinets d'avocats",
+      "validFrom": "1979-03-01",
+      "validUntil": "2025-09-30",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635185"
+    },
+    "1001": {
+      "title": "Convention collective nationale des médecins spécialistes qualifiés au regard du conseil de l'ordre travaillant dans des établissements et services pour personnes inadaptées et handicapées (annexée à la convention collective nationale de travail des établissements et services pour personnes inadaptées et handicapées 0413)",
+      "validFrom": "1979-03-01",
+      "validUntil": "2023-11-27",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635179"
+    },
+    "1007": {
+      "title": "Convention collective locale d'arrondissement des industries métallurgiques, mécaniques, connexes et similaires de la région de Thiers (Puy-de-Dôme)",
+      "validFrom": "1979-04-11",
+      "validUntil": "2023-12-31"
+    },
+    "1016": {
+      "title": "Convention collective nationale des cadres et agents de maîtrise de l'édition de musique (annexée à la convention collective nationale de l'édition 2121)",
+      "validFrom": "1979-06-14",
+      "validUntil": "2024-04-19",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635947"
+    },
+    "1018": {
+      "title": "Convention collective nationale des cadres techniques de la presse quotidienne départementale française",
+      "validFrom": "1979-06-25",
+      "validUntil": "2022-01-01",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635952"
+    },
+    "1031": {
+      "title": "Convention collective nationale de la fédération nationale des associations familiales rurales (FNAFR)",
+      "validFrom": "1979-09-21",
+      "validUntil": null
+    },
+    "1043": {
+      "title": "Convention collective nationale des gardiens, concierges et employés d'immeubles",
+      "validFrom": "1979-12-11",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635953"
+    },
+    "1044": {
+      "title": "Convention collective nationale de l'horlogerie (annexée à la convention collective nationale de la bijouterie, joaillerie, orfèvrerie et des activités qui s'y rattachent 0567)",
+      "validFrom": "1979-12-17",
+      "validUntil": "2023-11-27",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635887"
+    },
+    "1049": {
+      "title": "Convention collective départementale du bâtiment, des travaux publics et de toutes professions concourant à l'acte de bâtir ou d'aménager de Saint Pierre-et-Miquelon",
+      "validFrom": "1980-01-01",
+      "validUntil": null
+    },
+    "1050": {
+      "title": "Convention collective départementale du commerce et des services commerciaux de Saint-Pierre-et-Miquelon",
+      "validFrom": "1980-01-01",
+      "validUntil": null
+    },
+    "1057": {
+      "title": "Convention collective des consignataires de navire et manutentionnaires de la Martinique",
+      "validFrom": "1980-01-25",
+      "validUntil": null
+    },
+    "1059": {
+      "title": "Convention collective régionale des industries métallurgiques, électriques, électroniques et connexes de Midi-Pyrénées (Ariège, Aveyron, Gers, Haute-Garonne, Tarn, Tarn-et-Garonne, Lot, Aude convention du 1er avril 1980 )",
+      "validFrom": "1980-04-01",
+      "validUntil": "2023-12-31"
+    },
+    "1060": {
+      "title": "Convention collective départementale de la métallurgie de la Martinique",
+      "validFrom": "1980-06-07",
+      "validUntil": null
+    },
+    "1069": {
+      "title": "Convention collective départementale de la répartition et des dépôts pharmaceutiques de la Martinique",
+      "validFrom": "1980-08-14",
+      "validUntil": null
+    },
+    "1072": {
+      "title": "Convention collective du travail réglementant le travail de manutention dans le port de Saint-Pierre",
+      "validFrom": "1980-06-20",
+      "validUntil": null
+    },
+    "1077": {
+      "title": "Convention collective nationale entreprises du négoce et de l'industrie des produits du sol, engrais et produits connexes",
+      "validFrom": "1980-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635910"
+    },
+    "1083": {
+      "title": "Convention collective nationale de travail des ouvriers de la presse quotidienne départementale",
+      "validFrom": "1980-10-31",
+      "validUntil": "2022-01-01",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635245"
+    },
+    "1090": {
+      "title": "Convention collective nationale des services de l'automobile (commerce et réparation de l'automobile, du cycle et du motocycle, activités connexes, contrôle technique automobile, formation des conducteurs auto-écoles CNPA )",
+      "validFrom": "1981-04-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635191"
+    },
+    "1113": {
+      "title": "Convention collective locale des industries de la pipe et du fume-cigarette de la région de Saint Claude (Jura)",
+      "validFrom": "1990-01-01",
+      "validUntil": null
+    },
+    "1140": {
+      "title": "Convention collective départementale des hôtels cafés restaurants de Saint-Pierre-et-Miquelon(HCR)",
+      "validFrom": "1981-07-10",
+      "validUntil": null
+    },
+    "1147": {
+      "title": "Convention collective du personnel des cabinets médicaux",
+      "validFrom": "1982-01-15",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635409"
+    },
+    "1159": {
+      "title": "Convention collective départementale de la métallurgie de la Nièvre",
+      "validFrom": "1981-12-10",
+      "validUntil": "2023-12-31"
+    },
+    "1164": {
+      "title": "Convention collective locale des industries métallurgiques et annexes de la région de Vimeu (Somme)",
+      "validFrom": "1981-02-01",
+      "validUntil": "2023-12-31"
+    },
+    "1170": {
+      "title": "Convention collective nationale de l'industrie des tuiles et briques (CCNTB)",
+      "validFrom": "1982-03-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635251"
+    },
+    "1182": {
+      "title": "Convention collective nationale des personnels des ports de plaisance",
+      "validFrom": "1982-04-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635906"
+    },
+    "1194": {
+      "title": "Convention collective nationale des employés de l'édition de musique (annexée à la convention collective nationale de l'édition 2121)",
+      "validFrom": "1982-06-01",
+      "validUntil": "2024-04-19",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635254"
+    },
+    "1203": {
+      "title": "Convention collective départementale du commerce et des services de la Guadeloupe",
+      "validFrom": "1982-06-25",
+      "validUntil": null
+    },
+    "1225": {
+      "title": "Convention collective départementale du commerce de la Réunion",
+      "validFrom": "1982-12-23",
+      "validUntil": null
+    },
+    "1232": {
+      "title": "Convention collective départementale des hôtels de la Guadeloupe",
+      "validFrom": "1983-04-27",
+      "validUntil": null
+    },
+    "1237": {
+      "title": "Convention collective nationale des centres de gestion agréés",
+      "validFrom": "1983-01-17",
+      "validUntil": "2024-01-31",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635909"
+    },
+    "1247": {
+      "title": "Convention collective auto moto de La Réunion",
+      "validFrom": "1983-03-17",
+      "validUntil": null
+    },
+    "1256": {
+      "title": "Convention collective nationale des cadres, ingénieurs et assimilés des entreprises de gestion d'équipements thermiques et de climatisation",
+      "validFrom": "1983-05-12",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635671"
+    },
+    "1257": {
+      "title": "Convention collective départementale des employés, agents de maîtrise et cadres de la pharmacie d'officine de la Réunion",
+      "validFrom": "1983-05-07",
+      "validUntil": null
+    },
+    "1261": {
+      "title": "Convention collective nationale des acteurs du lien social et familial : centres sociaux et socioculturels, associations d'accueil de jeunes enfants, associations de développement social local (SNAECSO)",
+      "validFrom": "1983-06-04",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635384"
+    },
+    "1266": {
+      "title": "Convention collective nationale du personnel des entreprises de restauration de collectivités",
+      "validFrom": "1984-02-02",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635418"
+    },
+    "1267": {
+      "title": "Convention collective nationale de la pâtisserie",
+      "validFrom": "1983-06-30",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635611"
+    },
+    "1274": {
+      "title": "Convention collective départementale des industries métallurgiques de la Corrèze",
+      "validFrom": "1984-05-17",
+      "validUntil": "2023-12-31"
+    },
+    "1278": {
+      "title": "Convention collective nationale des personnels PACT et ARIM",
+      "validFrom": "1983-12-03",
+      "validUntil": "2024-08-23",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635652"
+    },
+    "1281": {
+      "title": "Convention collective nationale des employés de la presse hebdomadaire régionale",
+      "validFrom": "1984-01-01",
+      "validUntil": "2022-01-01",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635615"
+    },
+    "1285": {
+      "title": "Convention collective nationale pour les entreprises artistiques et culturelles (SYNDEAC)",
+      "validFrom": "1984-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635964"
+    },
+    "1286": {
+      "title": "Convention collective nationale des détaillants, détaillants-fabricants et artisans de la confiserie, chocolaterie, biscuiterie",
+      "validFrom": "1984-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635899"
+    },
+    "1307": {
+      "title": "Convention collective nationale de l'exploitation cinématographique",
+      "validFrom": "1984-07-26",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635203"
+    },
+    "1311": {
+      "title": "Convention collective nationale de la restauration ferroviaire",
+      "validFrom": "1984-10-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635694"
+    },
+    "1315": {
+      "title": "Convention collective régionale des industries métallurgiques, mécaniques et connexes de la Haute-Marne et de la Meuse",
+      "validFrom": "1984-10-30",
+      "validUntil": "2023-12-31"
+    },
+    "1316": {
+      "title": "Convention collective nationale des organismes de tourisme social et familial",
+      "validFrom": "1985-02-19",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635867"
+    },
+    "1341": {
+      "title": "Convention collective départementale des industries agroalimentaires de la Réunion",
+      "validFrom": "1985-01-01",
+      "validUntil": null
+    },
+    "1351": {
+      "title": "Convention collective nationale des entreprises de prévention et de sécurité",
+      "validFrom": "1985-08-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635405"
+    },
+    "1353": {
+      "title": "Convention collective départementale des industries métallurgiques et connexes de la Dordogne",
+      "validFrom": "1985-03-01",
+      "validUntil": "2023-12-31"
+    },
+    "1365": {
+      "title": "Convention collective départementale de travail des industries de transformation des métaux de Meurthe-et-Moselle (métallurgie)",
+      "validFrom": "1976-02-04",
+      "validUntil": "2023-12-31"
+    },
+    "1369": {
+      "title": "Convention collective départementale des industries métallurgiques, électriques, électroniques et connexes de Loire-Atlantique",
+      "validFrom": "1985-05-01",
+      "validUntil": "2023-12-31"
+    },
+    "1383": {
+      "title": "Convention collective nationale des commerces de quincaillerie, fournitures industrielles, fers, métaux et équipement de la maison, employés et personnels de maîtrise",
+      "validFrom": "1985-10-01",
+      "validUntil": "2023-08-01",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635591"
+    },
+    "1387": {
+      "title": "Convention collective locale des mensuels des industries métallurgiques des Flandres",
+      "validFrom": "1985-08-06",
+      "validUntil": "2023-12-31"
+    },
+    "1388": {
+      "title": "Convention collective nationale de l'industrie du pétrole",
+      "validFrom": "1985-09-03",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635267"
+    },
+    "1391": {
+      "title": "Convention collective régionale concernant le personnel de l'industrie, de la manutention et du nettoyage sur les aéroports ouverts à la circulation publique de la région parisienne (annexée à la convention collective nationale du personnel au sol des entreprises de transport aérien 0275)",
+      "validFrom": "1973-10-01",
+      "validUntil": "2024-01-30",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635473"
+    },
+    "1396": {
+      "title": "Convention collective nationale pour les industries de produits alimentaires élaborés",
+      "validFrom": "1952-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635840"
+    },
+    "1404": {
+      "title": "Convention collective nationale métropolitaine des entreprises de la maintenance, distribution et location de matériels agricoles, de travaux publics, de bâtiment, de manutention, de motoculture de plaisance et activités connexes, dite SDLM",
+      "validFrom": "1969-10-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635653"
+    },
+    "1405": {
+      "title": "Convention collective nationale des entreprises d'expédition et d'exportation de fruits et légumes",
+      "validFrom": "1986-05-09",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635142"
+    },
+    "1408": {
+      "title": "Convention collective nationale des entreprises du négoce et de distribution de combustibles solides, liquides, gazeux et produits pétroliers",
+      "validFrom": "1985-12-20",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635427"
+    },
+    "1411": {
+      "title": "Convention collective nationale de la fabrication de l'ameublement",
+      "validFrom": "1986-03-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635616"
+    },
+    "1412": {
+      "title": "Convention collective nationale des entreprises d'installation sans fabrication, y compris entretien, réparation, dépannage de matériel aéraulique, thermique, frigorifique et connexes",
+      "validFrom": "1986-03-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635396"
+    },
+    "1413": {
+      "title": "Accord national professionnel relatif aux salariés permanents des entreprises de travail temporaire",
+      "validFrom": "1986-07-01",
+      "validUntil": null
+    },
+    "1424": {
+      "title": "Convention collective nationale des réseaux de transports publics urbains de voyageurs",
+      "validFrom": "1986-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635740"
+    },
+    "1431": {
+      "title": "Convention collective nationale de l'optique-lunetterie de détail",
+      "validFrom": "1986-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635912"
+    },
+    "1468": {
+      "title": "Convention collective de branche du Crédit Mutuel",
+      "validFrom": "1987-07-10",
+      "validUntil": null
+    },
+    "1472": {
+      "title": "Convention collective départementale des industries métallurgiques du Pas-de-Calais",
+      "validFrom": "1987-10-16",
+      "validUntil": "2023-12-31"
+    },
+    "1480": {
+      "title": "Convention collective nationale de travail des journalistes",
+      "validFrom": "1987-12-05",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635444"
+    },
+    "1483": {
+      "title": "Convention collective nationale du commerce de détail de l'habillement et des articles textiles",
+      "validFrom": "1987-11-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635594"
+    },
+    "1486": {
+      "title": "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils",
+      "validFrom": "1988-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635173"
+    },
+    "1487": {
+      "title": "Convention collective nationale du commerce de détail de l'horlogerie-bijouterie",
+      "validFrom": "1988-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635827"
+    },
+    "1492": {
+      "title": "Convention collective nationale des ouvriers, employés, dessinateurs, techniciens et agents de maîtrise de la production des papiers, cartons et celluloses",
+      "validFrom": "1988-03-01",
+      "validUntil": "2022-07-23",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635192"
+    },
+    "1495": {
+      "title": "Convention collective nationale pour les ouvriers, employés, dessinateurs, techniciens et agents de maîtrise de la transformation des papiers, cartons et celluloses",
+      "validFrom": "1988-03-01",
+      "validUntil": "2022-07-23",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635194"
+    },
+    "1499": {
+      "title": "Convention collective nationale de la miroiterie, de la transformation et du négoce du verre",
+      "validFrom": "1988-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635180"
+    },
+    "1501": {
+      "title": "Convention collective nationale de la restauration rapide (restauration livrée)",
+      "validFrom": "1988-12-14",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635596"
+    },
+    "1504": {
+      "title": "Convention collective nationale de la poissonnerie (commerce de détail, de demi-gros et de gros de la poissonnerie)",
+      "validFrom": "1988-04-30",
+      "validUntil": "2025-10-31",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635410"
+    },
+    "1505": {
+      "title": "Convention collective nationale du commerce de détail alimentaire non spécialisé",
+      "validFrom": "1988-06-20",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635421"
+    },
+    "1512": {
+      "title": "Convention collective nationale de la promotion immobilière",
+      "validFrom": "1988-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635181"
+    },
+    "1513": {
+      "title": "Convention collective nationale des activités de production des eaux embouteillées, des boissons rafraîchissantes sans alcool et de bière",
+      "validFrom": "1988-05-24",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635411"
+    },
+    "1516": {
+      "title": "Convention collective nationale des organismes de formation",
+      "validFrom": "1989-06-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635435"
+    },
+    "1517": {
+      "title": "Convention collective nationale des commerces de détail non alimentaires : antiquités, brocante, galeries d'art (oeuvres d'art), arts de la table, coutellerie, droguerie, équipement du foyer, bazars, commerces ménagers, modélisme, jeux, jouets, puérinatalité, maroquinerie, instruments de musique, partitions et accessoires, presse et jeux de hasard ou pronostics, commerces spécialisés en produits de la vape",
+      "validFrom": "1988-07-07",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635870"
+    },
+    "1518": {
+      "title": "Convention collective nationale des métiers de l'éducation, de la culture, des loisirs et de l'animation agissant pour l'utilité sociale et environnementale, au service des territoires (ÉCLAT)",
+      "validFrom": "1989-01-10",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635177"
+    },
+    "1525": {
+      "title": "Convention collective locale de la métallurgie de la région dunkerquoise",
+      "validFrom": "1988-09-13",
+      "validUntil": "2023-12-31"
+    },
+    "1527": {
+      "title": "Convention collective nationale de l'immobilier",
+      "validFrom": "1988-10-04",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635413"
+    },
+    "1534": {
+      "title": "Convention collective nationale des entreprises de l'industrie et des commerces en gros des viandes",
+      "validFrom": "1989-02-22",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635451"
+    },
+    "1536": {
+      "title": "Convention collective nationale des distributeurs conseils hors domicile (entrepositaires-grossistes, bières, eaux minérales et de table, boissons gazeuses, non gazeuses, sirops, jus de fruits, CHD)",
+      "validFrom": "1989-03-09",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635657"
+    },
+    "1539": {
+      "title": "Convention collective nationale des entreprises du bureau et du numérique Commerces et services",
+      "validFrom": "1988-12-20",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635434"
+    },
+    "1543": {
+      "title": "Convention collective nationale de la boyauderie (annexée à la convention collective nationale de l'industrie de la salaison, charcuterie en gros et conserves de viandes 1586)",
+      "validFrom": "1989-06-07",
+      "validUntil": "2024-01-30",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635442"
+    },
+    "1555": {
+      "title": "Convention collective nationale de la fabrication et du commerce des produits à usage pharmaceutique, parapharmaceutique et vétérinaire",
+      "validFrom": "1989-06-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635900"
+    },
+    "1557": {
+      "title": "Convention collective nationale du commerce des articles de sports et d'équipements de loisirs (fusion entre la 1557 et la 1618)",
+      "validFrom": "1989-11-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635645"
+    },
+    "1558": {
+      "title": "Convention collective nationale relative aux conditions de travail du personnel des industries céramiques de France",
+      "validFrom": "1989-07-06",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635944"
+    },
+    "1560": {
+      "title": "Convention collective départementale des industries métallurgiques, électriques et connexes des Alpes-Maritimes",
+      "validFrom": "1989-12-09",
+      "validUntil": "2023-12-31"
+    },
+    "1561": {
+      "title": "Convention collective nationale de la cordonnerie multiservice (annexée à la convention collective nationale de travail des industries de la maroquinerie, articles de voyage, chasse sellerie, gainerie, bracelets en cuir 2528)",
+      "validFrom": "1989-09-01",
+      "validUntil": "2024-01-30",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635662"
+    },
+    "1563": {
+      "title": "Convention collective nationale des cadres de la presse hebdomadaire régionale d'information",
+      "validFrom": "1989-10-15",
+      "validUntil": "2022-01-01",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635486"
+    },
+    "1564": {
+      "title": "Convention collective départementale des industries de la métallurgie de Saône-et-Loire",
+      "validFrom": "1989-10-23",
+      "validUntil": "2023-12-31"
+    },
+    "1565": {
+      "title": "Convention collective des services de soins infirmiers à domicile pour personnes âgées de la Guadeloupe",
+      "validFrom": "1989-12-19",
+      "validUntil": null
+    },
+    "1572": {
+      "title": "Convention collective départementale de la métallurgie de la Charente",
+      "validFrom": "1989-12-12",
+      "validUntil": "2023-12-31"
+    },
+    "1576": {
+      "title": "Convention collective départementale de travail des industries métallurgiques, mécaniques, électriques, électroniques, connexes et similaires du département du Cher",
+      "validFrom": "1990-01-15",
+      "validUntil": "2023-12-31"
+    },
+    "1577": {
+      "title": "Convention collective régionale des industries métallurgiques, électroniques et connexes de l'Hérault, de l'Aude et des Pyrénées-Orientales",
+      "validFrom": "1990-05-01",
+      "validUntil": "2023-12-31"
+    },
+    "1578": {
+      "title": "Convention collective départementale de la métallurgie de la Loire et de l'arrondissement d'Yssingeaux",
+      "validFrom": "1990-03-31",
+      "validUntil": "2023-12-31"
+    },
+    "1580": {
+      "title": "Convention collective nationale de l'industrie de la chaussure et des articles chaussants",
+      "validFrom": "1990-03-07",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635436"
+    },
+    "1586": {
+      "title": "Convention collective nationale de l'industrie de la salaison, charcuterie en gros et conserves de viandes",
+      "validFrom": "1958-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635631"
+    },
+    "1588": {
+      "title": "Convention collective nationale du personnel des sociétés coopératives d'HLM (annexée à la convention collective nationale du personnel des Offices Publics de l'Habitat 3220)",
+      "validFrom": "1990-05-16",
+      "validUntil": "2023-11-27",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635907"
+    },
+    "1589": {
+      "title": "Convention collective nationale des mareyeurs-expéditeurs",
+      "validFrom": "1990-10-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635209"
+    },
+    "1592": {
+      "title": "Convention collective locale de la métallurgie du Valenciennois et du Cambrésis",
+      "validFrom": "1990-10-22",
+      "validUntil": "2023-12-31"
+    },
+    "1596": {
+      "title": "Convention collective nationale concernant les ouvriers employés par les entreprises du bâtiment visées par le décret du 1er mars 1962 -c'est-à-dire occupant jusqu'à 10 salariés-",
+      "validFrom": "1991-03-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635221"
+    },
+    "1597": {
+      "title": "Convention collective nationale concernant les ouvriers employés par les entreprises du bâtiment non visées par le décret 1er mars 1962 -c'est-à-dire occupant plus de 10 salariés-",
+      "validFrom": "1991-03-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635220"
+    },
+    "1604": {
+      "title": "Convention collective locale des industries métallurgiques des arrondissements de Rouen et de Dieppe",
+      "validFrom": "1991-07-01",
+      "validUntil": "2023-12-31"
+    },
+    "1605": {
+      "title": "Convention collective nationale des entreprises de désinfection, désinsectisation, dératisation",
+      "validFrom": "1991-09-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635437"
+    },
+    "1606": {
+      "title": "Convention collective nationale du bricolage",
+      "validFrom": "1991-09-30",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635871"
+    },
+    "1607": {
+      "title": "Convention collective nationale des industries des jeux, jouets, articles de fêtes et ornements de Noël, articles de puériculture et voitures d'enfants modélisme et industries connexes",
+      "validFrom": "1991-02-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635904"
+    },
+    "1611": {
+      "title": "Convention collective nationale des entreprises de logistique de communication écrite directe",
+      "validFrom": "1992-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635474"
+    },
+    "1612": {
+      "title": "Convention collective nationale du personnel navigant des essais et réceptions",
+      "validFrom": "1991-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635916"
+    },
+    "1618": {
+      "title": "Convention collective nationale du camping (fusion entre la 1557 et la 1618)",
+      "validFrom": "1992-01-23",
+      "validUntil": "2023-01-23",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635255"
+    },
+    "1619": {
+      "title": "Convention collective nationale des cabinets dentaires",
+      "validFrom": "1992-02-04",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635655"
+    },
+    "1621": {
+      "title": "Convention collective nationale de la répartition pharmaceutique",
+      "validFrom": "1992-07-30",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635232"
+    },
+    "1626": {
+      "title": "Convention collective départementale des industries métallurgiques, mécaniques, électriques, électro-céramiques et connexes des Hautes-Pyrénées",
+      "validFrom": "1992-02-18",
+      "validUntil": "2023-12-31"
+    },
+    "1627": {
+      "title": "Convention collective départementale du travail des industries de la métallurgie et des constructions mécaniques de Clermont-Ferrand et du Puy-de-Dôme",
+      "validFrom": "1992-01-17",
+      "validUntil": "2023-12-31"
+    },
+    "1628": {
+      "title": "Convention collective départementale de la métallurgie des Deux-Sèvres",
+      "validFrom": "1991-07-01",
+      "validUntil": "2023-12-31"
+    },
+    "1631": {
+      "title": "Convention collective nationale de l'hôtellerie de plein air",
+      "validFrom": "1991-08-13",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635252"
+    },
+    "1634": {
+      "title": "Convention collective départementale de la métallurgie des Côtes-d'Armor",
+      "validFrom": "1991-04-05",
+      "validUntil": "2023-12-31"
+    },
+    "1635": {
+      "title": "Convention collective régionale des industries métallurgiques, mécaniques et connexes de la Gironde et des Landes",
+      "validFrom": "1991-03-13",
+      "validUntil": "2023-12-31",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000025393730"
+    },
+    "1659": {
+      "title": "Convention collective nationale du rouissage teillage du lin",
+      "validFrom": "1992-03-06",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635927"
+    },
+    "1671": {
+      "title": "Convention collective nationale des maisons d'étudiants",
+      "validFrom": "1993-09-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635917"
+    },
+    "1672": {
+      "title": "Convention collective nationale des sociétés d'assurances",
+      "validFrom": "1992-06-20",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635918"
+    },
+    "1679": {
+      "title": "Convention collective nationale de l'inspection d'assurance",
+      "validFrom": "1992-09-15",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635475"
+    },
+    "1686": {
+      "title": "Convention collective nationale des commerces et services de l'audiovisuel, de l'électronique et de l'équipement ménager",
+      "validFrom": "1993-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635164"
+    },
+    "1700": {
+      "title": "Convention collective départementale des sucreries, sucreries-distilleries et distilleries de la Guadeloupe",
+      "validFrom": "1993-01-20",
+      "validUntil": null
+    },
+    "1702": {
+      "title": "Convention collective nationale des ouvriers de travaux publics",
+      "validFrom": "1993-06-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635467"
+    },
+    "1710": {
+      "title": "Convention collective nationale du personnel des agences de voyages et de tourisme",
+      "validFrom": "1993-03-23",
+      "validUntil": "2022-05-12",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635399"
+    },
+    "1732": {
+      "title": "Convention collective départementale des industries métallurgiques, mécaniques, électriques et connexes de l'Yonne",
+      "validFrom": "1993-03-23",
+      "validUntil": "2023-12-31"
+    },
+    "1734": {
+      "title": "Convention collective des artistes-interprètes engagés pour des émissions de télévision (annexée à la convention collective de la production audiovisuelle 2642)",
+      "validFrom": "1993-01-01",
+      "validUntil": "2024-04-19",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635286"
+    },
+    "1747": {
+      "title": "Convention collective des activités industrielles de boulangerie et de pâtisserie",
+      "validFrom": "1993-11-01",
+      "validUntil": "2025-11-30",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635691"
+    },
+    "1760": {
+      "title": "Convention collective nationale des jardineries et graineteries",
+      "validFrom": "1994-08-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635938"
+    },
+    "1790": {
+      "title": "Convention collective nationale des espaces de loisirs, d'attractions et culturels",
+      "validFrom": "1994-09-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635453"
+    },
+    "1794": {
+      "title": "Convention collective nationale du personnel des institutions de retraites complémentaires et de prévoyance",
+      "validFrom": "1994-03-25",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635698"
+    },
+    "1800": {
+      "title": "Convention collective nationale du personnel de la céramique d'art (annexée à la convention collective nationale relative aux conditions de travail du personnel des industries céramiques de France 1558)",
+      "validFrom": "1994-05-11",
+      "validUntil": "2023-11-27",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635708"
+    },
+    "1801": {
+      "title": "Convention collective nationale des sociétés d'assistance",
+      "validFrom": "1994-05-11",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635497"
+    },
+    "1813": {
+      "title": "Convention collective locale de travail des industries de la transformation des métaux de la région de Maubeuge",
+      "validFrom": "1994-07-20",
+      "validUntil": "2023-12-31"
+    },
+    "1821": {
+      "title": "Convention collective nationale des professions regroupées du cristal, du verre et du vitrail",
+      "validFrom": "1994-11-03",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000018902144"
+    },
+    "1843": {
+      "title": "Convention collective régionale des ingénieurs, assimilés et cadres du bâtiment de la région parisienne",
+      "validFrom": "1993-07-10",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000017960049"
+    },
+    "1850": {
+      "title": "Convention collective de l'avocat salarié",
+      "validFrom": "1995-03-18",
+      "validUntil": "2024-10-16",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005636008"
+    },
+    "1867": {
+      "title": "Convention collective régionale de la métallurgie de la Drôme-Ardèche",
+      "validFrom": "1995-04-08",
+      "validUntil": "2023-12-31"
+    },
+    "1875": {
+      "title": "Convention collective nationale des cabinets et cliniques vétérinaires : personnel salarié",
+      "validFrom": "1996-01-24",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635994"
+    },
+    "1880": {
+      "title": "Convention collective nationale du négoce de l'ameublement",
+      "validFrom": "2002-07-26",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635115"
+    },
+    "1885": {
+      "title": "Convention collective départementale des industries métallurgiques, mécaniques, électriques et connexes du département de la Côte-d'Or",
+      "validFrom": "1995-11-01",
+      "validUntil": "2023-12-31"
+    },
+    "1895": {
+      "title": "Convention collective nationale de l'encadrement de la presse quotidienne régionale",
+      "validFrom": "1998-12-12",
+      "validUntil": "2022-01-01",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635259"
+    },
+    "1902": {
+      "title": "Convention collective départementale des industries métallurgiques, mécaniques, électriques, électroniques connexes et similaires du Maine-et-Loire",
+      "validFrom": "1996-03-01",
+      "validUntil": "2023-12-31"
+    },
+    "1909": {
+      "title": "Convention collective nationale des organismes de tourisme",
+      "validFrom": "1996-02-05",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635728"
+    },
+    "1912": {
+      "title": "Convention collective départementale des industries de la métallurgie du Haut-Rhin",
+      "validFrom": "1996-01-01",
+      "validUntil": "2023-12-31"
+    },
+    "1921": {
+      "title": "Convention collective nationale des huissiers de justice",
+      "validFrom": "1996-06-08",
+      "validUntil": "2023-09-30",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635521"
+    },
+    "1922": {
+      "title": "Convention collective nationale de la radiodiffusion",
+      "validFrom": "1996-04-11",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635741"
+    },
+    "1923": {
+      "title": "Convention collective de la manutention portuaire de Guadeloupe",
+      "validFrom": "1995-10-01",
+      "validUntil": null
+    },
+    "1930": {
+      "title": "Convention collective nationale des métiers de la transformation des grains",
+      "validFrom": "1996-06-16",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635524"
+    },
+    "1938": {
+      "title": "Convention collective nationale des industries de la transformation des volailles (abattoirs, ateliers de découpe et centres de conditionnement de volailles, commerce de gros de volailles)",
+      "validFrom": "1996-09-13",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635284"
+    },
+    "1942": {
+      "title": "Convention collective nationale des textiles artificiels et synthétiques et produits assimilés (annexée à la convention collective nationale de l'industrie textile 0018)",
+      "validFrom": "1996-05-16",
+      "validUntil": "2023-08-07",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005636003"
+    },
+    "1944": {
+      "title": "Convention collective nationale du personnel navigant technique des exploitants d'hélicoptères",
+      "validFrom": "1996-11-22",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635523"
+    },
+    "1947": {
+      "title": "Convention collective nationale du négoce de bois d'oeuvre et produits dérivés",
+      "validFrom": "1997-01-01",
+      "validUntil": "2025-01-30",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635751"
+    },
+    "1951": {
+      "title": "Convention collective nationale des cabinets ou entreprises d'expertises en automobile",
+      "validFrom": "1998-04-25",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005636009"
+    },
+    "1960": {
+      "title": "Convention collective départementale des industries métallurgiques, mécaniques et connexes du Lot-et-Garonne",
+      "validFrom": "1996-01-23",
+      "validUntil": "2023-12-31"
+    },
+    "1961": {
+      "title": "Convention collective pour les stations-service en Guadeloupe",
+      "validFrom": "1997-01-01",
+      "validUntil": null
+    },
+    "1966": {
+      "title": "Convention collective départementale des industries métallurgiques du Loiret",
+      "validFrom": "1997-02-19",
+      "validUntil": "2023-12-31"
+    },
+    "1967": {
+      "title": "Convention collective départementale de l'industrie des métaux du Bas-Rhin",
+      "validFrom": "1996-06-08",
+      "validUntil": "2023-12-31"
+    },
+    "1978": {
+      "title": "Convention collective nationale des fleuristes, de la vente et des services des animaux familiers",
+      "validFrom": "1997-10-21",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635507"
+    },
+    "1979": {
+      "title": "Convention collective nationale des hôtels, cafés, restaurants (HCR)",
+      "validFrom": "1997-12-07",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635534"
+    },
+    "1980": {
+      "title": "Convention collective des commissionnaires en douane et agents auxiliaires de la Martinique",
+      "validFrom": "1995-11-01",
+      "validUntil": null
+    },
+    "1982": {
+      "title": "Convention collective nationale du négoce et prestations de services dans les domaines médico-techniques",
+      "validFrom": "1998-04-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005636023"
+    },
+    "1987": {
+      "title": "Convention collective nationale des pâtes alimentaires sèches et du couscous non préparé",
+      "validFrom": "1997-07-03",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635758"
+    },
+    "1996": {
+      "title": "Convention collective nationale de la pharmacie d'officine",
+      "validFrom": "1998-08-13",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635528"
+    },
+    "2002": {
+      "title": "Convention collective nationale de la blanchisserie, laverie, location de linge, nettoyage à sec, pressing et teinturerie",
+      "validFrom": "1998-02-25",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635491"
+    },
+    "2003": {
+      "title": "Convention collective départementale des industries métallurgiques, électriques, électroniques et connexes du département des Vosges",
+      "validFrom": "1998-05-02",
+      "validUntil": "2023-12-31"
+    },
+    "2021": {
+      "title": "Convention collective nationale du golf",
+      "validFrom": "1999-04-02",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635559"
+    },
+    "2025": {
+      "title": "Convention collective régionale du travail des activités minières de Guyane",
+      "validFrom": "1998-07-23",
+      "validUntil": null
+    },
+    "2046": {
+      "title": "Convention collective nationale du personnel non médical des centres de lutte contre le cancer",
+      "validFrom": "1999-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000021213367"
+    },
+    "2060": {
+      "title": "Convention collective nationale des chaînes de cafétérias et assimilés",
+      "validFrom": "1999-12-30",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635326"
+    },
+    "2075": {
+      "title": "Convention collective nationale des centres immatriculés de conditionnement, de commercialisation et de transformation des oeufs et des industries en produits d'oeufs (fusion entre la 1747 et la 2075)",
+      "validFrom": "1999-05-10",
+      "validUntil": "2024-04-15",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635097"
+    },
+    "2089": {
+      "title": "Convention collective nationale de l'industrie des panneaux à base de bois",
+      "validFrom": "1999-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635337"
+    },
+    "2098": {
+      "title": "Convention collective nationale du personnel des prestataires de services dans le domaine du secteur tertiaire",
+      "validFrom": "2000-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635550"
+    },
+    "2104": {
+      "title": "Convention collective nationale du thermalisme (fusion entre la 2264 et la 2104)",
+      "validFrom": "2000-01-01",
+      "validUntil": "2024-04-07",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635545"
+    },
+    "2111": {
+      "title": "Convention collective nationale des salariés du particulier employeur",
+      "validFrom": "2000-03-11",
+      "validUntil": "2022-01-01",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635792"
+    },
+    "2120": {
+      "title": "Convention collective nationale de la banque",
+      "validFrom": "2000-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635780"
+    },
+    "2121": {
+      "title": "Convention collective nationale de l'édition",
+      "validFrom": "2000-01-14",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635096"
+    },
+    "2126": {
+      "title": "Convention collective régionale de la métallurgie du Gard et de la Lozère",
+      "validFrom": "2000-01-01",
+      "validUntil": "2023-12-31"
+    },
+    "2128": {
+      "title": "Convention collective nationale de la mutualité",
+      "validFrom": "2000-02-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635784"
+    },
+    "2147": {
+      "title": "Convention collective des entreprises des services d'eau et d'assainissement",
+      "validFrom": "2000-05-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635338"
+    },
+    "2148": {
+      "title": "Convention collective nationale des télécommunications",
+      "validFrom": "2000-11-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635557"
+    },
+    "2149": {
+      "title": "Convention collective nationale des activités du déchet",
+      "validFrom": "2001-07-18",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635782"
+    },
+    "2150": {
+      "title": "Convention collective nationale des personnels des sociétés anonymes et fondations d'HLM",
+      "validFrom": "2000-03-25",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635331"
+    },
+    "2156": {
+      "title": "Convention collective nationale des grands magasins et des magasins populaires",
+      "validFrom": "2000-07-06",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635093"
+    },
+    "2190": {
+      "title": "Convention collective nationale des missions locales et PAIO des maisons de l'emploi et PLIE",
+      "validFrom": "2001-03-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635091"
+    },
+    "2198": {
+      "title": "Convention collective nationale des entreprises de vente à distance",
+      "validFrom": "2001-02-06",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635798"
+    },
+    "2205": {
+      "title": "Convention collective nationale du notariat",
+      "validFrom": "2001-10-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635092"
+    },
+    "2216": {
+      "title": "Convention collective nationale du commerce de détail et de gros à prédominance alimentaire (entrepôts d'alimentation, supérettes, supermarchés, hypermarchés, grande distribution)",
+      "validFrom": "2002-09-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635085"
+    },
+    "2219": {
+      "title": "Convention collective nationale des taxis",
+      "validFrom": "2001-09-13",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000021125058"
+    },
+    "2221": {
+      "title": "Convention collective régionale des mensuels des industries des métaux de l'Isère et des Hautes-Alpes",
+      "validFrom": "2001-10-01",
+      "validUntil": "2023-12-31"
+    },
+    "2247": {
+      "title": "Convention collective des entreprises de courtage d'assurances et/ou de réassurances",
+      "validFrom": "2002-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635720"
+    },
+    "2250": {
+      "title": "Convention collective régionale de la boulangerie-pâtisserie de la Guyane",
+      "validFrom": "2002-01-01",
+      "validUntil": null
+    },
+    "2257": {
+      "title": "Convention collective nationale des casinos",
+      "validFrom": "2003-05-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635618"
+    },
+    "2264": {
+      "title": "Convention collective nationale de l'hospitalisation privée",
+      "validFrom": "2002-05-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635813"
+    },
+    "2266": {
+      "title": "Convention collective départementale des industries métallurgiques, mécaniques, électriques, connexes et similaires de la Mayenne",
+      "validFrom": "1993-02-20",
+      "validUntil": "2023-12-31"
+    },
+    "2272": {
+      "title": "Convention collective nationale de l'assainissement et de la maintenance industrielle",
+      "validFrom": "2002-08-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635133"
+    },
+    "2294": {
+      "title": "Convention collective départementale des industries et métiers de la métallurgie de l'Aube",
+      "validFrom": "2002-07-06",
+      "validUntil": "2023-12-31"
+    },
+    "2328": {
+      "title": "Convention collective des ouvriers du bâtiment et des travaux publics de la Guadeloupe et dépendances",
+      "validFrom": "2002-06-18",
+      "validUntil": null
+    },
+    "2329": {
+      "title": "Accord professionnel national de travail entre les avocats au Conseil d'Etat et à la Cour de Cassation et leur personnel salarié -non avocat-",
+      "validFrom": "2003-01-01",
+      "validUntil": "2023-10-12"
+    },
+    "2332": {
+      "title": "Convention collective nationale des entreprises d'architecture",
+      "validFrom": "2004-01-16",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635365"
+    },
+    "2335": {
+      "title": "Convention collective nationale du personnel des agences générales d'assurances",
+      "validFrom": "2004-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635361"
+    },
+    "2336": {
+      "title": "Convention collective nationale de l'habitat et du logement accompagnés",
+      "validFrom": "2003-07-16",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635560"
+    },
+    "2344": {
+      "title": "Convention collective nationale de la sidérurgie",
+      "validFrom": "2002-01-01",
+      "validUntil": "2023-12-31",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000021284958"
+    },
+    "2345": {
+      "title": "Convention collective régionale du transport sanitaire en Martinique",
+      "validFrom": "2005-02-06",
+      "validUntil": null
+    },
+    "2357": {
+      "title": "Accord professionnel national du 3 mars 1993 relatif aux cadres de direction des sociétés d'assurances",
+      "validFrom": "1993-01-01",
+      "validUntil": null
+    },
+    "2360": {
+      "title": "Convention collective régionale des services de l'automobile de la Guyane",
+      "validFrom": "2004-01-01",
+      "validUntil": null
+    },
+    "2372": {
+      "title": "Convention collective nationale des entreprises de la distribution directe",
+      "validFrom": "2004-02-14",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635128"
+    },
+    "2378": {
+      "title": "Accords professionnels nationaux concernant le personnel intérimaire des entreprises de travail temporaire",
+      "validFrom": "2004-03-25",
+      "validUntil": null
+    },
+    "2389": {
+      "title": "Convention collective des ouvriers du bâtiment et des travaux publics région de La Réunion",
+      "validFrom": "2005-01-01",
+      "validUntil": null
+    },
+    "2397": {
+      "title": "Convention collective des mannequins adultes et des mannequins enfants de moins de seize ans employés par les agences de mannequins",
+      "validFrom": "2004-07-06",
+      "validUntil": "2025-03-31",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635138"
+    },
+    "2405": {
+      "title": "Convention collective départementale des établissements d'hospitalisation privée de la Guadeloupe",
+      "validFrom": "2003-04-01",
+      "validUntil": null
+    },
+    "2411": {
+      "title": "Convention collective nationale des chaînes thématiques",
+      "validFrom": "2004-08-01",
+      "validUntil": "2022-01-01",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635585"
+    },
+    "2412": {
+      "title": "Convention collective nationale de la production de films d'animation",
+      "validFrom": "2004-09-24",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635129"
+    },
+    "2420": {
+      "title": "Convention collective nationale des cadres du bâtiment",
+      "validFrom": "2005-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000017941839"
+    },
+    "2480": {
+      "title": "Convention collective de la manutention portuaire du port de Fort-de-France",
+      "validFrom": "2003-08-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000022206280"
+    },
+    "2489": {
+      "title": "Convention collective départementale des industries métallurgiques et assimilées de la Vendée",
+      "validFrom": "2005-03-01",
+      "validUntil": "2023-12-31"
+    },
+    "2494": {
+      "title": "Convention collective nationale de la coopération maritime",
+      "validFrom": "2005-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000018563634"
+    },
+    "2511": {
+      "title": "Convention collective nationale du sport",
+      "validFrom": "2006-11-21",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000017577652"
+    },
+    "2528": {
+      "title": "Convention collective nationale de travail des industries de la maroquinerie, articles de voyage, chasse sellerie, gainerie, bracelets en cuir",
+      "validFrom": "2005-09-09",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635109"
+    },
+    "2534": {
+      "title": "Convention collective de l'industrie sucrière et rhumière de la Martinique",
+      "validFrom": "2005-11-16",
+      "validUntil": null
+    },
+    "2535": {
+      "title": "Convention collective dans la culture de la canne à sucre",
+      "validFrom": "1956-09-01",
+      "validUntil": null
+    },
+    "2542": {
+      "title": "Convention collective départementale des industries métallurgiques, mécaniques et connexes de l'Aisne",
+      "validFrom": "2006-01-01",
+      "validUntil": "2023-12-31",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000019938657"
+    },
+    "2543": {
+      "title": "Convention collective nationale des cabinets ou entreprises de géomètres experts, géomètres topographes photogrammètres, experts-fonciers",
+      "validFrom": "2006-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635804"
+    },
+    "2564": {
+      "title": "Convention collective nationale des vétérinaires praticiens salariés",
+      "validFrom": "2006-06-20",
+      "validUntil": "2024-03-29",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635824"
+    },
+    "2579": {
+      "title": "Conventions collectives départementales applicables aux entreprises des industries et métiers de la métallurgie du Loir-et-Cher",
+      "validFrom": "1991-07-05",
+      "validUntil": "2023-12-31",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000023278100"
+    },
+    "2583": {
+      "title": "Convention collective nationale de branche des sociétés concessionnaires ou exploitantes d'autoroutes ou d'ouvrages routiers",
+      "validFrom": "2006-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000018977636"
+    },
+    "2596": {
+      "title": "Convention collective nationale de la coiffure et des professions connexes",
+      "validFrom": "2007-04-18",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000018563755"
+    },
+    "2603": {
+      "title": "Convention collective nationale de travail des praticiens conseils du régime général de sécurité sociale",
+      "validFrom": "2006-10-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000019074546"
+    },
+    "2609": {
+      "title": "Convention collective nationale des employés, techniciens et agents de maîtrise du bâtiment",
+      "validFrom": "2007-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000018773893"
+    },
+    "2614": {
+      "title": "Convention collective nationale des employés, techniciens et agents de maîtrise des travaux publics",
+      "validFrom": "2007-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000018926209"
+    },
+    "2615": {
+      "title": "Convention collective régionale de la métallurgie des Pyrénées-Atlantiques et du Seignanx",
+      "validFrom": "2007-01-01",
+      "validUntil": "2023-12-31"
+    },
+    "2630": {
+      "title": "Convention collective régionale des industries métallurgiques des Bouches-du-Rhône et Alpes-de-Haute-Provence",
+      "validFrom": "2007-01-26",
+      "validUntil": "2023-12-31"
+    },
+    "2631": {
+      "title": "Accord collectif national Branche de la télédiffusion. Salariés employés sous contrat à durée déterminée d'usage",
+      "validFrom": "2007-12-01",
+      "validUntil": null
+    },
+    "2642": {
+      "title": "Convention collective de la production audiovisuelle",
+      "validFrom": "2007-11-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000018828041"
+    },
+    "2658": {
+      "title": "Convention collective régionale du travail des guides d'expédition, guides accompagnateurs et guides animateurs en milieu amazonien",
+      "validFrom": "2008-04-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000019074623"
+    },
+    "2666": {
+      "title": "Convention collective nationale des conseils d'architecture, d'urbanisme et de l'environnement",
+      "validFrom": "2008-03-06",
+      "validUntil": "2023-12-01",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000020089210"
+    },
+    "2668": {
+      "title": "Convention collective nationale de travail des cadres supérieurs des sociétés de secours minières et de leurs établissements, des unions régionales et des assistants sociaux régionaux",
+      "validFrom": "2007-09-04",
+      "validUntil": null
+    },
+    "2683": {
+      "title": "Convention collective nationale du portage de presse",
+      "validFrom": "2007-06-26",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000019901252"
+    },
+    "2691": {
+      "title": "Convention collective nationale de l'enseignement prive indépendant",
+      "validFrom": "2009-09-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000019593660"
+    },
+    "2697": {
+      "title": "Convention collective nationale des personnels des structures associatives cynégétiques",
+      "validFrom": "2007-12-13",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000019647647"
+    },
+    "2700": {
+      "title": "Convention collective départementale de la métallurgie de l'Oise",
+      "validFrom": "2008-02-01",
+      "validUntil": "2023-12-31"
+    },
+    "2701": {
+      "title": "Convention collective du travail du personnel des banques de la Guyane",
+      "validFrom": "2008-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000023973390"
+    },
+    "2702": {
+      "title": "Convention collective du travail du personnel des banques de la Martinique",
+      "validFrom": "2008-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000023973576"
+    },
+    "2704": {
+      "title": "Convention collective du travail du personnel des banques de la Guadeloupe, de Saint-Martin et de Saint-Barthélemy",
+      "validFrom": "2008-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000023973173"
+    },
+    "2706": {
+      "title": "Convention collective nationale du personnel des administrateurs et des mandataires judiciaires",
+      "validFrom": "2008-08-01",
+      "validUntil": "2023-10-12",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000019647748"
+    },
+    "2717": {
+      "title": "Convention collective nationale des entreprises au service de la création et de l'événement",
+      "validFrom": "2008-08-01",
+      "validUntil": "2025-03-31",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000019906603"
+    },
+    "2727": {
+      "title": "Convention collective nationale des omnipraticiens exerçant dans les centres de santé miniers",
+      "validFrom": "2008-03-10",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000023973762"
+    },
+    "2728": {
+      "title": "Convention collective nationale des sucreries, sucreries-distilleries et raffineries de sucre",
+      "validFrom": "2010-02-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000025196564"
+    },
+    "2755": {
+      "title": "Convention collective départementale des industries de la métallurgie de Belfort/Montbéliard",
+      "validFrom": "2008-08-23",
+      "validUntil": "2023-12-31"
+    },
+    "2768": {
+      "title": "Convention collective nationale de travail des pharmaciens du régime minier",
+      "validFrom": "1991-02-28",
+      "validUntil": null
+    },
+    "2770": {
+      "title": "Convention collective nationale de l'édition phonographique (annexée à la convention collective nationale de l'édition 2121)",
+      "validFrom": "2009-04-01",
+      "validUntil": "2024-04-19",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000023974024"
+    },
+    "2785": {
+      "title": "Convention collective nationale des sociétés de ventes volontaires de meubles aux enchères publiques et des offices de commissaires-priseurs judiciaires",
+      "validFrom": "2009-01-29",
+      "validUntil": "2023-09-30",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000021636922"
+    },
+    "2847": {
+      "title": "Convention collective nationale de Pôle Emploi",
+      "validFrom": "2010-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000025278390"
+    },
+    "2870": {
+      "title": "Convention collective des ouvriers du bâtiment, des travaux publics et des industries et activités connexes de la Guyane",
+      "validFrom": "2010-07-01",
+      "validUntil": null
+    },
+    "2931": {
+      "title": "Convention collective nationale des activités de marchés financiers",
+      "validFrom": "2010-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000025496787"
+    },
+    "2941": {
+      "title": "Convention collective de la branche de l'aide, de l'accompagnement, des soins et des services à domicile",
+      "validFrom": "2012-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000025805800"
+    },
+    "2964": {
+      "title": "Accord collectif relatif au transport de proximité public et privé de produits pétroliers et de liquides inflammables sur le territoire de la Martinique",
+      "validFrom": "2010-07-15",
+      "validUntil": null
+    },
+    "2972": {
+      "title": "Convention collective du personnel sédentaire des entreprises de navigation",
+      "validFrom": "2011-12-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000025844703"
+    },
+    "2978": {
+      "title": "Convention collective nationale du personnel salarié des agences de recherches privées",
+      "validFrom": "2010-12-08",
+      "validUntil": null
+    },
+    "2980": {
+      "title": "Convention collective départementale de la métallurgie de la Somme",
+      "validFrom": "2010-12-31",
+      "validUntil": "2023-12-31"
+    },
+    "2992": {
+      "title": "Convention collective départementale des industries métallurgiques, mécaniques, électriques, connexes et similaires d'Indre-et Loire",
+      "validFrom": "2012-06-01",
+      "validUntil": "2023-12-31"
+    },
+    "3013": {
+      "title": "Convention collective nationale de la librairie",
+      "validFrom": "2012-09-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000027180935"
+    },
+    "3016": {
+      "title": "Convention collective nationale des ateliers et chantiers d'insertion",
+      "validFrom": "2011-05-04",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000027181035"
+    },
+    "3017": {
+      "title": "Convention collective nationale unifiée ports et manutention",
+      "validFrom": "2011-05-04",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000029142476"
+    },
+    "3028": {
+      "title": "Convention collective régionale des transports routiers et activités auxiliaires du transport de la Guadeloupe",
+      "validFrom": "2011-07-29",
+      "validUntil": null
+    },
+    "3032": {
+      "title": "Convention collective nationale de l'esthétique - cosmétique et de l'enseignement technique et professionnel liés aux métiers de l'esthétique et de la parfumerie",
+      "validFrom": "2012-06-12",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000027065067"
+    },
+    "3035": {
+      "title": "Convention collective de la parfumerie sélective",
+      "validFrom": "2020-11-10",
+      "validUntil": null
+    },
+    "3043": {
+      "title": "Convention collective nationale des entreprises de propreté et services associés",
+      "validFrom": "2012-08-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000027172335"
+    },
+    "3053": {
+      "title": "Convention collective départementale des industries de la métallurgie de Haute-Saône",
+      "validFrom": "2011-10-20",
+      "validUntil": "2023-12-31"
+    },
+    "3090": {
+      "title": "Convention collective nationale des entreprises du secteur privé du spectacle vivant",
+      "validFrom": "2013-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000028157262"
+    },
+    "3097": {
+      "title": "Convention collective nationale de la production cinématographique",
+      "validFrom": "2013-09-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000028059838"
+    },
+    "3105": {
+      "title": "Convention collective nationale des régies de quartier",
+      "validFrom": "2012-05-27",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000027199162"
+    },
+    "3107": {
+      "title": "Convention collective des employés, techniciens et agents de maîtrise du bâtiment et des travaux publics et annexes de la Martinique",
+      "validFrom": "2013-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000027343053"
+    },
+    "3109": {
+      "title": "Convention collective nationale des 5 branches industries alimentaires diverses",
+      "validFrom": "2013-06-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000027040696"
+    },
+    "3123": {
+      "title": "Convention collective régionale des ouvriers, employés et techniciens des entreprises d'ambulances de la Guyane",
+      "validFrom": "2015-06-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000027343232"
+    },
+    "3127": {
+      "title": "Convention collective nationale des entreprises de services à la personne",
+      "validFrom": "2014-12-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000027084096"
+    },
+    "3128": {
+      "title": "Convention collective régionale des employés, techniciens et agents de maîtrise du bâtiment, des travaux publics et des industries et activités connexes de la Guyane",
+      "validFrom": "2014-04-01",
+      "validUntil": null
+    },
+    "3144": {
+      "title": "Convention collective des employés, techniciens et agents de maîtrise du bâtiment et travaux publics de Guadeloupe",
+      "validFrom": "2014-02-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000027334050"
+    },
+    "3160": {
+      "title": "Convention collective nationale des associations de gestion et de comptabilité (annexée à la convention collective nationale du personnel des cabinets d'experts-comptables et de commissaires aux comptes 0787)",
+      "validFrom": "2013-03-26",
+      "validUntil": "2023-08-07",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000027939865"
+    },
+    "3168": {
+      "title": "Convention collective nationale des professions de la photographie",
+      "validFrom": "2013-04-25",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000027961162"
+    },
+    "3203": {
+      "title": "Convention collective nationale des structures associatives de pêche de loisir et de protection du milieu aquatique",
+      "validFrom": "2013-06-22",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000029100418"
+    },
+    "3204": {
+      "title": "Convention collective régionale des ingénieurs et cadres du bâtiment, des travaux publics et des industries et activités connexes de la Guyane",
+      "validFrom": "2018-03-01",
+      "validUntil": null
+    },
+    "3205": {
+      "title": "Convention collective nationale du personnel des coopératives de consommation",
+      "validFrom": "2014-11-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000030185307"
+    },
+    "3206": {
+      "title": "Convention collective départementale du personnel des cabinets médicaux de Martinique",
+      "validFrom": "1986-08-01",
+      "validUntil": null
+    },
+    "3207": {
+      "title": "Convention collective régionale des transports sanitaires de Guadeloupe",
+      "validFrom": "2015-01-02",
+      "validUntil": null
+    },
+    "3209": {
+      "title": "Convention collective départementale des industries mécaniques, microtechniques et connexes du département du Doubs",
+      "validFrom": "2017-01-29",
+      "validUntil": "2023-12-31"
+    },
+    "3210": {
+      "title": "Convention collective nationale de la banque populaire",
+      "validFrom": "2015-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000031197865"
+    },
+    "3212": {
+      "title": "Convention collective nationale des cadres des travaux publics",
+      "validFrom": "2016-01-23",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000032437525"
+    },
+    "3213": {
+      "title": "Convention collective nationale des collaborateurs salariés des entreprises d'économistes de la construction et des métreurs-vérificateurs",
+      "validFrom": "2016-04-04",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000032494008"
+    },
+    "3216": {
+      "title": "Convention collective nationale des salariés du négoce des matériaux de construction",
+      "validFrom": "2017-04-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000034335661"
+    },
+    "3217": {
+      "title": "Convention collective nationale de la branche ferroviaire",
+      "validFrom": "2016-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000033373201"
+    },
+    "3218": {
+      "title": "Convention collective nationale de l'enseignement prive non lucratif",
+      "validFrom": "2016-08-30",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000043874879"
+    },
+    "3219": {
+      "title": "Convention collective nationale de branche des salariés en portage salarial",
+      "validFrom": "2017-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000035326397"
+    },
+    "3220": {
+      "title": "Convention collective nationale du personnel des offices publics de l'habitat et des sociétés de coordination",
+      "validFrom": "2018-04-27",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000036872099"
+    },
+    "3221": {
+      "title": "Convention collective nationale des employés, techniciens et cadres des agences de presse",
+      "validFrom": "2017-07-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000035385554"
+    },
+    "3222": {
+      "title": "Convention collective nationale des menuiseries charpentes et constructions industrialisées et des portes planes",
+      "validFrom": "2019-08-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000038723112"
+    },
+    "3223": {
+      "title": "Convention collective des personnels navigants officiers des entreprises de transport et services maritimes",
+      "validFrom": "2014-12-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000035564539"
+    },
+    "3224": {
+      "title": "Convention collective nationale de la distribution et du commerce de gros des papiers-cartons",
+      "validFrom": "2018-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000036605374"
+    },
+    "3225": {
+      "title": "Convention collective nationale des employés et des cadres des éditeurs de la presse magazine",
+      "validFrom": "2017-10-30",
+      "validUntil": "2026-08-07",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000036572933"
+    },
+    "3227": {
+      "title": "Convention collective nationale des industries de la fabrication de la chaux",
+      "validFrom": "2018-03-01",
+      "validUntil": "2025-02-17",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000037263473"
+    },
+    "3228": {
+      "title": "Convention collective nationale du groupement des armateurs de service de passages d'eau - personnel navigant",
+      "validFrom": "2018-05-24",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000037974872"
+    },
+    "3229": {
+      "title": "Convention collective nationale du personnel sédentaire des entreprises de transports de marchandises de la navigation intérieure",
+      "validFrom": "2020-12-25",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000043006530"
+    },
+    "3230": {
+      "title": "Convention collective nationale des employés, techniciens, agents de maîtrise et cadres de la presse d'information spécialisée",
+      "validFrom": "2019-02-15",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000038661444"
+    },
+    "3231": {
+      "title": "Convention collective départementale des industries métallurgiques, mécaniques, similaires et connexes du Jura",
+      "validFrom": "2019-02-05",
+      "validUntil": "2023-12-31"
+    },
+    "3232": {
+      "title": "Convention collective nationale de travail des agents de direction des organismes du régime général de sécurité sociale",
+      "validFrom": "2018-12-19",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000039800704"
+    },
+    "3233": {
+      "title": "Convention collective nationale de la branche de l'industrie de la fabrication des ciments",
+      "validFrom": "2021-10-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000043996969"
+    },
+    "3235": {
+      "title": "Convention collective de la parfumerie sélective",
+      "validFrom": "2020-11-10",
+      "validUntil": null
+    },
+    "3236": {
+      "title": "Convention collective nationale de l'industrie et des services nautiques",
+      "validFrom": "2020-11-24",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000043157451"
+    },
+    "3237": {
+      "title": "Convention collective nationale des métiers du commerce de détail alimentaire spécialisé",
+      "validFrom": "2022-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000044617302"
+    },
+    "3238": {
+      "title": "Convention collective nationale de la production et de la transformation des papiers et cartons",
+      "validFrom": "2022-07-23",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000045699459"
+    },
+    "3239": {
+      "title": "Convention collective de la branche du secteur des particuliers employeurs et de l'emploi à domicile",
+      "validFrom": "2022-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000044594539"
+    },
+    "3241": {
+      "title": "Convention collective nationale de la Télédiffusion",
+      "validFrom": "2022-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000044261829"
+    },
+    "3242": {
+      "title": "Convention collective nationale de la presse quotidienne et hebdomadaire en régions",
+      "validFrom": "2022-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000044349436"
+    },
+    "3243": {
+      "title": "Convention collective nationale des commerces de quincaillerie, fournitures industrielles, fers, métaux et équipement de la maison",
+      "validFrom": "2023-08-01",
+      "validUntil": null
+    },
+    "3244": {
+      "title": "Convention collective nationale des professions réglementées auprès des juridictions",
+      "validFrom": "2023-11-01",
+      "validUntil": null
+    },
+    "3245": {
+      "title": "Convention collective nationale des opérateurs de voyages et des guides",
+      "validFrom": "2022-05-13",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000046139444"
+    },
+    "3248": {
+      "title": "Convention collective nationale de la métallurgie",
+      "validFrom": "2024-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000046993250"
+    },
+    "3249": {
+      "title": "Convention collective nationale des industries de carrières et matériaux de construction",
+      "validFrom": "2020-02-27",
+      "validUntil": null
+    },
+    "3250": {
+      "title": "Convention collective nationale des commissaires de justice et sociétés de ventes",
+      "validFrom": "2023-10-01",
+      "validUntil": null
+    },
+    "3251": {
+      "title": "Convention collective nationale de la bijouterie, joaillerie, orfèvrerie, horlogerie (BJOH)",
+      "validFrom": "2024-01-01",
+      "validUntil": null
+    },
+    "3252": {
+      "title": "Convention collective Entreprises au service de la création et de l'événement",
+      "validFrom": "2025-04-01",
+      "validUntil": null
+    },
+    "3253": {
+      "title": "Convention collective nationale des salariés des cabinets d'avocats",
+      "validFrom": "2025-10-01",
+      "validUntil": null
+    },
+    "3254": {
+      "title": "Convention collective nationale de la boucherie, boucherie-charcuterie-traiteur, poissonnerie (détail et gros), écailler, traiteur de la mer",
+      "validFrom": "2025-11-01",
+      "validUntil": null
+    },
+    "3255": {
+      "title": "Convention collective nationale des activités industrielles de boulangerie et pâtisserie et des professionnels de l'oeuf",
+      "validFrom": "2025-12-01",
+      "validUntil": null
+    },
+    "5001": {
+      "title": "Statut des industries électriques et gazières",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5002": {
+      "title": "Statut du Mineur",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5003": {
+      "title": "Statut de la Fonction publique d'État",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5005": {
+      "title": "Statut des Caisses d'épargne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5008": {
+      "title": "Statut de la Banque de France",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5010": {
+      "title": "Statut des Chambres des métiers & de l'artisanat",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5011": {
+      "title": "Statut de l'Aéroport de Paris",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5012": {
+      "title": "Statut des chemins de fer",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5014": {
+      "title": "Statut de la RATP",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5015": {
+      "title": "Statut du CNRS",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5017": {
+      "title": "Statut des diocèses de l'Eglise catholique en France",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5018": {
+      "title": "Statut des Chambres de commerce et d'industrie",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5019": {
+      "title": "Statut des Chambres d'agriculture",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5021": {
+      "title": "Statut de la Fonction publique territoriale",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5022": {
+      "title": "Statut de la Fonction publique hospitalière",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5023": {
+      "title": "Statut Vivea",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5024": {
+      "title": "Statut des chefs d'établissement de l'enseignement catholique",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5025": {
+      "title": "Statut des personnels des organismes de développement économique",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5100": {
+      "title": "Statut divers ou non précisé",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5200": {
+      "title": "Grille d'usage Mars PF (Non conventionnelle)",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5201": {
+      "title": "Recommandations ANIL ADIL (Non conventionnelles)",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5203": {
+      "title": "Ancienne convention collective nationale des peintres en lettres et publicité peinte (dénoncée, mais pouvant servir de grille d'usage d'établissements réputés sans convention)",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5204": {
+      "title": "Grille d'usage MSF logistique (Non conventionnelle)",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5205": {
+      "title": "Convention d'entreprise CSE Air France exploitation hub",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5501": {
+      "title": "Convention d'entreprise indépendante ou texte assimilé non précisé",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5502": {
+      "title": "Convention d'entreprise Croix Rouge",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5503": {
+      "title": "Convention d'entreprise SEITA (LOGISTA France)",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5505": {
+      "title": "Convention d'entreprise CEA",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5506": {
+      "title": "Convention d'entreprise Crédit agricole SA",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5507": {
+      "title": "Convention collective nationale des administratifs du football (n'est pas considérée à l'heure actuelle comme une convention de branche)",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5509": {
+      "title": "Convention d'entreprise PMU",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5513": {
+      "title": "Convention d'entreprise IFREMER",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5514": {
+      "title": "Convention d'entreprise Crédit Foncier",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5516": {
+      "title": "Convention d'entreprise La Poste - France Télécom",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5519": {
+      "title": "Convention collective nationale des salariés administratifs des sociétés de secours minières (n'est pas considérée à l'heure actuelle comme une convention de branche)",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5520": {
+      "title": "Convention collective nationale des officies du transport maritimes",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5521": {
+      "title": "Convention collective nationale du personnel navigant d'exécution du transport maritime",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5522": {
+      "title": "Convention d'entreprise Établissement français du sang",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5524": {
+      "title": "Convention d'entreprise France terre d'asile",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5526": {
+      "title": "Charte du football professionnel (n'est pas considérée à l'heure actuelle comme une convention de branche)",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5530": {
+      "title": "Convention d'entreprise Adoma (ex Sonacotra)",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5531": {
+      "title": "Convention d'entreprise Syngenta",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5532": {
+      "title": "Convention d'entreprise INRS",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5533": {
+      "title": "Convention du comité d'entreprise SNCF",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5537": {
+      "title": "Convention collective nationale des dentistes des sociétés de secours minières (n'est pas considérée à l'heure actuelle comme une convention de branche)",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5538": {
+      "title": "Convention collective nationale des médecins spécialiste des sociétés de secours minières (n'est pas considérée à l'heure actuelle comme une convention de branche)",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5539": {
+      "title": "Convention d'entreprise AFPA",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5541": {
+      "title": "Convention collective nationale du rugby professionnel (n'est pas considérée à l'heure actuelle comme une convention de branche)",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5542": {
+      "title": "Convention collective nationale du basket ball professionnel (n'est pas considérée à l'heure actuelle comme une convention de branche)",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5543": {
+      "title": "Accords-convention d'entreprise SNCF Réseau - ex RFF",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5545": {
+      "title": "Convention d'entreprise des restaurants PTT",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5546": {
+      "title": "Convention d'entreprise CNES",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5547": {
+      "title": "Convention d'entreprise Club Méditerranée",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5548": {
+      "title": "Convention du comité d'entreprise RATP",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5549": {
+      "title": "Convention d'entreprise IRSN",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5551": {
+      "title": "Convention d'entreprise Institut Pasteur",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5552": {
+      "title": "Convention d'entreprise Société d'agences et de diffusion",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5553": {
+      "title": "Convention d'entreprise CCAS",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5554": {
+      "title": "Convention collective nationale des officiers du Remorquage maritime",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5555": {
+      "title": "Convention collective nationale des navigants d'exécution du Remorquage maritime",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5558": {
+      "title": "Accords-convention d'entreprise basés sur l'Accord national Multiservice immobilier et facilties management",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5559": {
+      "title": "Convention d'entreprise Alliance emploi",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5562": {
+      "title": "Convention d'entreprise Talc de Luzenac",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5563": {
+      "title": "Convention d'entreprise Réunion des musées nationaux",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5564": {
+      "title": "Convention d'entreprise APEC",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5565": {
+      "title": "Convention du groupe TF1",
+      "validFrom": "1900-01-01",
+      "validUntil": "2022-01-01"
+    },
+    "5566": {
+      "title": "Convention d'entreprise Société Protectrice des Animaux",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5567": {
+      "title": "Convention d'entreprise ARTE",
+      "validFrom": "1900-01-01",
+      "validUntil": "2022-01-01"
+    },
+    "5568": {
+      "title": "Convention d'entreprise CIRAD",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5569": {
+      "title": "Convention d'entreprise Comédie française",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5570": {
+      "title": "Convention d'entreprise Opéra de Paris",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5571": {
+      "title": "Convention d'entreprise Fondation d'Auteuil",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5572": {
+      "title": "Convention d'entreprise Kiloutou",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5573": {
+      "title": "Convention d'entreprise UGAP",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5574": {
+      "title": "Convention du groupe Canal +",
+      "validFrom": "1900-01-01",
+      "validUntil": "2022-01-01"
+    },
+    "5575": {
+      "title": "Convention d'entreprise du groupe Métropole Télévision",
+      "validFrom": "1900-01-01",
+      "validUntil": "2022-01-01"
+    },
+    "5576": {
+      "title": "Convention du groupe AGEFOS PME",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5577": {
+      "title": "Convention d'entreprise Agence Française de Développement",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5578": {
+      "title": "Convention d'entreprise Agence Nationale pour les Chèques Vacances",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5579": {
+      "title": "Accords-convention d'entreprise France télévision",
+      "validFrom": "1900-01-01",
+      "validUntil": "2022-01-01"
+    },
+    "5580": {
+      "title": "Convention d'entreprise Radio France",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5581": {
+      "title": "Convention d'entreprise France Médias Monde",
+      "validFrom": "1900-01-01",
+      "validUntil": "2022-01-01"
+    },
+    "5582": {
+      "title": "Accords-convention d'entreprise Institut national de l'audio visuel",
+      "validFrom": "1900-01-01",
+      "validUntil": "2022-01-01"
+    },
+    "5583": {
+      "title": "Convention d'entreprise Voies navigables de France",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5584": {
+      "title": "Accords-convention d'entreprise Laboratoire national de métrologie et d'essais",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5585": {
+      "title": "Accords-convention d'entreprise Pioneer",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5586": {
+      "title": "Accords-convention d'entreprise SACEM",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5587": {
+      "title": "Accords-convention d'entreprise Cité de la musique",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5588": {
+      "title": "Accords-convention d'entreprise SACD",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5589": {
+      "title": "Convention d'entreprise ARPEJ",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5590": {
+      "title": "Convention d'entreprise OPCALIM",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5591": {
+      "title": "Convention d'entreprise Louis Vuitton services",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5592": {
+      "title": "Convention d'entreprise UES CAMIF",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5593": {
+      "title": "Accord de référence FNAB",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5594": {
+      "title": "Convention d'entreprise Ortec Services",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5595": {
+      "title": "Convention d'entreprise Sede environnement",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5596": {
+      "title": "Convention d'entreprise Compagnie des Alpes",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5598": {
+      "title": "Convention d'entreprise Eurotunnel",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5599": {
+      "title": "Convention d'entreprise Havas",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5600": {
+      "title": "Accords-convention d'entreprise CGG Services",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5601": {
+      "title": "Accords-convention d'entreprise COSEM",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5602": {
+      "title": "Accords-convention d'entreprise Bureau de recherche géologiques et minières",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5603": {
+      "title": "Accords-convention d'entreprise Synchrotron Soleil",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5604": {
+      "title": "Accords-convention d'entreprise Accor",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5605": {
+      "title": "Convention d'entreprise Blondel aérologistique",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5606": {
+      "title": "Convention d'entreprise ANFH",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5607": {
+      "title": "Convention d'entreprise Danone",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5608": {
+      "title": "Convention d'entreprise Arvalis institut du végétal",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5610": {
+      "title": "Convention d'entreprise Cinémathèque française",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5611": {
+      "title": "Accords-convention d'entreprise ADIE",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5612": {
+      "title": "Accords-convention d'entreprise Eurosport",
+      "validFrom": "1900-01-01",
+      "validUntil": "2022-01-01"
+    },
+    "5613": {
+      "title": "Ancienne convention collective nationale des peintres en lettres et publicité peinte (dénoncée, n'est donc plus considérée comme une convention de branche mais pouvant être appliquée en tant que convention d'entreprise)",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5614": {
+      "title": "Convention d'entreprise Institut de l'élevage",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5615": {
+      "title": "Convention d'entreprise Forum des images",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5616": {
+      "title": "Accords-convention d'entreprise CTC",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5617": {
+      "title": "Accords-convention d'entreprise Sodexo Justice Services",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5618": {
+      "title": "Accords-convention d'entreprise ADEF",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5619": {
+      "title": "Convention collective nationale de la pêche professionnelle maritime",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5620": {
+      "title": "Convention d'entreprise Messageries lyonnaises de presse",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5621": {
+      "title": "Convention d'entreprise Fondation Jean Moulin",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5622": {
+      "title": "Accords-convention d'entreprise CCFD Terre Solidaire",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5623": {
+      "title": "Convention d'entreprise du groupement national interprofessionnel des semences graines et plants",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5624": {
+      "title": "Accords-convention d'entreprise Secours catholique",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5625": {
+      "title": "Convention d'entreprise Médecins du monde",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5627": {
+      "title": "Convention d'entreprise du Groupe Technique des Hippodromes Parisiens",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5628": {
+      "title": "Statut-convention d'entreprise d'ACPPA",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5629": {
+      "title": "Convention d'entreprise d'Unifomation",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-10-31"
+    },
+    "5630": {
+      "title": "Accords-convention d'entreprise France active",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5631": {
+      "title": "Convention d'entreprise UNAF",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5632": {
+      "title": "Accords-convention d'entreprise Sodiparc",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5633": {
+      "title": "Accords CFA-BTP (numéro provisoire)",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5634": {
+      "title": "Accords collaborateurs parlementaires de députés (numéro provisoire)",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "5635": {
+      "title": "Accords-convention d'entreprise TV5 Monde",
+      "validFrom": "1900-01-01",
+      "validUntil": "2022-01-01"
+    },
+    "7001": {
+      "title": "Convention collective nationale des coopératives et SICA de production, transformation et vente du bétail et des viandes",
+      "validFrom": "1900-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635520"
+    },
+    "7002": {
+      "title": "Convention collective nationale des coopératives et SICA de céréales, de meunerie, d'approvisionnement et d'alimentation du bétail et d'oléagineux",
+      "validFrom": "1900-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005636018"
+    },
+    "7003": {
+      "title": "Convention collective nationale des coopératives agricoles, union de coopératives agricoles et SICA fabriquant des conserves de fruits et de légumes, des plats cuisinés et des spécialités",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-12-31",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635504"
+    },
+    "7004": {
+      "title": "Convention collective nationale des coopératives laitières, unions de coopératives laitières et SICA laitières",
+      "validFrom": "1900-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635700"
+    },
+    "7005": {
+      "title": "Convention collective nationale des caves coopératives et de leurs unions élargie aux SICA vinicoles",
+      "validFrom": "1900-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635282"
+    },
+    "7006": {
+      "title": "Convention collective nationale des coopératives, unions de coopératives agricoles et SICA de fleurs, de fruits et légumes et de pommes de terre",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-12-31",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635752"
+    },
+    "7007": {
+      "title": "Convention collective nationale des coopératives, unions de coopératives agricoles et SICA de teillage de lin",
+      "validFrom": "1900-01-01",
+      "validUntil": "2025-12-31",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000022238768"
+    },
+    "7008": {
+      "title": "Convention collective nationale du personnel des organismes de contrôle laitier",
+      "validFrom": "2002-12-28",
+      "validUntil": "2024-12-31",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635350"
+    },
+    "7009": {
+      "title": "Convention collective nationale des entreprises d'accouvage et de sélection de produits avicoles",
+      "validFrom": "1900-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635480"
+    },
+    "7010": {
+      "title": "Convention collective nationale du personnel des élévages aquacoles",
+      "validFrom": "1900-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635269"
+    },
+    "7012": {
+      "title": "Convention collective nationale des centres équestres",
+      "validFrom": "1976-08-08",
+      "validUntil": "2024-06-01",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635936"
+    },
+    "7013": {
+      "title": "Convention collective nationale des établissements d'entraînement des chevaux de courses au trot",
+      "validFrom": "1979-05-11",
+      "validUntil": "2024-06-01",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635489"
+    },
+    "7014": {
+      "title": "Convention collective nationale des établissements d'entraînement des chevaux de courses au galop",
+      "validFrom": "2019-11-20",
+      "validUntil": "2024-06-01",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635535"
+    },
+    "7017": {
+      "title": "Convention collective nationale des parcs et jardins zoologiques ouverts au public",
+      "validFrom": "1900-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005636001"
+    },
+    "7018": {
+      "title": "Convention collective nationale des entreprises du paysage",
+      "validFrom": "1900-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635325"
+    },
+    "7019": {
+      "title": "Convention collective nationale de la conchyliculture",
+      "validFrom": "1900-01-01",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635374"
+    },
+    "7020": {
+      "title": "Convention collective nationale du réseau des centres d'économie rurale",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "7021": {
+      "title": "Convention collective nationale des entreprises relevant de la sélection et de la reproduction animale",
+      "validFrom": "2008-04-15",
+      "validUntil": "2024-12-31",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000019382978"
+    },
+    "7023": {
+      "title": "Convention collective nationale des entreprises agricoles de déshydratation",
+      "validFrom": "2018-11-18",
+      "validUntil": "2025-12-31",
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000038263817"
+    },
+    "7024": {
+      "title": "Convention collective nationale PA/CUMA",
+      "validFrom": "2020-09-15",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000043036630"
+    },
+    "7025": {
+      "title": "Convention collective nationale ETARF",
+      "validFrom": "2020-10-08",
+      "validUntil": null,
+      "kaliReference": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000043169441"
+    },
+    "7026": {
+      "title": "Convention collective nationale des activités hippiques",
+      "validFrom": "2024-06-01",
+      "validUntil": null
+    },
+    "7027": {
+      "title": "Convention collective nationale du conseil et service en élevage",
+      "validFrom": "2025-01-01",
+      "validUntil": null
+    },
+    "7028": {
+      "title": "Convention collective nationale des coopératives agricoles, unions de coopératives agricoles et SICA de fleurs, fruits et légumes frais, transformés et conserveries, de teillage de lin-chanvre et de déshydratation",
+      "validFrom": "2026-01-01",
+      "validUntil": null
+    },
+    "7501": {
+      "title": "Convention collective nationale des caisses régionales du crédit agricole",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "7502": {
+      "title": "Convention collective nationale de la Mutualité sociale agricole",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "7503": {
+      "title": "Convention collective nationale des distilleries coopératives viticoles et SICA de distillation",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "7508": {
+      "title": "Convention collective nationale des Maisons familiales rurales, instituts ruraux et centres",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "7509": {
+      "title": "Convention collective nationale des organismes de formation et de promotion agricoles",
+      "validFrom": "1900-01-01",
+      "validUntil": "2024-10-30"
+    },
+    "7511": {
+      "title": "Convention collective nationale du personnel des ASAVPA",
+      "validFrom": "1900-01-01",
+      "validUntil": "2021-11-01"
+    },
+    "7513": {
+      "title": "Convention collective nationale des centres d'initiatives pour valoriser l'agriculture et le milieu rural",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "7514": {
+      "title": "Convention collective nationale des organismes de la Confédération paysanne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "7515": {
+      "title": "Convention collective nationale des sociétés d'aménagement foncier et d'établissement rural (SAFER)",
+      "validFrom": "1999-10-26",
+      "validUntil": "2024-07-01"
+    },
+    "7520": {
+      "title": "Convention collective nationale des salariés des établissements d'enseignement et organismes de formation aux métiers du territoire (EOFMT)",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8112": {
+      "title": "Convention collective régionale de la polyculture Île-de-France non cadres",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8113": {
+      "title": "Convention collective régionale de l'arboriculture maraîchage Île-de-France",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8114": {
+      "title": "Convention collective régionale des champignonnières Île-de-France",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8115": {
+      "title": "Convention collective régionale des hippodromes Île-de-France Cabourg Caen Chantilly Deauville",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8116": {
+      "title": "Convention collective régionale de la polyculture Île-de-France cadres",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8117": {
+      "title": "Convention collective régionale des exploitations polyculture élev CUMA Seine et Marne ETAR Ile de France",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8211": {
+      "title": "Convention collective régionale des exploitations forestières Champagne Ardenne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8212": {
+      "title": "Convention collective régionale des scieries Champagne Ardenne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8214": {
+      "title": "Convention collective régionale des ETAR Aube Marne polyculture Marne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8216": {
+      "title": "Convention collective régionale de la viticulture Champagne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8221": {
+      "title": "Convention collective régionale des champignonnistes Oise Aisne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8231": {
+      "title": "Convention collective régionale des exploitations forestières Haute Normandie",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8233": {
+      "title": "Convention collective régionale des ETAR Haute Normandie",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8234": {
+      "title": "Convention collective régionale de l'horticulture et pépiniéristes Haute Normandie",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8241": {
+      "title": "Convention collective régionale des exploitations forestières scieries Centre",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8243": {
+      "title": "Convention collective régionale des champignonnières Centre",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8244": {
+      "title": "Convention collective régionale maraîchère Indre Cher",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8251": {
+      "title": "Convention collective régionale des exploitations forestières scieries Calvados Manche Orne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8252": {
+      "title": "Convention collective régionale des travaux agricoles Basse Normandie",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8262": {
+      "title": "Convention collective régionale des exploitations agricoles Côte d'or Nièvre Yonne ETAR CUMA Côte d'or",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8311": {
+      "title": "Convention collective régionale des exploitations forestières scieries Nord Pas de Calais",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8313": {
+      "title": "Convention collective régionale des ETAR Nord Pas de Calais",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8411": {
+      "title": "Convention collective régionale des exploitations forestières Meurthe et Moselle Vosges",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8412": {
+      "title": "Convention collective régionale des scieries agricoles Alsace Lorraine",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8414": {
+      "title": "Convention collective régionale maraîchère Meurthe et Moselle Meuse Moselle et Vosges",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8415": {
+      "title": "Convention collective régionale des exploitations forestières Lorraine",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8416": {
+      "title": "Convention collective régionale de polyculture Lorraine",
+      "validFrom": "2019-01-01",
+      "validUntil": null
+    },
+    "8421": {
+      "title": "Convention collective régionale des exploitations forestières Alsace",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8422": {
+      "title": "Convention collective régionale de polyculture Alsace",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8431": {
+      "title": "Convention collective régionale des exploitations forestières Doubs Jura Haute-Saône Territoire de Belfort",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8432": {
+      "title": "Convention collective régionale des scieries agricoles Franche Comté",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8433": {
+      "title": "Convention collective régionale de l'horticulture Franche Comté",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8434": {
+      "title": "Convention collective régionale des cultures CUMA ETAR Franche Comté",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8435": {
+      "title": "Convention collective régionale des coopératives fruitières Ain Doubs Jura",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8522": {
+      "title": "Convention collective régionale des exploitations forestières scieries Pays de la Loire",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8523": {
+      "title": "Convention collective régionale des exploitations sylvicoles Pays de la Loire",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8525": {
+      "title": "Convention collective régionale des ETAR Pays de la Loire",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8526": {
+      "title": "Convention collective régionale de l'arboriculture fruitière Ouest de la France",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8531": {
+      "title": "Convention collective régionale des exploitations forestières scieries Bretagne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8532": {
+      "title": "Convention collective régionale des ETAR Bretagne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8534": {
+      "title": "Convention collective régionale maraîchère Ille et Vilaine Morbihan",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8535": {
+      "title": "Convention collective régionale des CUMA Bretagne Pays de la Loire",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8541": {
+      "title": "Convention collective régionale des exploitations forestières scieries Poitou Charentes",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8542": {
+      "title": "Convention collective régionale des ETAR Vienne Deux Sèvres production agricole Vienne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8721": {
+      "title": "Convention collective régionale des exploitations forestières scieries Massif Gascogne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8722": {
+      "title": "Convention collective régionale de gemmage forêt Gascogne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8723": {
+      "title": "Convention collective régionale de l'entretien forestier Gascogne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8731": {
+      "title": "Convention collective régionale des exploitations forestières scieries Midi Pyrénées",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8733": {
+      "title": "Convention collective régionale des CUMA Tarn Haute Garonne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8734": {
+      "title": "Convention collective régionale de l'horticulture Midi Pyrénées",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8741": {
+      "title": "Convention collective régionale des exploitations forestières Limousin",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8821": {
+      "title": "Convention collective régionale des ouvriers forestiers communes ONF Rhône Alpes",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8822": {
+      "title": "Convention collective régionale des exploitations forestières scieries Rhône Alpes",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8825": {
+      "title": "Convention collective régionale de polyculture CUMA Rhône Alpes cadres",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8826": {
+      "title": "Convention collective régionale des exploitations trav agricoles CUMA Savoie Hte Savoie",
+      "validFrom": "2012-08-05",
+      "validUntil": null
+    },
+    "8831": {
+      "title": "Convention collective régionale des exploitations forestières scieries Auvergne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8832": {
+      "title": "Convention collective régionale de polyculture CUMA Haute Loire Lozère",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "8912": {
+      "title": "Convention collective régionale des ETAR Languedoc Roussillon",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9011": {
+      "title": "Convention collective départementale des exploitations agricoles Ain",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9021": {
+      "title": "Convention collective départementale des exploitations polyculture Aisne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9022": {
+      "title": "Convention collective départementale des exploitations forestières Aisne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9031": {
+      "title": "Convention collective départementale des exploitations polyculture Allier",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9032": {
+      "title": "Convention collective départementale des exploitations agricoles Allier",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9041": {
+      "title": "Convention collective départementale des exploitations agricoles Alpes de Haute Provence",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9051": {
+      "title": "Convention collective départementale des exploitations polyculture Hautes Alpes",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9061": {
+      "title": "Convention collective départementale des exploitations polyculture Alpes Maritimes",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9062": {
+      "title": "Convention collective départementale des exploitations forestières scieries Alpes Maritimes",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9071": {
+      "title": "Convention collective départementale des exploitations agricoles Ardèche",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9081": {
+      "title": "Convention collective départementale des exploitations polyculture Ardennes",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9091": {
+      "title": "Convention collective départementale des exploitations agricoles Ariège",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9101": {
+      "title": "Convention collective départementale des exploitations polyculture Aube",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9103": {
+      "title": "Convention collective départementale de sylviculture Aube",
+      "validFrom": "1981-07-31",
+      "validUntil": "2023-12-01"
+    },
+    "9111": {
+      "title": "Convention collective départementale des exploitations agricoles zone céréalière Aude",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9112": {
+      "title": "Convention collective départementale des exploitations agricoles zone viticole Aude",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9121": {
+      "title": "Convention collective départementale des exploitations agricoles Aveyron",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9131": {
+      "title": "Convention collective départementale des exploitations agricoles Bouches du Rhône",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9141": {
+      "title": "Convention collective départementale des exploitations polyculture et CUMA Calvados",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9142": {
+      "title": "Convention collective départementale des exploitations horticoles fruits Calvados",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9151": {
+      "title": "Convention collective départementale des exploitations polyculture Cantal",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9161": {
+      "title": "Convention collective départementale des exploitations agricoles Charente",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9171": {
+      "title": "Convention collective départementale des exploitations polyculture Charente Maritime",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9181": {
+      "title": "Convention collective départementale des exploitations polyculture Cher",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9182": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Cher",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9191": {
+      "title": "Convention collective départementale des exploitations agricoles Corrèze",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9201": {
+      "title": "Convention collective départementale des exploitations agricoles Corse du Sud",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9202": {
+      "title": "Convention collective départementale des exploitations agricoles Haute Corse",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9211": {
+      "title": "Convention collective départementale des exploitations forestières scieries Côte d'or",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9221": {
+      "title": "Convention collective départementale des exploitations polyculture Côtes d'Armor",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9222": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Côtes d'Armor",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9231": {
+      "title": "Convention collective départementale des exploitations agricoles Creuse",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9232": {
+      "title": "Convention collective départementale des exploitations pépinières sylvicoles Creuse",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9241": {
+      "title": "Convention collective départementale des exploitations agricoles Dordogne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9261": {
+      "title": "Convention collective départementale des exploitations agricoles Drôme",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9272": {
+      "title": "Convention collective départementale des exploitations polyculture Eure non cadres",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9273": {
+      "title": "Convention collective départementale des exploitations polyculture Eure cadres",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9281": {
+      "title": "Convention collective départementale des exploitations polyculture, élevage et CUMA Eure et Loir",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9282": {
+      "title": "Convention collective départementale de déshydratation Eure et Loir",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9283": {
+      "title": "Convention collective départementale des exploitations horticoles fruitières jardinerie Eure et Loire",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9291": {
+      "title": "Convention collective départementale des exploitations polyculture, élevage et maraîchage Finistère",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9292": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Finistère",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9301": {
+      "title": "Convention collective départementale des exploitations agricoles Gard",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9302": {
+      "title": "Convention collective départementale des exploitations agricoles Gard cadres",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9311": {
+      "title": "Convention collective départementale des exploitations agricoles Haute Garonne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9321": {
+      "title": "Convention collective départementale des exploitations agricoles Gers",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9331": {
+      "title": "Convention collective départementale des exploitations agricoles Gironde",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9341": {
+      "title": "Convention collective départementale des exploitations agricoles Hérault",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9351": {
+      "title": "Convention collective départementale des exploitations polyculture, élevage et CUMA Ille et Vilaine",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9352": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Ille et Vilaine",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9361": {
+      "title": "Convention collective départementale des exploitations polyculture, élevage et CUMA Indre",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9362": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Indre",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9371": {
+      "title": "Convention collective départementale des exploitations polyculture, élevage viticulture Indre et Loire",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9372": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Indre et Loire",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9374": {
+      "title": "Convention collective départementale des exploitations arboriculture fruitière Indre et Loire",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9383": {
+      "title": "Convention collective départementale des exploitations agricoles CUMA Isère",
+      "validFrom": "2012-11-30",
+      "validUntil": null
+    },
+    "9401": {
+      "title": "Convention collective départementale des exploitations agricoles Landes",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9411": {
+      "title": "Convention collective départementale des exploitations agricoles Loir et Cher",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9412": {
+      "title": "Convention collective départementale des ETAR CUMA Loir et Cher",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9413": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Loir et Cher",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9421": {
+      "title": "Convention collective départementale des exploitations agricoles Loire",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9422": {
+      "title": "Convention collective départementale des CUMA Loire",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9441": {
+      "title": "Convention collective départementale des exploitations agricoles Loire Atlantique",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9442": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Loire Atlantique",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9444": {
+      "title": "Convention collective départementale des exploitations maraîchères Loire Atlantique",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9451": {
+      "title": "Convention collective départementale des exploitations polyculture élevage Loiret",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9452": {
+      "title": "Convention collective départementale des CUMA Loiret",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9453": {
+      "title": "Convention collective départementale des exploitations arboriculture fruitière Loiret",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9454": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Loiret",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9455": {
+      "title": "Convention collective départementale des exploitations maraîchères Loiret",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9456": {
+      "title": "Convention collective départementale des exploitations cultures spécialisées Loiret",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9461": {
+      "title": "Convention collective départementale des exploitations agricoles Lot",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9471": {
+      "title": "Convention collective départementale des exploitations agricoles Lot et Garonne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9472": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Lot et Garonne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9491": {
+      "title": "Convention collective départementale des exploitations polyculture, élevage Maine et Loire",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9492": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Maine et Loire",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9493": {
+      "title": "Convention collective départementale des champignonnières Maine et Loire",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9494": {
+      "title": "Convention collective départementale des exploitations maraîchères Maine et Loire",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9497": {
+      "title": "Convention collective départementale des producteurs graines Maine et Loire",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9501": {
+      "title": "Convention collective départementale des exploitations agricoles Manche",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9502": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Manche",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9521": {
+      "title": "Convention collective départementale des polyculture pépinières horticulture CUMA Haute Marne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9531": {
+      "title": "Convention collective départementale des exploitations polyculture élevage Mayenne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9532": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Mayenne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9551": {
+      "title": "Convention collective départementale des exploitations forestières Meuse",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9561": {
+      "title": "Convention collective départementale des exploitations polyculture élevage Morbihan",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9562": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Morbihan",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9571": {
+      "title": "Convention collective départementale des exploitations forestières Moselle",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9581": {
+      "title": "Convention collective départementale des exploitations forestières Nièvre",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9591": {
+      "title": "Convention collective départementale des exploitations polyculture élevage Nord",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9592": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Nord",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9601": {
+      "title": "Convention collective départementale des exploitations polyculture élevage Oise",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9602": {
+      "title": "Convention collective départementale des exploitations forestières Oise",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9603": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Oise",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9612": {
+      "title": "Convention collective départementale des exploitations polyculture élevage Orne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9613": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Orne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9621": {
+      "title": "Convention collective départementale des exploitations polyculture élevage Pas de Calais",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9622": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Pas de Calais",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9631": {
+      "title": "Convention collective départementale des exploitations agricoles Puy de Dôme",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9641": {
+      "title": "Convention collective départementale des exploitations agricoles Pyrénées Atlantiques",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9651": {
+      "title": "Convention collective départementale des exploitations agricoles Hautes Pyrénées",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9661": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Pyrénées Orientales",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9691": {
+      "title": "Convention collective départementale des exploitations agricoles Rhône",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9711": {
+      "title": "Convention collective départementale des exploitations forestières Saône et Loire",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9712": {
+      "title": "Convention collective départementale des exploitations agricoles Saône et Loire",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9721": {
+      "title": "Convention collective départementale des exploitations polyculture élevage Sarthe",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9722": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Sarthe",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9723": {
+      "title": "Convention collective départementale des exploitations maraîchères Sarthe",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9725": {
+      "title": "Convention collective départementale des champignonnières Sarthe",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9761": {
+      "title": "Convention collective départementale des exploitations agricoles Seine Maritime",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9762": {
+      "title": "Convention collective départementale des exploitations maraîchères Seine Maritime",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9791": {
+      "title": "Convention collective départementale des exploitations agricoles Deux Sèvres",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9801": {
+      "title": "Convention collective départementale des exploitations forestières Somme",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9802": {
+      "title": "Convention collective départementale des exploitations polyculture élevage et CUMA, ETAR Somme",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9811": {
+      "title": "Convention collective départementale des exploitations agricoles Tarn",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9821": {
+      "title": "Convention collective départementale des exploitations agricoles Tarn et Garonne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9831": {
+      "title": "Convention collective départementale des exploitations agricoles Var",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9841": {
+      "title": "Convention collective départementale des exploitations agricoles Vaucluse",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9851": {
+      "title": "Convention collective départementale des exploitations polyculture élevage Vendée",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9852": {
+      "title": "Convention collective départementale des exploitations pépinières horticulture Vendée",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9853": {
+      "title": "Convention collective départementale des exploitations maraîchères Vendée",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9862": {
+      "title": "Convention collective départementale des champignonnières Vienne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9871": {
+      "title": "Convention collective départementale des exploitations agricoles Haute Vienne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9891": {
+      "title": "Convention collective départementale des exploitations forestières Yonne",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9971": {
+      "title": "Convention collective départementale des exploitations bananières Martinique",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9972": {
+      "title": "Convention collective départementale des exploitations agricoles Guyane",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9998": {
+      "title": "___Convention non encore en vigueur___",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    },
+    "9999": {
+      "title": "___Sans convention collective___",
+      "validFrom": "1900-01-01",
+      "validUntil": null
+    }
+  }
+}
