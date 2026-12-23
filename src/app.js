@@ -25,8 +25,10 @@ export function initMore(){
    if(e.data==='ready')note.textContent='Disponible hors connexion sur cet appareil.';
    if(e.data==='missing')note.textContent='Cache incomplet. Restez en ligne pour analyser vos fichiers.';
   });
-  sw.addEventListener('controllerchange',check);
+  let hadController=!!sw.controller,reloaded=false;
+  sw.addEventListener('controllerchange',()=>{check();if(hadController&&!reloaded){reloaded=true;location.reload();}hadController=true;});
   sw.register('/sw.js',{updateViaCache:'none'}).then(reg=>{
+   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{});});
    if(reg.active)check();
    const installing=reg.installing;
    if(installing)installing.addEventListener('statechange',()=>{

@@ -12,7 +12,7 @@ test('Mode avion simulé • seules les ressources publiques prévues sont servi
  };
  runInNewContext(readFileSync('scripts/worker.js','utf8'),{
   files,version:'nf-paie-test',URL,caches:{open:async()=>cache},
-  self:{location:{origin},addEventListener:(name,fn)=>events[name]=fn},
+  self:{location:{origin},skipWaiting:async()=>{},addEventListener:(name,fn)=>events[name]=fn},
   Request:class{constructor(path,options){this.path=path;this.credentials=options.credentials}},
   fetch:()=>{throw Error('offline')}
  });
