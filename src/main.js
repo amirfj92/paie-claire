@@ -39,7 +39,7 @@ Total ajustements nets 0,00
 Heures rémunérées 151,67
 Taux horaire brut 16,48`;
 let version=0, busy=false, verifiedValues=null, recognizedRows=[];
-$('fields').innerHTML=fields.map(([id,label,desc])=>`<div class="field"><label for="${id}">${label}</label><div class="unit"><input id="${id}" type="text" inputmode="decimal" placeholder="—" autocomplete="off" aria-describedby="hint-${id}"><span>${id==='hours'?'h':id==='taxRate'?'%':'€'}</span></div><small id="hint-${id}">${desc}</small><div class="hint" id="found-${id}"></div></div>`).join('');
+$('fields').innerHTML=fields.map(([id,label,desc])=>`<div class="field"><label for="${id}">${label}</label><div class="unit"><input id="${id}" type="text" inputmode="decimal" placeholder="—" autocomplete="off" aria-describedby="hint-${id} found-${id}"><span>${id==='hours'?'h':id==='taxRate'?'%':'€'}</span></div><small id="hint-${id}">${desc}</small><div class="hint" id="found-${id}"></div></div>`).join('');
 const status=s=>$('status').textContent=s;
 let isExample=false,forecastImport=false,comparisonImport=false;
 $('fields').insertAdjacentHTML('beforebegin','<section id="review-quick" class="review-quick"><div id="review-message"></div><button id="analyze-quick" class="primary" type="button">Comprendre mon salaire →</button><small>Vous pouvez aussi corriger les champs plus bas.</small></section>');
